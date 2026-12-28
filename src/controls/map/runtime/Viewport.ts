@@ -13,8 +13,8 @@ export type IMapViewRequest =
     | { bounds: IMapBounds; padding: number };
 
 export interface IViewportEvents {
-    /** Fires when the view should move, for the library to move its map. */
-    onViewRequested: (request: IMapViewRequest) => void;
+    /** Fires when the map has moved or zoomed, by the user or by `setView`. */
+    onViewChanged: () => void;
 }
 
 export interface IViewportParameters {
@@ -50,7 +50,12 @@ export class Viewport {
 
     /** Moves to the given view; does nothing until the library has drawn its map. */
     public setView(view: IMapViewRequest): void {
-        this._events.dispatchEvent('onViewRequested', view);
+        this._map.modules.find('library')?.setView(view);
+    }
+
+    /** Called by the library whenever its map has moved or zoomed. */
+    public notifyViewChanged(): void {
+        this._events.dispatchEvent('onViewChanged');
     }
 
     /** Moves to the current records; does nothing while none has a position. */

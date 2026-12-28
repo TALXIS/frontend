@@ -8,7 +8,9 @@ const WITHOUT_DOT = [createGeolocationModule({ enableLocationDot: false })]
 const ON_REQUEST = [createGeolocationModule({ enableLocateOnLoad: false })]
 const ON_REQUEST_WITHOUT_BUTTON = [createGeolocationModule({ enableLocateOnLoad: false, enableLocationButton: false })]
 const WITHOUT_BUTTON = [createGeolocationModule({ enableLocationButton: false })]
-const REPLACED_DOT = [createGeolocationModule({ components: { locationDot: { onRender: () => <Text variant='xxLarge'>🧍</Text> } } })]
+const REPLACED_DOT = [createGeolocationModule({ components: { dot: { onRender: () => <Text variant='xxLarge'>🧍</Text> } } })]
+
+const REPLACED_RING = [createGeolocationModule({ components: { ring: { onRender: ({ diameter }) => <div style={{ position: 'absolute', width: diameter, height: diameter, boxSizing: 'border-box', border: '2px dashed crimson' }} /> } } })]
 
 const ViennaAnchor = () => <Map.Anchor point={{ latitude: 48.2082, longitude: 16.3738 }}>
     <Text variant='large' style={{ background: 'white', padding: 4, whiteSpace: 'nowrap' }}>Centred on Vienna</Text>
@@ -48,7 +50,7 @@ export const GeolocationMaps = () => <PcfContextProvider>
         <MapSection title='With a default view: Prague until the user allows it' onLoad={loadNoOffices}>
             <Map.Leaflet.Root onLoad={loadPinsOrPrague} modules={DEFAULTS} height='320px' />
         </MapSection>
-        <MapSection title='Without the dot' onLoad={loadNoOffices}>
+        <MapSection title='Without the dot and its ring' onLoad={loadNoOffices}>
             <Map.Leaflet.Root onLoad={loadOfficePins} modules={WITHOUT_DOT} height='320px' />
         </MapSection>
         <MapSection title='Asked by Go to my location in the ribbon only'>
@@ -62,6 +64,9 @@ export const GeolocationMaps = () => <PcfContextProvider>
         </MapSection>
         <MapSection title='A replaced dot' onLoad={loadNoOffices}>
             <Map.Leaflet.Root onLoad={loadOfficePins} modules={REPLACED_DOT} height='320px' />
+        </MapSection>
+        <MapSection title='A replaced ring' onLoad={loadNoOffices}>
+            <Map.Leaflet.Root onLoad={loadOfficePins} modules={REPLACED_RING} height='320px' />
         </MapSection>
         <MapSection title='Map.Anchor used by an app'>
             <Map.Leaflet.Root onLoad={loadOfficePins} height='320px'>

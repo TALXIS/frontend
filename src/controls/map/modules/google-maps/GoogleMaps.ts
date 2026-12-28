@@ -1,6 +1,6 @@
 import { EventEmitter } from "@talxis/client-libraries";
 import type { IEventSubscriber } from "@core";
-import type { IMapLibrary, IMapPoint } from "../../interfaces";
+import type { IMapAttachedElement, IMapLibrary, IMapPoint } from "../../interfaces";
 import type { IMap } from "../../runtime/MapRuntime";
 import type { IMapView, IMapViewRequest, Viewport } from "../../runtime/Viewport";
 
@@ -45,13 +45,11 @@ export class GoogleMaps implements IGoogleMaps {
     private _parameters: IGoogleMapsParameters;
     private _instance?: google.maps.Map;
     private _openRecordId?: string;
-    private _stopListening: () => void;
     private _resolveInstanceReady?: () => void;
 
     constructor(parameters: IGoogleMapsConstructorParameters) {
         this._viewport = parameters.map.viewport;
         this._parameters = parameters.parameters;
-        this._stopListening = this._viewport.events.addEventListener('onViewRequested', this._onViewRequested);
         parameters.map.lifecycle.waitUntil(new Promise<void>(resolve => this._resolveInstanceReady = resolve));
     }
 
@@ -65,21 +63,42 @@ export class GoogleMaps implements IGoogleMaps {
         return center && zoom !== undefined ? { center: { latitude: center.lat(), longitude: center.lng() }, zoom } : undefined;
     }
 
-    public attachElement(element: HTMLElement, point: IMapPoint): () => void {
+    public setView(view: IMapViewRequest): void {
+        if (!this._instance) {
+            return;
+        }
+        if ('bounds' in view) {
+            this._instance.fitBounds(view.bounds, view.padding);
+            return;
+        }
+        this._instance.setCenter(this._toLatLng(view.center));
+        this._instance.setZoom(view.zoom);
+    }
+
+    public attachElement(element: HTMLElement, point: IMapPoint): IMapAttachedElement {
+        let position = this._toLatLng(point);
         let marker: google.maps.marker.AdvancedMarkerElement | undefined;
         let isDetached = false;
         const attach = async () => {
             const { AdvancedMarkerElement } = await google.maps.importLibrary('marker');
             if (!isDetached) {
-                marker = new AdvancedMarkerElement({ map: this._instance, position: { lat: point.latitude, lng: point.longitude }, content: element, zIndex: UNDER_PINS });
+                marker = new AdvancedMarkerElement({ map: this._instance, position, content: element, zIndex: UNDER_PINS });
             }
         };
         attach();
-        return () => {
-            isDetached = true;
-            if (marker) {
-                marker.map = null;
-            }
+        return {
+            setPoint: point => {
+                position = this._toLatLng(point);
+                if (marker) {
+                    marker.position = position;
+                }
+            },
+            detach: () => {
+                isDetached = true;
+                if (marker) {
+                    marker.map = null;
+                }
+            },
         };
     }
 
@@ -89,10 +108,12 @@ export class GoogleMaps implements IGoogleMaps {
 
     public setInstance(instance: google.maps.Map): () => void {
         this._instance = instance;
+        const boundsListener = instance.addListener('bounds_changed', () => this._viewport.notifyViewChanged());
         this._viewport.fit();
         this.events.dispatchEvent('onInstanceReady', instance);
         this._resolveInstanceReady?.();
         return () => {
+            boundsListener.remove();
             if (this._instance === instance) {
                 this._instance = undefined;
             }
@@ -112,7 +133,6 @@ export class GoogleMaps implements IGoogleMaps {
     }
 
     public destroy(): void {
-        this._stopListening();
         this.events.clearEventListeners();
     }
 
@@ -124,15 +144,7 @@ export class GoogleMaps implements IGoogleMaps {
         this.events.dispatchEvent('onPopupChanged', recordId);
     }
 
-    private _onViewRequested = (request: IMapViewRequest): void => {
-        if (!this._instance) {
-            return;
-        }
-        if ('bounds' in request) {
-            this._instance.fitBounds(request.bounds, request.padding);
-            return;
-        }
-        this._instance.setCenter({ lat: request.center.latitude, lng: request.center.longitude });
-        this._instance.setZoom(request.zoom);
-    };
+    private _toLatLng(point: IMapPoint): google.maps.LatLngLiteral {
+        return { lat: point.latitude, lng: point.longitude };
+    }
 }

@@ -1,7 +1,7 @@
 import { divIcon, marker, type Map as LeafletMap } from "leaflet";
 import { EventEmitter } from "@talxis/client-libraries";
 import type { IEventSubscriber } from "@core";
-import type { IMapLibrary, IMapPoint } from "../../interfaces";
+import type { IMapAttachedElement, IMapLibrary, IMapPoint } from "../../interfaces";
 import type { IMap } from "../../runtime/MapRuntime";
 import type { IMapView, IMapViewRequest, Viewport } from "../../runtime/Viewport";
 
@@ -51,13 +51,11 @@ export class Leaflet implements ILeaflet {
     private _viewport: Viewport;
     private _parameters: ILeafletParameters;
     private _instance?: LeafletMap;
-    private _stopListening: () => void;
     private _resolveInstanceReady?: () => void;
 
     constructor(parameters: ILeafletConstructorParameters) {
         this._viewport = parameters.map.viewport;
         this._parameters = parameters.parameters;
-        this._stopListening = this._viewport.events.addEventListener('onViewRequested', this._onViewRequested);
         parameters.map.lifecycle.waitUntil(new Promise<void>(resolve => this._resolveInstanceReady = resolve));
     }
 
@@ -73,12 +71,28 @@ export class Leaflet implements ILeaflet {
         return { center: { latitude: lat, longitude: lng }, zoom: this._instance.getZoom() };
     }
 
-    public attachElement(element: HTMLElement, point: IMapPoint): () => void {
+    public setView(view: IMapViewRequest): void {
+        if (!this._instance) {
+            return;
+        }
+        //an animated zoom ends on a timer that throws once the map is removed
+        if ('bounds' in view) {
+            const { north, south, east, west } = view.bounds;
+            this._instance.fitBounds([[south, west], [north, east]], { padding: [view.padding, view.padding], animate: false });
+            return;
+        }
+        this._instance.setView([view.center.latitude, view.center.longitude], view.zoom, { animate: false });
+    }
+
+    public attachElement(element: HTMLElement, point: IMapPoint): IMapAttachedElement {
         //an empty className drops the white square Leaflet draws behind a div icon
         const icon = divIcon({ html: element, className: '', iconSize: [0, 0] });
         const attached = marker([point.latitude, point.longitude], { icon, interactive: false, keyboard: false, zIndexOffset: UNDER_PINS });
         attached.addTo(this._instance!);
-        return () => attached.remove();
+        return {
+            setPoint: ({ latitude, longitude }) => { attached.setLatLng([latitude, longitude]); },
+            detach: () => { attached.remove(); },
+        };
     }
 
     public getTiles(): ILeafletTiles {
@@ -91,10 +105,12 @@ export class Leaflet implements ILeaflet {
 
     public setInstance(instance: LeafletMap): () => void {
         this._instance = instance;
+        instance.on('move', this._onMove);
         this._viewport.fit();
         this.events.dispatchEvent('onInstanceReady', instance);
         this._resolveInstanceReady?.();
         return () => {
+            instance.off('move', this._onMove);
             if (this._instance === instance) {
                 this._instance = undefined;
             }
@@ -102,20 +118,8 @@ export class Leaflet implements ILeaflet {
     }
 
     public destroy(): void {
-        this._stopListening();
         this.events.clearEventListeners();
     }
 
-    //an animated zoom ends on a timer that throws once the map is removed
-    private _onViewRequested = (request: IMapViewRequest): void => {
-        if (!this._instance) {
-            return;
-        }
-        if ('bounds' in request) {
-            const { north, south, east, west } = request.bounds;
-            this._instance.fitBounds([[south, west], [north, east]], { padding: [request.padding, request.padding], animate: false });
-            return;
-        }
-        this._instance.setView([request.center.latitude, request.center.longitude], request.zoom, { animate: false });
-    };
+    private _onMove = (): void => this._viewport.notifyViewChanged();
 }

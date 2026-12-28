@@ -22,17 +22,22 @@ export interface IMapFieldMapping {
     longitude: string;
 }
 
+/** An element a library holds at a point. */
+export interface IMapAttachedElement {
+    setPoint(point: IMapPoint): void;
+    detach(): void;
+}
+
 /** What draws the map: Google Maps, Leaflet or a library of your own, loaded as the `library` module. */
 export interface IMapLibrary {
     /** The library's own map, once its adapter has drawn it. */
     getInstance(): unknown;
     /** What the map shows now; `undefined` until it is drawn. */
     getView(): IMapView | undefined;
-    /**
-     * Holds an element of no size at the point, under the pins.
-     * @returns Detaches it.
-     */
-    attachElement(element: HTMLElement, point: IMapPoint): () => void;
+    /** Moves the map; does nothing until it is drawn. */
+    setView(view: IMapViewRequest): void;
+    /** Holds an element of no size at the point, under the pins. */
+    attachElement(element: HTMLElement, point: IMapPoint): IMapAttachedElement;
 }
 
 /** The instances the map's modules return, by name; extend it for a module of your own. */

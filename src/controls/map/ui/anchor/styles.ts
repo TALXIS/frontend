@@ -10,6 +10,7 @@ export const getAnchorStyles = () => {
             alignItems: 'center',
             justifyContent: 'center',
             pointerEvents: 'none',
+            isolation: 'isolate',
             selectors: {
                 '> *': {
                     flexShrink: 0,

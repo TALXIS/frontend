@@ -4,19 +4,29 @@ import { HOOK_PRIORITY, type IEventSubscriber, type RuntimeStatus } from "@core"
 import type { IRibbonCommand } from "@controls/ribbon";
 import type { IMapPoint, IMapSurface } from "../../interfaces";
 import type { IMap } from "../../runtime/MapRuntime";
-import { LocationDot } from "./adapters/location-dot";
+import { UserLocation } from "./adapters/user-location";
 import { GEOLOCATION_LABELS } from "./labels";
-import type { ILocationDotComponents } from "./ui/location-dot";
+import type { IDotComponents } from "./ui/dot";
+import type { IRingComponents } from "./ui/ring";
+
+/** Where the user is, as the browser tells it. */
+export interface IUserLocation extends IMapPoint {
+    /** How far off it may be, in metres. */
+    accuracy: number;
+}
 
 /** The replaceable pieces of what the module draws, by the part they belong to. */
 export interface IGeolocationComponents {
-    locationDot?: Partial<ILocationDotComponents>;
+    /** The circle the user is somewhere inside of. */
+    ring?: Partial<IRingComponents>;
+    /** Marks where the user is. */
+    dot?: Partial<IDotComponents>;
 }
 
 export interface IGeolocationParameters {
     /** Asks for the user's location once the map is ready, and moves there unless it has pins; defaults to `true`. */
     enableLocateOnLoad?: boolean;
-    /** Draws a dot where the user is, once known; defaults to `true`. */
+    /** Draws a dot and its accuracy ring where the user is; defaults to `true`. */
     enableLocationDot?: boolean;
     /** Adds Go to my location to the ribbon of the DatasetControl; defaults to `true`. */
     enableLocationButton?: boolean;
@@ -24,17 +34,17 @@ export interface IGeolocationParameters {
 }
 
 export interface IGeolocationEvents {
-    /** Fires when the browser has told where the user is. */
-    onUserLocationChanged: (userLocation: IMapPoint) => void;
+    /** Fires when the user has moved, and with `undefined` once they take the permission back. */
+    onUserLocationChanged: (userLocation: IUserLocation | undefined) => void;
 }
 
 /** The `geolocation` module: where the user is, and moving the map there. */
 export interface IGeolocation {
     readonly events: IEventSubscriber<IGeolocationEvents>;
-    /** The last known location; `undefined` until the user has allowed it. */
-    getUserLocation(): IMapPoint | undefined;
-    /** Asks the browser where the user is and keeps the answer; rejects when it does not tell. */
-    locate(): Promise<IMapPoint>;
+    /** The live location; `undefined` while the user has not allowed it. */
+    getUserLocation(): IUserLocation | undefined;
+    /** Asks where the user is and follows them from then on; rejects when not told. */
+    locate(): Promise<IUserLocation>;
     /** Locates the user and moves the map there; rejects when the browser does not tell. */
     showUserLocation(): Promise<void>;
 }
@@ -45,7 +55,9 @@ export class Geolocation implements IGeolocation {
     private _events = new EventEmitter<IGeolocationEvents>();
     private _map: IMap;
     private _parameters: IGeolocationParameters;
-    private _userLocation?: IMapPoint;
+    private _userLocation?: IUserLocation;
+    private _watchId?: number;
+    private _isDestroyed = false;
     private _removeCommandsHook?: () => void;
 
     constructor(map: IMap, parameters: IGeolocationParameters) {
@@ -64,15 +76,15 @@ export class Geolocation implements IGeolocation {
         return this._events;
     }
 
-    public getUserLocation(): IMapPoint | undefined {
+    public getUserLocation(): IUserLocation | undefined {
         return this._userLocation;
     }
 
-    public async locate(): Promise<IMapPoint> {
-        const { coords } = await new Promise<GeolocationPosition>((resolve, reject) => navigator.geolocation.getCurrentPosition(resolve, reject));
-        const userLocation = { latitude: coords.latitude, longitude: coords.longitude };
-        this._userLocation = userLocation;
-        this._events.dispatchEvent('onUserLocationChanged', userLocation);
+    public async locate(): Promise<IUserLocation> {
+        const position = await new Promise<GeolocationPosition>((resolve, reject) => navigator.geolocation.getCurrentPosition(resolve, reject));
+        const userLocation = this._toUserLocation(position);
+        this._setUserLocation(userLocation);
+        this._startWatching();
         return userLocation;
     }
 
@@ -81,12 +93,47 @@ export class Geolocation implements IGeolocation {
     }
 
     public destroy(): void {
+        this._isDestroyed = true;
+        this._stopWatching();
         if (this._removeCommandsHook) {
             this._removeCommandsHook();
             this._map.datasetControl.ribbon.reload();
         }
         this._events.clearEventListeners();
     }
+
+    //only once allowed: a watch would ask for the permission too
+    private _startWatching(): void {
+        if (this._watchId === undefined && !this._isDestroyed) {
+            this._watchId = navigator.geolocation.watchPosition(this._onPositionChanged, this._onWatchFailed, { enableHighAccuracy: true });
+        }
+    }
+
+    private _stopWatching(): void {
+        if (this._watchId !== undefined) {
+            navigator.geolocation.clearWatch(this._watchId);
+            this._watchId = undefined;
+        }
+    }
+
+    private _setUserLocation(userLocation: IUserLocation | undefined): void {
+        this._userLocation = userLocation;
+        this._events.dispatchEvent('onUserLocationChanged', userLocation);
+    }
+
+    private _toUserLocation({ coords }: GeolocationPosition): IUserLocation {
+        return { latitude: coords.latitude, longitude: coords.longitude, accuracy: coords.accuracy };
+    }
+
+    private _onPositionChanged = (position: GeolocationPosition): void => this._setUserLocation(this._toUserLocation(position));
+
+    private _onWatchFailed = (error: GeolocationPositionError): void => {
+        //the browser goes on by itself after any other error
+        if (error.code === error.PERMISSION_DENIED) {
+            this._stopWatching();
+            this._setUserLocation(undefined);
+        }
+    };
 
     private _moveTo(point: IMapPoint): void {
         const currentZoom = this._map.viewport.getCurrentView()?.zoom ?? 0;
@@ -134,7 +181,7 @@ export class Geolocation implements IGeolocation {
     }
 
     private _onSurfaces = (surfaces: IMapSurface[]): void => {
-        surfaces.push({ key: 'geolocation', onRender: () => createElement(LocationDot, { components: this._parameters.components?.locationDot }) });
+        surfaces.push({ key: 'geolocation', onRender: () => createElement(UserLocation, { components: this._parameters.components }) });
     };
 }
 
