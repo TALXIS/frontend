@@ -26,7 +26,7 @@ const loadNoOffices = async () => {
     return store
 }
 
-const loadOfficePins = (): IMapLoadResult => ({ fieldMapping: { latitude: 'lat', longitude: 'lng' } })
+export const loadOfficePins = (): IMapLoadResult => ({ fieldMapping: { latitude: 'lat', longitude: 'lng' } })
 const loadWarehousePins = (): IMapLoadResult => ({ fieldMapping: { latitude: 'warehouseLat', longitude: 'warehouseLng' } })
 
 const loadPinsOrUserLocation = (): IMapLoadResult => ({ ...loadOfficePins(), defaultView: { geolocation: true } })
@@ -51,7 +51,7 @@ const createFlakyLoad = () => {
     }
 }
 
-const MapSection = (props: { title: string; onLoad?: typeof loadOffices; children: React.ReactNode }) => <section style={{ minWidth: 0 }}>
+export const MapSection = (props: { title: string; onLoad?: typeof loadOffices; children: React.ReactNode }) => <section style={{ minWidth: 0 }}>
     <Text variant='mediumPlus' block style={{ marginBottom: 8, fontWeight: 600 }}>{props.title}</Text>
     <DatasetControl.Root onLoad={props.onLoad ?? loadOffices}>{props.children}</DatasetControl.Root>
 </section>
@@ -154,17 +154,22 @@ export const MaxZoomMaps = () => <PcfContextProvider>
     </div>
 </PcfContextProvider>
 
-/** The same `onLoad` on Google Maps, under a key typed in and kept nowhere. */
-export const GoogleOnLoadMap = () => {
+/** Draws its children with an API key typed in and kept nowhere. */
+export const ApiKeyGate = (props: { label: string; children: (apiKey: string) => React.ReactNode }) => {
     const [text, setText] = React.useState('')
     const [apiKey, setApiKey] = React.useState<string>()
     return <PcfContextProvider>
         <div style={{ display: 'flex', alignItems: 'end', gap: 8, marginBottom: 16 }}>
-            <TextField label='Google Maps API key' value={text} onChange={(_, value) => setText(value ?? '')} />
-            <DefaultButton text='Draw' disabled={!text} onClick={() => setApiKey(text)} />
+            <TextField label={props.label} value={text} onChange={(_, value) => setText(value ?? '')} />
+            <DefaultButton text='Draw' disabled={!text} onClick={() => setApiKey(text.trim())} />
         </div>
-        {apiKey && <MapSection title='Google Maps'>
-            <Map.GoogleMaps.Root apiKey={apiKey} onLoad={loadOfficePins} height='320px' />
-        </MapSection>}
+        {apiKey && props.children(apiKey)}
     </PcfContextProvider>
 }
+
+/** The same `onLoad` on Google Maps. */
+export const GoogleOnLoadMap = () => <ApiKeyGate label='Google Maps API key'>
+    {apiKey => <MapSection title='Google Maps'>
+        <Map.GoogleMaps.Root apiKey={apiKey} onLoad={loadOfficePins} height='320px' />
+    </MapSection>}
+</ApiKeyGate>
