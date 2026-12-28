@@ -3,15 +3,12 @@ import type { IEventSubscriber } from "@core";
 import type { IMapLibrary } from "../../interfaces";
 import type { IMap } from "../../runtime/MapRuntime";
 import type { IMapViewRequest, Viewport } from "../../runtime/Viewport";
-import type { IGoogleMapsComponents } from "./adapters/map";
 
 export interface IGoogleMapsParameters {
     /** A Google Maps JavaScript API key. */
     apiKey: string;
     /** The Map ID from Google Cloud's Map management; Google's `DEMO_MAP_ID` when left out. */
     mapId?: string;
-    /** Replacements for the map's slots and its pins' slots, read on every render. */
-    getComponents?: () => IGoogleMapsComponents;
 }
 
 export interface IGoogleMapsEvents {
@@ -27,7 +24,6 @@ export interface IGoogleMaps extends IMapLibrary {
     /** `undefined` until Google Maps has drawn the map. */
     getInstance(): google.maps.Map | undefined;
     getParameters(): IGoogleMapsParameters;
-    getComponents(): IGoogleMapsComponents;
     /** @returns Unsets `instance`. */
     setInstance(instance: google.maps.Map): () => void;
     /** The record whose pin's popup is open; one at a time, as Leaflet keeps it. */
@@ -59,10 +55,6 @@ export class GoogleMaps implements IGoogleMaps {
 
     public getInstance(): google.maps.Map | undefined {
         return this._instance;
-    }
-
-    public getComponents(): IGoogleMapsComponents {
-        return this._parameters.getComponents?.() ?? {};
     }
 
     public getParameters(): IGoogleMapsParameters {

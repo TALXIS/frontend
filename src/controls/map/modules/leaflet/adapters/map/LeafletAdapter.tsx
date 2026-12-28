@@ -16,11 +16,15 @@ export interface ILeafletComponents extends Partial<IMarkersComponents> {
     map?: Partial<ILeafletMapComponents>;
 }
 
+export interface ILeafletAdapterProps {
+    components?: ILeafletComponents;
+}
+
 /** Draws the map with Leaflet, a pin for each record, and its view. */
-export const LeafletAdapter = () => {
+export const LeafletAdapter = (props: ILeafletAdapterProps) => {
     const leaflet = useMapModule('library') as ILeaflet;
     const { tileUrl, attribution } = leaflet.getTiles();
-    const { map, ...markerComponents } = leaflet.getComponents();
+    const { map, ...markerComponents } = props.components ?? {};
 
     return <LeafletUi.Map tileUrl={tileUrl} attribution={attribution} defaultCenter={DEFAULT_CENTER} defaultZoom={DEFAULT_ZOOM} components={map}>
         <LeafletInstance leaflet={leaflet} />

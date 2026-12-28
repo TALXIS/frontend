@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { useLatest } from "@core";
 import { IMapComponents, MapRoot } from "../../Map";
 import type { IMapModule, IMapProps } from "../../interfaces";
 import { ILeafletComponents, LeafletAdapter } from "./adapters/map";
@@ -23,11 +22,10 @@ export interface ILeafletProps extends Omit<IMapProps, 'modules' | 'components' 
 export const LeafletRoot = (props: ILeafletProps) => {
     const { tileUrl, attribution, modules, components, children, ...mapProps } = props;
     const { map, marker, ...mapComponents } = components ?? {};
-    const libraryComponents = useLatest({ map, marker });
-    const library = createLeafletModule({ tileUrl, attribution, getComponents: () => libraryComponents.current });
+    const library = createLeafletModule({ tileUrl, attribution });
     //the library is set up as the map mounts, so new library props mount it again
     return <MapRoot key={`${tileUrl ?? ''}|${attribution ?? ''}`} {...mapProps} components={mapComponents} modules={[library, ...modules ?? []]}>
-        <LeafletAdapter />
+        <LeafletAdapter components={{ map, marker }} />
         {children}
     </MapRoot>;
 };

@@ -4,15 +4,12 @@ import type { IEventSubscriber } from "@core";
 import type { IMapLibrary } from "../../interfaces";
 import type { IMap } from "../../runtime/MapRuntime";
 import type { IMapViewRequest, Viewport } from "../../runtime/Viewport";
-import type { ILeafletComponents } from "./adapters/map";
 
 export interface ILeafletParameters {
     /** The tile URL template; OpenStreetMap's by default. */
     tileUrl?: string;
     /** The attribution the tiles require; OpenStreetMap's by default. */
     attribution?: string;
-    /** Replacements for the map's, its pins' and its popup's slots, read on every render. */
-    getComponents?: () => ILeafletComponents;
 }
 
 export interface ILeafletEvents {
@@ -26,7 +23,6 @@ export interface ILeaflet extends IMapLibrary {
     /** `undefined` until Leaflet has drawn the map. */
     getInstance(): LeafletMap | undefined;
     getTiles(): { tileUrl: string; attribution: string };
-    getComponents(): ILeafletComponents;
     /** @returns Unsets `instance`. */
     setInstance(instance: LeafletMap): () => void;
 }
@@ -56,10 +52,6 @@ export class Leaflet implements ILeaflet {
 
     public getInstance(): LeafletMap | undefined {
         return this._instance;
-    }
-
-    public getComponents(): ILeafletComponents {
-        return this._parameters.getComponents?.() ?? {};
     }
 
     public getTiles(): { tileUrl: string; attribution: string } {

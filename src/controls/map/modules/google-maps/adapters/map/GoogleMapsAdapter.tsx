@@ -17,10 +17,14 @@ export interface IGoogleMapsComponents extends IMarkersComponents {
     map?: Partial<IGoogleMapComponents>;
 }
 
+export interface IGoogleMapsAdapterProps {
+    components?: IGoogleMapsComponents;
+}
+
 /** Draws the map with Google Maps, a pin for each record, and its view. */
-export const GoogleMapsAdapter = () => {
+export const GoogleMapsAdapter = (props: IGoogleMapsAdapterProps) => {
     const googleMaps = useMapModule('library') as IGoogleMaps;
-    const { map, ...markerComponents } = googleMaps.getComponents();
+    const { map, ...markerComponents } = props.components ?? {};
     const { apiKey, mapId } = googleMaps.getParameters();
 
     return <APIProvider apiKey={apiKey}>

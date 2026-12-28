@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { useLatest } from "@core";
 import { IMapComponents, MapRoot } from "../../Map";
 import type { IMapModule, IMapProps } from "../../interfaces";
 import { GoogleMapsAdapter, IGoogleMapsComponents } from "./adapters/map";
@@ -23,11 +22,10 @@ export interface IGoogleMapsProps extends Omit<IMapProps, 'modules' | 'component
 export const GoogleMapsRoot = (props: IGoogleMapsProps) => {
     const { apiKey, mapId, modules, components, children, ...mapProps } = props;
     const { map, marker, ...mapComponents } = components ?? {};
-    const libraryComponents = useLatest({ map, marker });
-    const library = createGoogleMapsModule({ apiKey, mapId, getComponents: () => libraryComponents.current });
+    const library = createGoogleMapsModule({ apiKey, mapId });
     //the library is set up as the map mounts, so new library props mount it again
     return <MapRoot key={`${apiKey}|${mapId ?? ''}`} {...mapProps} components={mapComponents} modules={[library, ...modules ?? []]}>
-        <GoogleMapsAdapter />
+        <GoogleMapsAdapter components={{ map, marker }} />
         {children}
     </MapRoot>;
 };
