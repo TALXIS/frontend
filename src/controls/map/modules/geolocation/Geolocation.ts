@@ -89,7 +89,7 @@ export class Geolocation implements IGeolocation {
     }
 
     public async showUserLocation(): Promise<void> {
-        this._moveTo(await this.locate());
+        this._moveTo(this._userLocation ?? await this.locate());
     }
 
     public destroy(): void {
