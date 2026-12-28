@@ -6,6 +6,8 @@ export const MapContainer = (props: IGoogleMapRenderProps) => <GoogleMapsMap
     className={props.className}
     defaultCenter={{ lat: props.center.latitude, lng: props.center.longitude }}
     defaultZoom={props.zoom}
+    minZoom={props.minZoom}
+    maxZoom={props.maxZoom}
     mapId={props.mapId}
     colorScheme={props.colorScheme === 'dark' ? ColorScheme.DARK : ColorScheme.LIGHT}
     clickableIcons={false}

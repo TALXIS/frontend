@@ -1,6 +1,7 @@
 import React from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { EmptyMaps, GoogleOnLoadMap, MapBesideGrid, MaxZoomMaps, OnLoadMaps } from '../../../map/dev/BasicsMaps'
+import { EmptyMaps, MapBesideGrid, OnLoadMaps, ZoomMaps } from '../../../map/dev/BasicsMaps'
+import { GoogleFullMap } from '../../../map/dev/GoogleFullMap'
 
 const meta = {
     title: 'Dev/Map/Basics',
@@ -34,12 +35,13 @@ export const BesideGrid: Story = {
     render: () => <div style={{ padding: 18 }}><MapBesideGrid /></div>,
 }
 
-export const MaxZoom: Story = {
-    name: 'Max zoom',
-    render: () => <div style={{ padding: 18 }}><MaxZoomMaps /></div>,
+export const Zoom: Story = {
+    name: 'Zoom limits',
+    render: () => <div style={{ padding: 18 }}><ZoomMaps /></div>,
 }
 
+/** Everything the map can do, on Google Maps; needs an API key. */
 export const Google: Story = {
     name: 'Google Maps',
-    render: () => <div style={{ padding: 18 }}><GoogleOnLoadMap /></div>,
+    render: () => <div style={{ padding: 18 }}><GoogleFullMap /></div>,
 }

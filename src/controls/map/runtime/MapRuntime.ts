@@ -53,7 +53,7 @@ export class MapRuntime extends Runtime<IMapModuleMap, IMap> implements IMap {
         this._getProps = parameters.getProps;
         this._datasetControl = parameters.datasetControl;
         this._provider = parameters.datasetControl.provider;
-        this._viewport = new Viewport({ map: this });
+        this._viewport = new Viewport({ map: this, getZoomLimits: () => this._getProps().zoom ?? {} });
     }
 
     public get datasetControl(): IDatasetControl {

@@ -24,6 +24,7 @@ export const MapRoot = (props: IMapProps) => {
     const propsRef = useLatest(props);
     const createRuntime = () => new MapRuntime({ datasetControl, getProps: () => propsRef.current });
 
+    const { zoom } = props;
     const { container, loading, errorMessage } = props.components ?? {};
     const runtimeContainer: IRuntimeHostComponents['container'] = {
         onRender: containerProps => <MapUi.Container height={props.height} className={getClassNames([containerProps.className, props.className])} components={container}>
@@ -31,7 +32,8 @@ export const MapRoot = (props: IMapProps) => {
         </MapUi.Container>,
     };
 
-    return <RuntimeHost.Root<MapRuntime> createRuntime={createRuntime} onSetup={map => propsRef.current.onSetup?.(map)} onReady={map => propsRef.current.onReady?.(map)} components={{ container: runtimeContainer, placeholder: loading, mountError: errorMessage }}>
+    //a library takes its zoom limits only as it draws the map, so new ones mount it again
+    return <RuntimeHost.Root<MapRuntime> key={`${zoom?.min ?? ''}|${zoom?.max ?? ''}`} createRuntime={createRuntime} onSetup={map => propsRef.current.onSetup?.(map)} onReady={map => propsRef.current.onReady?.(map)} components={{ container: runtimeContainer, placeholder: loading, mountError: errorMessage }}>
         <MapMount {...props} />
     </RuntimeHost.Root>;
 };

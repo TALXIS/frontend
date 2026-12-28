@@ -10,8 +10,6 @@ export interface ILeafletParameters {
     tileUrl?: string;
     /** The attribution the tiles require; OpenStreetMap's by default. */
     attribution?: string;
-    /** The closest zoom the tiles are served at; 18 by default. */
-    maxZoom?: number;
 }
 
 export interface ILeafletEvents {
@@ -23,7 +21,6 @@ export interface ILeafletEvents {
 export interface ILeafletTiles {
     tileUrl: string;
     attribution: string;
-    maxZoom?: number;
 }
 
 /** The map drawn with Leaflet; it is the map's `library` module. */
@@ -99,7 +96,6 @@ export class Leaflet implements ILeaflet {
         return {
             tileUrl: this._parameters.tileUrl ?? OPEN_STREET_MAP_TILES,
             attribution: this._parameters.attribution ?? OPEN_STREET_MAP_ATTRIBUTION,
-            maxZoom: this._parameters.maxZoom,
         };
     }
 

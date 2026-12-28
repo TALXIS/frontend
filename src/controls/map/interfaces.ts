@@ -28,6 +28,12 @@ export interface IMapAttachedElement {
     detach(): void;
 }
 
+/** How far out and how close the user can zoom; the library's own limits where left out. */
+export interface IMapZoom {
+    min?: number;
+    max?: number;
+}
+
 /** What draws the map: Google Maps, Leaflet or a library of your own, loaded as the `library` module. */
 export interface IMapLibrary {
     /** The library's own map, once its adapter has drawn it. */
@@ -77,6 +83,7 @@ export interface IMapProps {
     onLoad: (map: IMap) => IMapLoadResult | Promise<IMapLoadResult>;
     /** The map's modules, read on every mount; one of them must be a `library`. */
     modules: IMapModule[];
+    zoom?: IMapZoom;
     /** Called with the runtime of each mount, before its init; subscribe here. */
     onSetup?: (map: IMap) => void;
     /** Called once per mount when the control has loaded and is drawn. */

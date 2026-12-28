@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useMap as useLeafletInstance } from "react-leaflet";
 import { useResizeObserver } from "@core";
-import { useMapModule } from "../../../../adapters/root/context";
+import { useMap, useMapModule } from "../../../../adapters/root/context";
 import { WORLD_VIEW } from "../../../../runtime/Viewport";
 import type { ILeaflet } from "../../Leaflet";
 import { ILeafletMapComponents } from "../../ui/map";
@@ -20,10 +20,11 @@ export interface ILeafletAdapterProps {
 /** Draws the map with Leaflet, a pin for each record, and its view. */
 export const LeafletAdapter = (props: ILeafletAdapterProps) => {
     const leaflet = useMapModule('library') as ILeaflet;
-    const { tileUrl, attribution, maxZoom } = leaflet.getTiles();
+    const { tileUrl, attribution } = leaflet.getTiles();
+    const { min, max } = useMap().viewport.getZoomLimits();
     const { map, ...markerComponents } = props.components ?? {};
 
-    return <LeafletUi.Map tileUrl={tileUrl} attribution={attribution} maxZoom={maxZoom} defaultCenter={WORLD_VIEW.center} defaultZoom={WORLD_VIEW.zoom} components={map}>
+    return <LeafletUi.Map tileUrl={tileUrl} attribution={attribution} minZoom={min} maxZoom={max} defaultCenter={WORLD_VIEW.center} defaultZoom={WORLD_VIEW.zoom} components={map}>
         <LeafletInstance leaflet={leaflet} />
         <Markers components={markerComponents} />
     </LeafletUi.Map>;

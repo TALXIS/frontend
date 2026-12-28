@@ -1,6 +1,6 @@
 import React from 'react'
 import { DefaultButton, Text, TextField } from '@fluentui/react'
-import { DatasetControl, Grid, Map, PcfContextProvider, type IGrid, type IMap, type IMapLoadResult, type IMapView } from '@talxis/frontend'
+import { DatasetControl, Grid, Map, PcfContextProvider, type IGrid, type IMap, type IMapLoadResult, type IMapView, type IMapZoom } from '@talxis/frontend'
 import { DataTypes, MemoryDataProvider } from '@talxis/frontend/data'
 
 const OFFICES = [
@@ -162,11 +162,19 @@ export const MapBesideGrid = () => {
     </PcfContextProvider>
 }
 
-/** The same tiles zoomed in as far as each map allows. */
-export const MaxZoomMaps = () => <PcfContextProvider>
+const ZOOMS: { title: string; zoom?: IMapZoom }[] = [
+    { title: 'Zooms in to 18, by default' },
+    { title: 'Zooms in to 19', zoom: { max: 19 } },
+    { title: 'Zooms in to 10', zoom: { max: 10 } },
+    { title: 'Zooms out to 5', zoom: { min: 5 } },
+    { title: 'Zooms between 4 and 8', zoom: { min: 4, max: 8 } },
+]
+
+/** The same tiles, zoomed as far out and in as each map allows. */
+export const ZoomMaps = () => <PcfContextProvider>
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(480px, 100%), 1fr))', gap: 32 }}>
-        {[undefined, 19, 10].map(maxZoom => <MapSection key={maxZoom ?? 'default'} title={maxZoom ? `Zooms in to ${maxZoom}` : 'Zooms in to 18, by default'}>
-            <Map.Leaflet.Root onLoad={loadOfficePins} maxZoom={maxZoom} height='320px' />
+        {ZOOMS.map(({ title, zoom }) => <MapSection key={title} title={title}>
+            <Map.Leaflet.Root onLoad={loadOfficePins} zoom={zoom} height='320px' />
         </MapSection>)}
     </div>
 </PcfContextProvider>
@@ -183,10 +191,3 @@ export const ApiKeyGate = (props: { label: string; children: (apiKey: string) =>
         {apiKey && props.children(apiKey)}
     </PcfContextProvider>
 }
-
-/** The same `onLoad` on Google Maps. */
-export const GoogleOnLoadMap = () => <ApiKeyGate label='Google Maps API key'>
-    {apiKey => <MapSection title='Google Maps'>
-        <Map.GoogleMaps.Root apiKey={apiKey} onLoad={loadOfficePins} height='320px' />
-    </MapSection>}
-</ApiKeyGate>

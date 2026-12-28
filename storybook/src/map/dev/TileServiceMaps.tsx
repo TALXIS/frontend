@@ -5,7 +5,7 @@ import { ApiKeyGate, loadOfficePins, MapSection } from './BasicsMaps'
 
 type ILeafletProps = React.ComponentProps<typeof Map.Leaflet.Root>
 
-interface ITileService extends Pick<ILeafletProps, 'tileUrl' | 'attribution' | 'maxZoom' | 'components'> {
+interface ITileService extends Pick<ILeafletProps, 'tileUrl' | 'attribution' | 'zoom' | 'components'> {
     title: string
 }
 
@@ -20,25 +20,25 @@ const KEYLESS_SERVICES: ITileService[] = [
         title: 'OpenTopoMap: terrain',
         tileUrl: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
         attribution: `${OPEN_STREET_MAP}, SRTM | &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)`,
-        maxZoom: 17,
+        zoom: { max: 17 },
     },
     {
         title: 'CyclOSM: cycling',
         tileUrl: 'https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png',
         attribution: `<a href="https://www.cyclosm.org">CyclOSM</a> | ${OPEN_STREET_MAP}`,
-        maxZoom: 19,
+        zoom: { max: 19 },
     },
     {
         title: 'Esri: satellite',
         tileUrl: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
         attribution: ESRI,
-        maxZoom: 19,
+        zoom: { max: 19 },
     },
     {
         title: 'Esri: dark',
         tileUrl: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
         attribution: ESRI,
-        maxZoom: 16,
+        zoom: { max: 16 },
     },
     {
         title: 'Esri: satellite with place names, through onRenderTileLayer',
@@ -68,22 +68,22 @@ const getHereServices = (apiKey: string): ITileService[] => [
     title: `HERE: ${title}`,
     tileUrl: `https://maps.hereapi.com/v3/base/mc/{z}/{x}/{y}/png8?style=${style}&size=512&ppi=200&apiKey=${encodeURIComponent(apiKey)}`,
     attribution: HERE,
-    maxZoom: 20,
+    zoom: { max: 20 },
 }))
 
 const getMapyTileUrl = (mapset: string, tileSize: string, apiKey: string) => `https://api.mapy.com/v1/maptiles/${mapset}/${tileSize}/{z}/{x}/{y}?apikey=${encodeURIComponent(apiKey)}`
 
 //only the basic and outdoor map sets have sharp tiles
 const getMapyServices = (apiKey: string): ITileService[] => [
-    { title: 'Mapy.com: basic', tileUrl: getMapyTileUrl('basic', '256@2x', apiKey), attribution: MAPY, maxZoom: 19 },
-    { title: 'Mapy.com: outdoor', tileUrl: getMapyTileUrl('outdoor', '256@2x', apiKey), attribution: MAPY, maxZoom: 19 },
-    { title: 'Mapy.com: winter', tileUrl: getMapyTileUrl('winter', '256', apiKey), attribution: MAPY, maxZoom: 19 },
-    { title: 'Mapy.com: aerial', tileUrl: getMapyTileUrl('aerial', '256', apiKey), attribution: MAPY, maxZoom: 19 },
+    { title: 'Mapy.com: basic', tileUrl: getMapyTileUrl('basic', '256@2x', apiKey), attribution: MAPY, zoom: { max: 19 } },
+    { title: 'Mapy.com: outdoor', tileUrl: getMapyTileUrl('outdoor', '256@2x', apiKey), attribution: MAPY, zoom: { max: 19 } },
+    { title: 'Mapy.com: winter', tileUrl: getMapyTileUrl('winter', '256', apiKey), attribution: MAPY, zoom: { max: 19 } },
+    { title: 'Mapy.com: aerial', tileUrl: getMapyTileUrl('aerial', '256', apiKey), attribution: MAPY, zoom: { max: 19 } },
     {
         title: 'Mapy.com: aerial with place names, through onRenderTileLayer',
         tileUrl: getMapyTileUrl('aerial', '256', apiKey),
         attribution: MAPY,
-        maxZoom: 19,
+        zoom: { max: 19 },
         components: {
             map: {
                 onRenderTileLayer: props => <>

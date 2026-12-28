@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { APIProvider, useMap as useGoogleMapsInstance } from "@vis.gl/react-google-maps";
-import { useMapModule } from "../../../../adapters/root/context";
+import { useMap, useMapModule } from "../../../../adapters/root/context";
 import { WORLD_VIEW } from "../../../../runtime/Viewport";
 import type { IGoogleMaps } from "../../GoogleMaps";
 import { IGoogleMapComponents } from "../../ui/map";
@@ -24,9 +24,10 @@ export const GoogleMapsAdapter = (props: IGoogleMapsAdapterProps) => {
     const googleMaps = useMapModule('library') as IGoogleMaps;
     const { map, ...markerComponents } = props.components ?? {};
     const { apiKey, mapId } = googleMaps.getParameters();
+    const { min, max } = useMap().viewport.getZoomLimits();
 
     return <APIProvider apiKey={apiKey}>
-        <GoogleMapsUi.Map defaultCenter={WORLD_VIEW.center} defaultZoom={WORLD_VIEW.zoom} mapId={mapId ?? DEMO_MAP_ID} components={map}>
+        <GoogleMapsUi.Map defaultCenter={WORLD_VIEW.center} defaultZoom={WORLD_VIEW.zoom} minZoom={min} maxZoom={max} mapId={mapId ?? DEMO_MAP_ID} components={map}>
             <GoogleMapsInstance googleMaps={googleMaps} />
             <Markers components={markerComponents} />
         </GoogleMapsUi.Map>

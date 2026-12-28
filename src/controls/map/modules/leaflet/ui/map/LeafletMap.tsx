@@ -10,7 +10,8 @@ import { TileLayer } from "./tile-layer";
 export interface ILeafletMapProps {
     tileUrl: string;
     attribution: string;
-    /** The closest zoom the tiles are served at; 18 by default. */
+    minZoom?: number;
+    /** Set it no higher than the tiles are served at; 18 by default. */
     maxZoom?: number;
     /** Where the view starts. */
     defaultCenter: IMapPoint;
@@ -32,6 +33,8 @@ const LeafletMapRoot = (props: ILeafletMapProps) => {
         className: css(styles.map, props.className),
         center: props.defaultCenter,
         zoom: props.defaultZoom,
+        minZoom: props.minZoom,
+        maxZoom: props.maxZoom,
         children: <>
             {components.onRenderTileLayer({ url: props.tileUrl, attribution: props.attribution, maxZoom: props.maxZoom ?? DEFAULT_MAX_ZOOM })}
             {props.children}

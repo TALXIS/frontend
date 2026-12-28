@@ -11,6 +11,8 @@ export interface IGoogleMapProps {
     /** Where the view starts. */
     defaultCenter: IMapPoint;
     defaultZoom: number;
+    minZoom?: number;
+    maxZoom?: number;
     /** The Map ID from Google Cloud's Map management; Advanced Markers need one. */
     mapId: string;
     /** Drawn inside the Google map, where its hooks work. */
@@ -28,6 +30,8 @@ const GoogleMapRoot = (props: IGoogleMapProps) => {
         className: css(styles.map, props.className),
         center: props.defaultCenter,
         zoom: props.defaultZoom,
+        minZoom: props.minZoom,
+        maxZoom: props.maxZoom,
         mapId: props.mapId,
         colorScheme: theme.isInverted ? 'dark' : 'light',
         children: props.children,

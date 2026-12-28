@@ -7,6 +7,8 @@ export interface IGoogleMapRenderProps {
     /** Where the view starts. */
     center: IMapPoint;
     zoom: number;
+    minZoom?: number;
+    maxZoom?: number;
     /** The Map ID from Google Cloud's Map management. */
     mapId: string;
     colorScheme: 'light' | 'dark';

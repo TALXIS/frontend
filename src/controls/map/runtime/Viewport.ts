@@ -1,6 +1,6 @@
 import { EventEmitter } from "@talxis/client-libraries";
 import type { IEventSubscriber } from "@core";
-import type { IMapBounds, IMapPoint } from "../interfaces";
+import type { IMapBounds, IMapPoint, IMapZoom } from "../interfaces";
 import type { IMap } from "./MapRuntime";
 
 export interface IMapView {
@@ -19,6 +19,7 @@ export interface IViewportEvents {
 
 export interface IViewportParameters {
     map: IMap;
+    getZoomLimits: () => IMapZoom;
 }
 
 /** What a map shows until its view is first moved. */
@@ -32,10 +33,12 @@ const BOUNDS_PADDING = 48;
 export class Viewport {
     private _events = new EventEmitter<IViewportEvents>();
     private _map: IMap;
+    private _getZoomLimits: () => IMapZoom;
     private _stopListening: () => void;
 
     constructor(parameters: IViewportParameters) {
         this._map = parameters.map;
+        this._getZoomLimits = parameters.getZoomLimits;
         this._stopListening = this._map.provider.addEventListener('onNewDataLoaded', () => this.fit());
     }
 
@@ -46,6 +49,11 @@ export class Viewport {
     /** What the map shows now; `undefined` until it is drawn. */
     public getCurrentView(): IMapView | undefined {
         return this._map.modules.find('library')?.getView();
+    }
+
+    /** How far out and how close the user can zoom, for the library to keep to. */
+    public getZoomLimits(): IMapZoom {
+        return this._getZoomLimits();
     }
 
     /** Moves to the given view; does nothing until the library has drawn its map. */

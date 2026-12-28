@@ -8,6 +8,9 @@ export interface ILeafletMapRenderProps {
     /** Where the view starts. */
     center: IMapPoint;
     zoom: number;
+    minZoom?: number;
+    /** The tiles' own when left out. */
+    maxZoom?: number;
     /** The tiles and what is drawn inside the map, where its hooks work. */
     children?: React.ReactNode;
 }

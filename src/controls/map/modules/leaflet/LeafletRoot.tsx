@@ -10,8 +10,6 @@ export interface ILeafletProps extends Omit<IMapProps, 'modules' | 'components' 
     tileUrl?: string;
     /** The attribution the tiles require; OpenStreetMap's by default. */
     attribution?: string;
-    /** The closest zoom the tiles are served at; 18 by default. */
-    maxZoom?: number;
     /** Further modules, loaded after Leaflet; read on every mount. */
     modules?: IMapModule[];
     /** Drawn in the map's box under the library's map. */
@@ -22,11 +20,11 @@ export interface ILeafletProps extends Omit<IMapProps, 'modules' | 'components' 
 
 /** A `Map` drawn with Leaflet, over OpenStreetMap tiles unless told otherwise. */
 export const LeafletRoot = (props: ILeafletProps) => {
-    const { tileUrl, attribution, maxZoom, modules, components, children, ...mapProps } = props;
+    const { tileUrl, attribution, modules, components, children, ...mapProps } = props;
     const { map, marker, ...mapComponents } = components ?? {};
-    const library = createLeafletModule({ tileUrl, attribution, maxZoom });
+    const library = createLeafletModule({ tileUrl, attribution });
     //the library is set up as the map mounts, so new library props mount it again
-    return <MapRoot key={`${tileUrl ?? ''}|${attribution ?? ''}|${maxZoom ?? ''}`} {...mapProps} components={mapComponents} modules={[library, ...modules ?? []]}>
+    return <MapRoot key={`${tileUrl ?? ''}|${attribution ?? ''}`} {...mapProps} components={mapComponents} modules={[library, ...modules ?? []]}>
         <LeafletAdapter components={{ map, marker }} />
         {children}
     </MapRoot>;
