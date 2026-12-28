@@ -1,6 +1,6 @@
 import { EventEmitter } from "@talxis/client-libraries";
 import type { IEventSubscriber } from "@core";
-import type { IMapLibrary } from "../../interfaces";
+import type { IMapLibrary, IMapPoint } from "../../interfaces";
 import type { IMap } from "../../runtime/MapRuntime";
 import type { IMapView, IMapViewRequest, Viewport } from "../../runtime/Viewport";
 
@@ -37,6 +37,8 @@ export interface IGoogleMapsConstructorParameters {
     parameters: IGoogleMapsParameters;
 }
 
+const UNDER_PINS = -1;
+
 export class GoogleMaps implements IGoogleMaps {
     public readonly events = new EventEmitter<IGoogleMapsEvents>();
     private _viewport: Viewport;
@@ -61,6 +63,24 @@ export class GoogleMaps implements IGoogleMaps {
         const center = this._instance?.getCenter();
         const zoom = this._instance?.getZoom();
         return center && zoom !== undefined ? { center: { latitude: center.lat(), longitude: center.lng() }, zoom } : undefined;
+    }
+
+    public attachElement(element: HTMLElement, point: IMapPoint): () => void {
+        let marker: google.maps.marker.AdvancedMarkerElement | undefined;
+        let isDetached = false;
+        const attach = async () => {
+            const { AdvancedMarkerElement } = await google.maps.importLibrary('marker');
+            if (!isDetached) {
+                marker = new AdvancedMarkerElement({ map: this._instance, position: { lat: point.latitude, lng: point.longitude }, content: element, zIndex: UNDER_PINS });
+            }
+        };
+        attach();
+        return () => {
+            isDetached = true;
+            if (marker) {
+                marker.map = null;
+            }
+        };
     }
 
     public getParameters(): IGoogleMapsParameters {

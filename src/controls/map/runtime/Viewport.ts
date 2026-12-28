@@ -27,9 +27,8 @@ export const WORLD_VIEW: IMapView = { center: { latitude: 20, longitude: 0 }, zo
 //fitBounds on a single point collapses to the max zoom level, so it needs its own fixed zoom
 const SINGLE_POINT_ZOOM = 15;
 const BOUNDS_PADDING = 48;
-const USER_LOCATION_ZOOM = 11;
 
-/** Moves the map's view: to the pins, to the user or wherever it is told. */
+/** Moves the map's view: to the pins or wherever it is told. */
 export class Viewport {
     private _events = new EventEmitter<IViewportEvents>();
     private _map: IMap;
@@ -60,12 +59,6 @@ export class Viewport {
         if (view) {
             this.setView(view);
         }
-    }
-
-    /** Asks the browser where the user is and moves there; rejects when it does not tell. */
-    public async showUserLocation(): Promise<void> {
-        const { coords } = await new Promise<GeolocationPosition>((resolve, reject) => navigator.geolocation.getCurrentPosition(resolve, reject));
-        this.setView({ center: { latitude: coords.latitude, longitude: coords.longitude }, zoom: USER_LOCATION_ZOOM });
     }
 
     public destroy(): void {

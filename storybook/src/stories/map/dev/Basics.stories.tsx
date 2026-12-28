@@ -1,6 +1,6 @@
 import React from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { EmptyMaps, GoogleOnLoadMap, MaxZoomMaps, OnLoadMaps } from '../../../map/dev/BasicsMaps'
+import { EmptyMaps, GoogleOnLoadMap, MapBesideGrid, MaxZoomMaps, OnLoadMaps } from '../../../map/dev/BasicsMaps'
 
 const meta = {
     title: 'Dev/Map/Basics',
@@ -27,6 +27,11 @@ export const OnLoad: Story = {
 export const Empty: Story = {
     name: 'Without pins',
     render: () => <div style={{ padding: 18 }}><EmptyMaps /></div>,
+}
+
+export const BesideGrid: Story = {
+    name: 'Beside a grid',
+    render: () => <div style={{ padding: 18 }}><MapBesideGrid /></div>,
 }
 
 export const MaxZoom: Story = {

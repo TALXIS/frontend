@@ -1,7 +1,7 @@
-import type { Map as LeafletMap } from "leaflet";
+import { divIcon, marker, type Map as LeafletMap } from "leaflet";
 import { EventEmitter } from "@talxis/client-libraries";
 import type { IEventSubscriber } from "@core";
-import type { IMapLibrary } from "../../interfaces";
+import type { IMapLibrary, IMapPoint } from "../../interfaces";
 import type { IMap } from "../../runtime/MapRuntime";
 import type { IMapView, IMapViewRequest, Viewport } from "../../runtime/Viewport";
 
@@ -43,6 +43,8 @@ export interface ILeafletConstructorParameters {
 
 const OPEN_STREET_MAP_TILES = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
 const OPEN_STREET_MAP_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+//Leaflet stacks its markers by their height on the screen
+const UNDER_PINS = -10000;
 
 export class Leaflet implements ILeaflet {
     public readonly events = new EventEmitter<ILeafletEvents>();
@@ -69,6 +71,14 @@ export class Leaflet implements ILeaflet {
         }
         const { lat, lng } = this._instance.getCenter();
         return { center: { latitude: lat, longitude: lng }, zoom: this._instance.getZoom() };
+    }
+
+    public attachElement(element: HTMLElement, point: IMapPoint): () => void {
+        //an empty className drops the white square Leaflet draws behind a div icon
+        const icon = divIcon({ html: element, className: '', iconSize: [0, 0] });
+        const attached = marker([point.latitude, point.longitude], { icon, interactive: false, keyboard: false, zIndexOffset: UNDER_PINS });
+        attached.addTo(this._instance!);
+        return () => attached.remove();
     }
 
     public getTiles(): ILeafletTiles {

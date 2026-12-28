@@ -1,6 +1,6 @@
 import { getClassNames, useLatest } from "@core";
 import type { ILoadingBoundaryComponents } from "@ui/loading-boundary";
-import { useDataProvider } from "@controls/dataset-control/adapters/root";
+import { useDatasetControl } from "@controls/dataset-control/adapters/root";
 import { IRuntimeHostComponents, IRuntimeMountErrorComponents, RuntimeHost } from "@controls/runtime-host";
 import { IMapProps } from "./interfaces";
 import { MapRuntime } from "./runtime/MapRuntime";
@@ -20,9 +20,9 @@ export interface IMapComponents {
 
 /** Shows the records of the DatasetControl around it as pins, drawn by its library module. */
 export const MapRoot = (props: IMapProps) => {
-    const provider = useDataProvider();
+    const datasetControl = useDatasetControl();
     const propsRef = useLatest(props);
-    const createRuntime = () => new MapRuntime({ provider, getProps: () => propsRef.current });
+    const createRuntime = () => new MapRuntime({ datasetControl, getProps: () => propsRef.current });
 
     const { container, loading, errorMessage } = props.components ?? {};
     const runtimeContainer: IRuntimeHostComponents['container'] = {

@@ -1,7 +1,8 @@
 import { IDataProvider, IRecord } from "@talxis/client-libraries";
-import { IRuntime, IServiceRegistry, Runtime, RuntimeStatus, ServiceRegistry } from "@core";
-import type { IMapDefaultView, IMapFieldMapping, IMapModule, IMapModuleLocator, IMapModuleMap, IMapPoint, IMapProps } from "../interfaces";
-import { Viewport } from "./Viewport";
+import { HookRegistry, IRuntime, IServiceRegistry, Runtime, RuntimeStatus, ServiceRegistry } from "@core";
+import type { IDatasetControl } from "@controls/dataset-control/runtime/interfaces";
+import type { IMapFieldMapping, IMapHooks, IMapModule, IMapModuleLocator, IMapModuleMap, IMapPoint, IMapProps, IMapSurface, MapSurfacesHook } from "../interfaces";
+import { IMapViewRequest, Viewport } from "./Viewport";
 
 /** What the map's modules provide; each module adds its own entry. */
 export interface IMapServiceMap { }
@@ -10,7 +11,10 @@ export type IMapServiceRegistry = IServiceRegistry<IMapServiceMap>;
 
 /** Where the provider's records sit and where the view goes, whatever draws them. */
 export interface IMap extends IRuntime {
+    readonly hooks: IMapHooks;
     readonly services: IMapServiceRegistry;
+    readonly datasetControl: IDatasetControl;
+    /** Where the records come from. */
     readonly provider: IDataProvider;
     /** Asks the library to move its map to the pins. */
     readonly viewport: Viewport;
@@ -20,26 +24,40 @@ export interface IMap extends IRuntime {
     getFieldMapping(): IMapFieldMapping;
     /** Where the record's pin goes; `undefined` when its position is not a number. */
     getPoint(record: IRecord): IMapPoint | undefined;
+    /** Whether any current record has a position. */
+    hasPins(): boolean;
+    /** What the modules draw on the map. */
+    getSurfaces(): IMapSurface[];
 }
 
 export interface IMapRuntimeParameters {
-    provider: IDataProvider;
+    /** The DatasetControl the map is inside; its provider is the map's. */
+    datasetControl: IDatasetControl;
     getProps: () => IMapProps;
 }
 
 export class MapRuntime extends Runtime<IMapModuleMap, IMap> implements IMap {
+    public readonly hooks = {
+        surfaces: new HookRegistry<MapSurfacesHook>(),
+    };
     public readonly services = new ServiceRegistry<IMapServiceMap>();
     private _getProps: () => IMapProps;
+    private _datasetControl: IDatasetControl;
     private _provider: IDataProvider;
     private _viewport: Viewport;
     private _fieldMapping?: IMapFieldMapping;
-    private _defaultView?: IMapDefaultView;
+    private _defaultView?: IMapViewRequest;
 
     constructor(parameters: IMapRuntimeParameters) {
         super();
         this._getProps = parameters.getProps;
-        this._provider = parameters.provider;
+        this._datasetControl = parameters.datasetControl;
+        this._provider = parameters.datasetControl.provider;
         this._viewport = new Viewport({ map: this });
+    }
+
+    public get datasetControl(): IDatasetControl {
+        return this._datasetControl;
     }
 
     public get provider(): IDataProvider {
@@ -73,6 +91,16 @@ export class MapRuntime extends Runtime<IMapModuleMap, IMap> implements IMap {
         }
     }
 
+    public hasPins(): boolean {
+        return this._provider.getRecords().some(record => this.getPoint(record));
+    }
+
+    public getSurfaces(): IMapSurface[] {
+        const surfaces: IMapSurface[] = [];
+        this.hooks.surfaces.apply(surfaces);
+        return surfaces;
+    }
+
     protected getModules(): IMapModule[] {
         return this._getProps().modules;
     }
@@ -94,33 +122,10 @@ export class MapRuntime extends Runtime<IMapModuleMap, IMap> implements IMap {
     }
 
     private _onStatusChanged = (status: RuntimeStatus): void => {
-        if (status === 'ready' && !this._hasPins()) {
-            this._showDefaultView();
-        }
-    };
-
-    private async _showDefaultView(): Promise<void> {
-        if (!this._defaultView) {
-            return;
-        }
-        if (this._defaultView.geolocation === undefined) {
+        if (status === 'ready' && this._defaultView && !this.hasPins()) {
             this._viewport.setView(this._defaultView);
         }
-        else if (this._defaultView.geolocation) {
-            try {
-                await this._viewport.showUserLocation();
-                //records may have arrived while the user was being asked
-                this._viewport.fit();
-            }
-            catch {
-                //a user who declines keeps the starting view
-            }
-        }
-    }
-
-    private _hasPins(): boolean {
-        return this._provider.getRecords().some(record => this.getPoint(record));
-    }
+    };
 
     private _assertColumnsLoaded(fieldMapping: IMapFieldMapping): void {
         const columns = this._provider.getColumnsMap();

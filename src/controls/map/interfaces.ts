@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { IRuntimeModule, IServiceLocator } from "@core";
+import type { IHookPoint, IRuntimeModule, IServiceLocator } from "@core";
 import type { IMap } from "./runtime/MapRuntime";
 import type { IMapView, IMapViewRequest } from "./runtime/Viewport";
 import type { IMapComponents } from "./Map";
@@ -28,6 +28,11 @@ export interface IMapLibrary {
     getInstance(): unknown;
     /** What the map shows now; `undefined` until it is drawn. */
     getView(): IMapView | undefined;
+    /**
+     * Holds an element of no size at the point, under the pins.
+     * @returns Detaches it.
+     */
+    attachElement(element: HTMLElement, point: IMapPoint): () => void;
 }
 
 /** The instances the map's modules return, by name; extend it for a module of your own. */
@@ -40,16 +45,26 @@ export interface IMapModule<TName extends keyof IMapModuleMap = keyof IMapModule
 
 export type IMapModuleLocator = IServiceLocator<IMapModuleMap>;
 
-/** A view of its own, or with `geolocation` the user's location, which the browser asks for. */
-export type IMapDefaultView =
-    | (IMapViewRequest & { geolocation?: never })
-    | { geolocation: boolean; center?: never; zoom?: never; bounds?: never; padding?: never };
+/** Something a module draws on the map. */
+export interface IMapSurface {
+    key: string;
+    /** What it draws, or `null` while the module has nothing to show. */
+    onRender: () => JSX.Element | null;
+}
+
+/** A hook over what the modules draw on the map. */
+export type MapSurfacesHook = (surfaces: IMapSurface[]) => void;
+
+export interface IMapHooks {
+    /** What the modules draw on the map. */
+    readonly surfaces: IHookPoint<MapSurfacesHook>;
+}
 
 /** What the map's `onLoad` returns. */
 export interface IMapLoadResult {
     fieldMapping: IMapFieldMapping;
     /** Where the map looks when the first load has no pins; the whole world when left out. */
-    defaultView?: IMapDefaultView;
+    defaultView?: IMapViewRequest;
 }
 
 export interface IMapProps {
@@ -68,4 +83,11 @@ export interface IMapProps {
     components?: IMapComponents;
     /** Drawn in the map's box once its modules have loaded, such as the library's map. */
     children?: ReactNode;
+}
+
+declare module "@controls/dataset-control/runtime/interfaces" {
+    interface IDatasetControlControlMap {
+        /** The Map in the body, while one is drawn. */
+        map: IMap;
+    }
 }

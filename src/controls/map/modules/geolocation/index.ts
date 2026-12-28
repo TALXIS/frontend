@@ -1,0 +1,7 @@
+import type * as GeolocationNamespaceModule from './namespace';
+
+export * from './createGeolocationModule';
+/** What the geolocation module draws, as adapters and as plain UI. */
+export type IGeolocationNamespace = typeof GeolocationNamespaceModule;
+export type { IGeolocationUi } from './ui';
+export type { IGeolocation, IGeolocationComponents, IGeolocationEvents, IGeolocationParameters } from './Geolocation';

@@ -1,6 +1,6 @@
 import React from 'react'
 import { DefaultButton, Text, TextField } from '@fluentui/react'
-import { DatasetControl, Map, PcfContextProvider, type IMap, type IMapLoadResult, type IMapView } from '@talxis/frontend'
+import { DatasetControl, Grid, Map, PcfContextProvider, type IGrid, type IMap, type IMapLoadResult, type IMapView } from '@talxis/frontend'
 import { DataTypes, MemoryDataProvider } from '@talxis/frontend/data'
 
 const OFFICES = [
@@ -9,7 +9,7 @@ const OFFICES = [
     { id: 'berlin', name: 'Berlin', lat: 52.5180, lng: 13.3890, warehouseLat: 52.4000, warehouseLng: 13.0500 },
 ]
 
-const loadOffices = async () => ({
+export const loadOffices = async () => ({
     provider: new MemoryDataProvider({
         dataSource: OFFICES,
         metadata: { PrimaryIdAttribute: 'id', PrimaryNameAttribute: 'name', LogicalName: 'office' },
@@ -20,7 +20,7 @@ const loadOffices = async () => ({
     }),
 })
 
-const loadNoOffices = async () => {
+export const loadNoOffices = async () => {
     const store = await loadOffices()
     store.provider.setDataSource([])
     return store
@@ -29,8 +29,7 @@ const loadNoOffices = async () => {
 export const loadOfficePins = (): IMapLoadResult => ({ fieldMapping: { latitude: 'lat', longitude: 'lng' } })
 const loadWarehousePins = (): IMapLoadResult => ({ fieldMapping: { latitude: 'warehouseLat', longitude: 'warehouseLng' } })
 
-const loadPinsOrUserLocation = (): IMapLoadResult => ({ ...loadOfficePins(), defaultView: { geolocation: true } })
-const loadPinsOrPrague = (): IMapLoadResult => ({ ...loadOfficePins(), defaultView: { center: { latitude: 50.0755, longitude: 14.4378 }, zoom: 11 } })
+export const loadPinsOrPrague = (): IMapLoadResult => ({ ...loadOfficePins(), defaultView: { center: { latitude: 50.0755, longitude: 14.4378 }, zoom: 11 } })
 const loadPinsOrAlps = (): IMapLoadResult => ({ ...loadOfficePins(), defaultView: { bounds: { north: 48, south: 45, west: 6, east: 14 }, padding: 16 } })
 
 const loadOfficePinsSlowly = async (): Promise<IMapLoadResult> => {
@@ -89,33 +88,21 @@ export const OnLoadMaps = () => {
     </PcfContextProvider>
 }
 
-const LocatableMap = () => {
+const MovableMap = () => {
     const [map, setMap] = React.useState<IMap>()
-    const [message, setMessage] = React.useState('')
     const [savedView, setSavedView] = React.useState<IMapView>()
-    const onLocate = async () => {
-        try {
-            await map?.viewport.showUserLocation()
-            setMessage('')
-        }
-        catch (error) {
-            setMessage((error as GeolocationPositionError).message)
-        }
-    }
     return <>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-            <DefaultButton text='My location' onClick={onLocate} />
             <DefaultButton text='Prague' onClick={() => map?.viewport.setView({ center: { latitude: 50.0755, longitude: 14.4378 }, zoom: 11 })} />
             <DefaultButton text='Show all' onClick={() => map?.viewport.fit()} />
             <DefaultButton text='Remember view' onClick={() => setSavedView(map?.viewport.getCurrentView())} />
             <DefaultButton text='Go back to it' disabled={!savedView} onClick={() => savedView && map?.viewport.setView(savedView)} />
-            <Text>{message}</Text>
         </div>
         <Map.Leaflet.Root onLoad={loadOfficePins} onReady={setMap} height='280px' />
     </>
 }
 
-/** Where a map without a pin looks, and moving it to the user. */
+/** Where a map without a pin looks, and moving it. */
 export const EmptyMaps = () => <PcfContextProvider>
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(480px, 100%), 1fr))', gap: 32 }}>
         <MapSection title='By default: stays on the whole world' onLoad={loadNoOffices}>
@@ -130,20 +117,39 @@ export const EmptyMaps = () => <PcfContextProvider>
         <MapSection title='A default view with records: the pins win'>
             <Map.Leaflet.Root onLoad={loadPinsOrAlps} height='320px' />
         </MapSection>
-        <MapSection title='The user&apos;s location: asks, and stays on the whole world when declined' onLoad={loadNoOffices}>
-            <Map.Leaflet.Root onLoad={loadPinsOrUserLocation} height='320px' />
-        </MapSection>
-        <MapSection title='The user&apos;s location with records: never asks'>
-            <Map.Leaflet.Root onLoad={loadPinsOrUserLocation} height='320px' />
-        </MapSection>
         <MapSection title='Moved by buttons'>
-            <LocatableMap />
+            <MovableMap />
         </MapSection>
         <MapSection title='Position columns not loaded: the map fails and names them'>
             <Map.Leaflet.Root onLoad={loadMissingColumns} height='320px' />
         </MapSection>
     </div>
 </PcfContextProvider>
+
+const showOpenedOnMap = (grid: IGrid) => {
+    grid.hooks.openRecord.add(request => {
+        request.isHandled = true
+        const map = grid.datasetControl.controls.find('map')
+        const point = map?.getPoint(request.record)
+        if (point) {
+            map?.viewport.setView({ center: point, zoom: 13 })
+        }
+    })
+}
+
+/** A grid that finds the map beside it through their `DatasetControl`. */
+export const MapBesideGrid = () => {
+    const [isMapShown, setIsMapShown] = React.useState(true)
+    return <PcfContextProvider>
+        <DefaultButton text={isMapShown ? 'Hide the map' : 'Show the map'} onClick={() => setIsMapShown(!isMapShown)} style={{ marginBottom: 16 }} />
+        <MapSection title='Open an office to see it on the map'>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+                <Grid.ClientSide onSetup={showOpenedOnMap} />
+                {isMapShown && <Map.Leaflet.Root onLoad={loadOfficePins} height='320px' />}
+            </div>
+        </MapSection>
+    </PcfContextProvider>
+}
 
 /** The same tiles zoomed in as far as each map allows. */
 export const MaxZoomMaps = () => <PcfContextProvider>
