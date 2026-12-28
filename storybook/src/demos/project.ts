@@ -17,14 +17,11 @@ export interface IProjectFile extends IGridExampleFile {
     language: 'json' | 'typescript' | 'html'
 }
 
-const usesMap = (files: IGridExampleFile[]) => files.some(file => /Map.Leaflet/.test(file.code))
-
 const usesPackage = (files: IGridExampleFile[], name: string) => files.some(file => file.code.includes(`from '${name}'`))
 
 const toJson = (value: object) => JSON.stringify(value, null, 2) + '\n'
 
 const createPackageJson = (parameters: IProjectParameters) => {
-    const isMap = usesMap(parameters.files)
     return toJson({
         name: parameters.name,
         private: true,
@@ -35,7 +32,6 @@ const createPackageJson = (parameters: IProjectParameters) => {
             '@fluentui/react': '8.121.5',
             '@talxis/frontend': 'latest',
             ...usesPackage(parameters.files, 'dayjs') ? { dayjs: '^1.11.10' } : {},
-            ...isMap ? { leaflet: '^1.9.4' } : {},
             react: '^17.0.2',
             'react-dom': '^17.0.2',
         },
@@ -89,12 +85,11 @@ const createIndexHtml = (title: string) => `<!doctype html>
 `
 
 const createMain = (parameters: IProjectParameters) => {
-    const cssImports = usesMap(parameters.files) ? `import 'leaflet/dist/leaflet.css'\n` : ''
     const props = parameters.appProps ? `\nconst APP_PROPS = ${JSON.stringify(parameters.appProps, null, 4)} as const\n` : ''
     const attributes = parameters.appProps ? ' {...APP_PROPS}' : ''
     return `import ReactDOM from 'react-dom'
 import { App } from '@talxis/frontend'
-${cssImports}import { GridExample } from './GridExample'
+import { GridExample } from './GridExample'
 ${props}
 //the library supports React 16.8 and 17, so it mounts with ReactDOM.render
 ReactDOM.render(<App>
@@ -112,7 +107,7 @@ export const createProjectFiles = (parameters: IProjectParameters): IProjectFile
     {
         name: 'src/main.tsx',
         language: 'typescript',
-        purpose: usesMap(parameters.files) ? 'The app inside App, and Leaflet\'s CSS.' : 'The app inside App, which gives every control what it needs.',
+        purpose: 'The app inside App, which gives every control what it needs.',
         code: createMain(parameters),
     },
     ...parameters.files.map((file, index): IProjectFile => ({

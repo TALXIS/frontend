@@ -3,7 +3,6 @@ import React, { useEffect, useState } from 'react';
 import { DocsContainer, DocsContainerProps } from '@storybook/addon-docs/blocks';
 import { GLOBALS_UPDATED } from 'storybook/internal/core-events';
 import { INITIAL_VIEWPORTS } from 'storybook/viewport';
-import 'leaflet/dist/leaflet.css';
 import { App, createThemeBuilder } from '@talxis/frontend';
 import { APPLICATION_THEME_COLORS, FLUENT_THEMES, onSystemColorSchemeChange, resolveColorScheme, THEME_GLOBAL } from './fluentTheme';
 import { ModuleRegistry, ValidationModule } from 'ag-grid-community';

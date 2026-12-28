@@ -20,7 +20,7 @@ export interface ILeafletProps extends Omit<IMapProps, 'modules' | 'components' 
     components?: IMapComponents & ILeafletComponents;
 }
 
-/** A `Map` drawn with Leaflet, over OpenStreetMap tiles unless told otherwise; import Leaflet's CSS in your app. */
+/** A `Map` drawn with Leaflet, over OpenStreetMap tiles unless told otherwise. */
 export const LeafletRoot = (props: ILeafletProps) => {
     const { tileUrl, attribution, maxZoom, modules, components, children, ...mapProps } = props;
     const { map, marker, ...mapComponents } = components ?? {};

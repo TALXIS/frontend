@@ -39,7 +39,7 @@ const LeafletMapRoot = (props: ILeafletMapProps) => {
     });
 };
 
-/** A Leaflet map over a tile layer; Leaflet's CSS is the app's to import. */
+/** A Leaflet map over a tile layer; it needs the module, or Leaflet's CSS imported by the app. */
 export const LeafletMap = Object.assign(LeafletMapRoot, {
     /** The react-leaflet map container. */
     Container: MapContainer,
