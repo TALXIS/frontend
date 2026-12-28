@@ -31,6 +31,6 @@ export const loadVisits = async () => ({
     provider: new MemoryDataProvider({
         dataSource: VISITS,
         columns: COLUMNS,
-        metadata: { PrimaryIdAttribute: 'visitid', PrimaryNameAttribute: 'customer', LogicalName: 'visit' },
+        metadata: { PrimaryIdAttribute: 'visitid', PrimaryNameAttribute: 'customer', LogicalName: 'visit', QuickFindColumns: ['customer', 'technician'] },
     }),
 })

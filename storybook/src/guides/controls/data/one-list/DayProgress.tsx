@@ -6,5 +6,5 @@ import { DONE } from './visits'
 export const DayProgress = () => {
     const visits = useDataProviderEvents(['onNewDataLoaded', 'onRecordColumnValueChanged']).getRecords()
     const done = visits.filter(visit => Number(visit.getValue('status')) === DONE).length
-    return <ProgressIndicator label={`${done} of ${visits.length} visits done`} percentComplete={done / visits.length} barHeight={6} />
+    return <ProgressIndicator label={`${done} of ${visits.length} visits done`} percentComplete={visits.length > 0 ? done / visits.length : 0} barHeight={6} />
 }

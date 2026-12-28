@@ -9,6 +9,14 @@ const HALF = { root: { flexBasis: 340 } }
 const loadPins = () => ({ fieldMapping: { latitude: 'lat', longitude: 'lng' } })
 
 const GridExample = () => <DatasetControl.Root onLoad={loadVisits}>
+    <DatasetControl.Header>
+        <DatasetControl.Header.Start>
+            <DatasetControl.Ribbon />
+        </DatasetControl.Header.Start>
+        <DatasetControl.Header.End>
+            <DatasetControl.QuickFind />
+        </DatasetControl.Header.End>
+    </DatasetControl.Header>
     <DatasetControl.Body>
         <DayProgress />
         <Stack horizontal wrap tokens={{ childrenGap: 12 }}>

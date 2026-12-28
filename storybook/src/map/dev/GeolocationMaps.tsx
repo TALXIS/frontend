@@ -6,6 +6,7 @@ import { ApiKeyGate, MapSection, loadNoOffices, loadOfficePins, loadPinsOrPrague
 const DEFAULTS = [createGeolocationModule()]
 const WITHOUT_DOT = [createGeolocationModule({ enableLocationDot: false })]
 const ON_REQUEST = [createGeolocationModule({ enableLocateOnLoad: false })]
+const ON_REQUEST_WITHOUT_BUTTON = [createGeolocationModule({ enableLocateOnLoad: false, enableLocationButton: false })]
 const WITHOUT_BUTTON = [createGeolocationModule({ enableLocationButton: false })]
 const REPLACED_DOT = [createGeolocationModule({ components: { locationDot: { onRender: () => <Text variant='xxLarge'>🧍</Text> } } })]
 
@@ -31,7 +32,7 @@ const LocatableMap = () => {
             <DefaultButton text='Show all' disabled={!map} onClick={() => map?.viewport.fit()} />
             <Text>{message}</Text>
         </div>
-        <Map.Leaflet.Root onLoad={loadOfficePins} onReady={setMap} modules={ON_REQUEST} height='280px' />
+        <Map.Leaflet.Root onLoad={loadOfficePins} onReady={setMap} modules={ON_REQUEST_WITHOUT_BUTTON} height='280px' />
     </>
 }
 
