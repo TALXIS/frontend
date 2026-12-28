@@ -5343,6 +5343,7 @@ declare const useMap: typeof import('@talxis/frontend').useMap;
 declare const useMapModule: typeof import('@talxis/frontend').useMapModule;
 declare const useMapRecords: typeof import('@talxis/frontend').useMapRecords;
 declare const useMapRecord: typeof import('@talxis/frontend').useMapRecord;
+declare const createGeolocationModule: typeof import('@talxis/frontend').createGeolocationModule;
 type IGoogleMapsProps = import('@talxis/frontend').IGoogleMapsProps;
 type ILeafletProps = import('@talxis/frontend').ILeafletProps;
 type IMapModule<TName extends keyof import('@talxis/frontend').IMapModuleMap = keyof import('@talxis/frontend').IMapModuleMap> = import('@talxis/frontend').IMapModule<TName>;

@@ -6,6 +6,7 @@ import { ApiKeyGate, MapSection, loadNoOffices, loadOfficePins, loadPinsOrPrague
 const DEFAULTS = [createGeolocationModule()]
 const WITHOUT_DOT = [createGeolocationModule({ enableLocationDot: false })]
 const ON_REQUEST = [createGeolocationModule({ enableLocateOnLoad: false })]
+const WITHOUT_BUTTON = [createGeolocationModule({ enableLocationButton: false })]
 const REPLACED_DOT = [createGeolocationModule({ components: { locationDot: { onRender: () => <Text variant='xxLarge'>🧍</Text> } } })]
 
 const ViennaAnchor = () => <Map.Anchor point={{ latitude: 48.2082, longitude: 16.3738 }}>
@@ -26,7 +27,7 @@ const LocatableMap = () => {
     }
     return <>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-            <DefaultButton text='My location' disabled={!map} onClick={onLocate} />
+            <DefaultButton text='Go to my location' disabled={!map} onClick={onLocate} />
             <DefaultButton text='Show all' disabled={!map} onClick={() => map?.viewport.fit()} />
             <Text>{message}</Text>
         </div>
@@ -49,7 +50,13 @@ export const GeolocationMaps = () => <PcfContextProvider>
         <MapSection title='Without the dot' onLoad={loadNoOffices}>
             <Map.Leaflet.Root onLoad={loadOfficePins} modules={WITHOUT_DOT} height='320px' />
         </MapSection>
-        <MapSection title='Asked by a button only'>
+        <MapSection title='Asked by Go to my location in the ribbon only'>
+            <Map.Leaflet.Root onLoad={loadOfficePins} modules={ON_REQUEST} height='320px' />
+        </MapSection>
+        <MapSection title='A ribbon without Go to my location'>
+            <Map.Leaflet.Root onLoad={loadOfficePins} modules={WITHOUT_BUTTON} height='320px' />
+        </MapSection>
+        <MapSection title='Asked by a button of the app&apos;s own'>
             <LocatableMap />
         </MapSection>
         <MapSection title='A replaced dot' onLoad={loadNoOffices}>

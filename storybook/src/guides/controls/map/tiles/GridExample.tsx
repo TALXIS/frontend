@@ -1,9 +1,8 @@
 import React from 'react'
-import { Map, DatasetControl, useTheme } from '@talxis/frontend'
-import { ChoiceGroup, IChoiceGroupOption } from '@fluentui/react'
+import { DatasetControl, Map, useTheme } from '@talxis/frontend'
 import { loadCities } from './cities'
 
-const FIELD_MAPPING = { latitude: 'lat', longitude: 'lng' }
+const loadPins = () => ({ fieldMapping: { latitude: 'lat', longitude: 'lng' } })
 
 const ESRI = 'Tiles &copy; <a href="https://www.esri.com">Esri</a>'
 
@@ -14,25 +13,27 @@ const TILES: { [key: string]: { tileUrl?: string; attribution?: string } } = {
     satellite: { tileUrl: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', attribution: ESRI },
 }
 
-const OPTIONS: IChoiceGroupOption[] = [
-    { key: 'streets', text: 'Streets' },
-    { key: 'dark', text: 'Dark' },
-    { key: 'satellite', text: 'Satellite' },
-]
-
 const GridExample = () => {
     //tiles ignore the app theme, so the dark theme starts on dark tiles
     const [tiles, setTiles] = React.useState(useTheme().isInverted ? 'dark' : 'streets')
 
-    return <div>
-        <ChoiceGroup
-            label='Tiles'
-            selectedKey={tiles}
-            options={OPTIONS}
-            onChange={(_, option) => option && setTiles(option.key)}
-            styles={{ flexContainer: { display: 'flex', gap: 16 } }} />
-        <DatasetControl.Root onLoad={loadCities}>
-            <Map.Leaflet.Root fieldMapping={FIELD_MAPPING} height='440px' {...TILES[tiles]} />
-        </DatasetControl.Root>
-    </div>
+    const loadCommands = () => [
+        { id: 'streets', label: 'Streets', icon: { name: 'Street' }, onExecute: () => setTiles('streets') },
+        { id: 'dark', label: 'Dark', icon: { name: 'ClearNight' }, onExecute: () => setTiles('dark') },
+        { id: 'satellite', label: 'Satellite', icon: { name: 'Globe' }, onExecute: () => setTiles('satellite') },
+    ]
+
+    return <DatasetControl.Root onLoad={loadCities}>
+        <DatasetControl.Header>
+            <DatasetControl.Header.Start>
+                <DatasetControl.Ribbon enableRefresh={false} onLoad={loadCommands} />
+            </DatasetControl.Header.Start>
+            <DatasetControl.Header.End>
+                <DatasetControl.QuickFind />
+            </DatasetControl.Header.End>
+        </DatasetControl.Header>
+        <DatasetControl.Body>
+            <Map.Leaflet.Root onLoad={loadPins} height='440px' {...TILES[tiles]} />
+        </DatasetControl.Body>
+    </DatasetControl.Root>
 }

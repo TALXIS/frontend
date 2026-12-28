@@ -4,12 +4,25 @@ import { DatasetControl, Field, Map } from '@talxis/frontend'
 import { loadSites, STATUSES } from './sites'
 import { SITE_MARKER } from './SiteMarker'
 
-const FIELD_MAPPING = { latitude: 'lat', longitude: 'lng' }
+const loadPins = () => ({ fieldMapping: { latitude: 'lat', longitude: 'lng' } })
 
 const GridExample = () => <DatasetControl.Root onLoad={loadSites}>
-    <Map.Leaflet.Root fieldMapping={FIELD_MAPPING} height='460px' components={{ marker: SITE_MARKER }}>
-        <Stack horizontal wrap tokens={{ childrenGap: 8, padding: '8px 0 0' }}>
-            {STATUSES.map(status => <Field.OptionSet key={status.Value} label={status.Label} color={status.Color} />)}
-        </Stack>
-    </Map.Leaflet.Root>
+    <DatasetControl.Header>
+        <DatasetControl.Header.Start>
+            <DatasetControl.Ribbon />
+        </DatasetControl.Header.Start>
+        <DatasetControl.Header.End>
+            <DatasetControl.QuickFind />
+        </DatasetControl.Header.End>
+    </DatasetControl.Header>
+    <DatasetControl.Body>
+        <Map.Leaflet.Root onLoad={loadPins} height='460px' components={{ marker: SITE_MARKER }} />
+    </DatasetControl.Body>
+    <DatasetControl.Footer>
+        <DatasetControl.Footer.Start>
+            <Stack horizontal wrap tokens={{ childrenGap: 8 }}>
+                {STATUSES.map(status => <Field.OptionSet key={status.Value} label={status.Label} color={status.Color} />)}
+            </Stack>
+        </DatasetControl.Footer.Start>
+    </DatasetControl.Footer>
 </DatasetControl.Root>

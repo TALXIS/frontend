@@ -5,7 +5,7 @@ import { getStatus } from './vans'
 import { listenToVans } from './server'
 import { VanList } from './VanList'
 
-const FIELD_MAPPING = { latitude: 'lat', longitude: 'lng' }
+const loadPins = () => ({ fieldMapping: { latitude: 'lat', longitude: 'lng' } })
 
 const VanPin = (props: React.ComponentProps<typeof Map.Ui.Marker.Pin>) => <Map.Ui.Marker.Pin {...props} color={getStatus(useMapRecord())?.Color} />
 
@@ -32,7 +32,7 @@ export const LiveVans = () => {
             <VanList vans={provider.getRecords()} />
         </Stack.Item>
         <Stack.Item grow={3} styles={{ root: { flexBasis: 320 } }}>
-            <Map.Leaflet.Root fieldMapping={FIELD_MAPPING} height='340px' components={{ marker: MARKER }} />
+            <Map.Leaflet.Root onLoad={loadPins} height='340px' components={{ marker: MARKER }} />
         </Stack.Item>
     </Stack>
 }

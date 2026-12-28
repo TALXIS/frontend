@@ -3,7 +3,7 @@ import { Text } from '@fluentui/react'
 import { DatasetControl, Map, useMapRecords } from '@talxis/frontend'
 import { loadCustomers } from './customers'
 
-const FIELD_MAPPING = { latitude: 'lat', longitude: 'lng' }
+const loadPins = () => ({ fieldMapping: { latitude: 'lat', longitude: 'lng' } })
 
 const CustomerCount = () => {
     const count = useMapRecords().length
@@ -21,7 +21,7 @@ const GridExample = () => <DatasetControl.Root onLoad={loadCustomers} height='50
     </DatasetControl.Header>
     <DatasetControl.Notifications />
     <DatasetControl.Body>
-        <Map.Leaflet.Root fieldMapping={FIELD_MAPPING}>
+        <Map.Leaflet.Root onLoad={loadPins}>
             <CustomerCount />
         </Map.Leaflet.Root>
     </DatasetControl.Body>

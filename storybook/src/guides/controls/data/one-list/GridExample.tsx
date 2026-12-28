@@ -6,7 +6,7 @@ import { VISIT_MARKER } from './VisitMarker'
 import { DayProgress } from './DayProgress'
 
 const HALF = { root: { flexBasis: 340 } }
-const FIELD_MAPPING = { latitude: 'lat', longitude: 'lng' }
+const loadPins = () => ({ fieldMapping: { latitude: 'lat', longitude: 'lng' } })
 
 const GridExample = () => <DatasetControl.Root onLoad={loadVisits}>
     <DatasetControl.Body>
@@ -16,7 +16,7 @@ const GridExample = () => <DatasetControl.Root onLoad={loadVisits}>
                 <Grid.ClientSide enableOptionSetColors modules={[createEditingModule({ enableAutoSave: true })]} />
             </Stack.Item>
             <Stack.Item grow styles={HALF}>
-                <Map.Leaflet.Root fieldMapping={FIELD_MAPPING} height='340px' components={{ marker: VISIT_MARKER }} />
+                <Map.Leaflet.Root onLoad={loadPins} height='340px' components={{ marker: VISIT_MARKER }} />
             </Stack.Item>
         </Stack>
     </DatasetControl.Body>

@@ -28,7 +28,9 @@ const DARK_TILES = {
     attribution: 'Tiles &copy; Esri',
 }
 
-const StoreMap = () => <Map.Leaflet.Root fieldMapping={{ latitude: 'lat', longitude: 'lng' }} height='100%' {...(useTheme().isInverted ? DARK_TILES : {})} />
+const loadPins = () => ({ fieldMapping: { latitude: 'lat', longitude: 'lng' } })
+
+const StoreMap = () => <Map.Leaflet.Root onLoad={loadPins} height='100%' {...(useTheme().isInverted ? DARK_TILES : {})} />
 
 export const MapTile = () => <DatasetControl.Root onLoad={loadStores} height='100%'>
     <StoreMap />

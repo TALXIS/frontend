@@ -4,7 +4,7 @@ import { Toggle } from '@fluentui/react'
 import { loadStores } from './stores'
 import { DeliveriesLayer } from './DeliveriesLayer'
 
-const FIELD_MAPPING = { latitude: 'lat', longitude: 'lng' }
+const loadPins = () => ({ fieldMapping: { latitude: 'lat', longitude: 'lng' } })
 
 const GridExample = () => {
     const [showDeliveries, setShowDeliveries] = React.useState(true)
@@ -18,10 +18,17 @@ const GridExample = () => {
         },
     }
 
-    return <div>
-        <Toggle label="Today's deliveries" inlineLabel checked={showDeliveries} onChange={(_, checked) => setShowDeliveries(!!checked)} />
-        <DatasetControl.Root onLoad={loadStores}>
-            <Map.Leaflet.Root fieldMapping={FIELD_MAPPING} height='440px' components={components} />
-        </DatasetControl.Root>
-    </div>
+    return <DatasetControl.Root onLoad={loadStores}>
+        <DatasetControl.Header>
+            <DatasetControl.Header.Start>
+                <Toggle label="Today's deliveries" inlineLabel checked={showDeliveries} onChange={(_, checked) => setShowDeliveries(!!checked)} />
+            </DatasetControl.Header.Start>
+            <DatasetControl.Header.End>
+                <DatasetControl.QuickFind />
+            </DatasetControl.Header.End>
+        </DatasetControl.Header>
+        <DatasetControl.Body>
+            <Map.Leaflet.Root onLoad={loadPins} height='440px' components={components} />
+        </DatasetControl.Body>
+    </DatasetControl.Root>
 }

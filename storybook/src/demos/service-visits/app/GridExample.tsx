@@ -1,13 +1,13 @@
 import React from 'react'
 import { createRowSelectionModule, DatasetControl, Grid, Map, useTheme } from '@talxis/frontend'
-import type { IGrid, ILeaflet, ILeafletComponents, IMap } from '@talxis/frontend'
+import type { IGrid, ILeaflet, ILeafletComponents } from '@talxis/frontend'
 import { Stack } from '@fluentui/react'
 import { VisitCard } from './VisitCard'
 import { VISIT_PIN } from './VisitPin'
 import { VisitsRibbon } from './VisitsRibbon'
 import { loadVisits } from './views'
 
-const FIELD_MAPPING = { latitude: 'lat', longitude: 'lng' }
+const loadPins = () => ({ fieldMapping: { latitude: 'lat', longitude: 'lng' } })
 const MAP_COMPONENTS: ILeafletComponents = { marker: { pin: VISIT_PIN, popup: { onRender: () => <VisitCard /> } } }
 
 //map tiles do not follow the app's theme
@@ -24,15 +24,15 @@ const MAP_STYLES = { root: { flex: '3 1 340px' } }
 
 export const GridExample = () => {
     const isDark = useTheme().isInverted
-    const mapRef = React.useRef<IMap>()
 
     const onGridSetup = (grid: IGrid) => {
         //a click on a customer picks the visit and flies to its pin
         grid.hooks.openRecord.add(request => {
             request.isHandled = true
-            const point = mapRef.current?.getPoint(request.record)
-            if (point) {
-                (mapRef.current?.modules.get('library') as ILeaflet).getInstance()?.flyTo([point.latitude, point.longitude], 13)
+            const map = grid.datasetControl.controls.find('map')
+            const point = map?.getPoint(request.record)
+            if (map && point) {
+                (map.modules.get('library') as ILeaflet).getInstance()?.flyTo([point.latitude, point.longitude], 13)
             }
         })
     }
@@ -54,7 +54,7 @@ export const GridExample = () => {
                     <Grid.ClientSide enableOptionSetColors modules={gridModules} onSetup={onGridSetup} />
                 </Stack.Item>
                 <Stack.Item styles={MAP_STYLES}>
-                    <Map.Leaflet.Root fieldMapping={FIELD_MAPPING} height='580px' components={MAP_COMPONENTS} onReady={map => { mapRef.current = map }} {...(isDark ? DARK_TILES : {})} />
+                    <Map.Leaflet.Root onLoad={loadPins} height='580px' components={MAP_COMPONENTS} {...(isDark ? DARK_TILES : {})} />
                 </Stack.Item>
             </Stack>
         </DatasetControl.Body>

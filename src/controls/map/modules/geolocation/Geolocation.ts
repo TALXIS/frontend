@@ -1,9 +1,11 @@
 import { createElement } from "react";
 import { EventEmitter } from "@talxis/client-libraries";
 import { HOOK_PRIORITY, type IEventSubscriber, type RuntimeStatus } from "@core";
+import type { IRibbonCommand } from "@controls/ribbon";
 import type { IMapPoint, IMapSurface } from "../../interfaces";
 import type { IMap } from "../../runtime/MapRuntime";
 import { LocationDot } from "./adapters/location-dot";
+import { GEOLOCATION_LABELS } from "./labels";
 import type { ILocationDotComponents } from "./ui/location-dot";
 
 /** The replaceable pieces of what the module draws, by the part they belong to. */
@@ -16,6 +18,8 @@ export interface IGeolocationParameters {
     enableLocateOnLoad?: boolean;
     /** Draws a dot where the user is, once known; defaults to `true`. */
     enableLocationDot?: boolean;
+    /** Adds Go to my location to the ribbon of the DatasetControl; defaults to `true`. */
+    enableLocationButton?: boolean;
     components?: IGeolocationComponents;
 }
 
@@ -42,6 +46,7 @@ export class Geolocation implements IGeolocation {
     private _map: IMap;
     private _parameters: IGeolocationParameters;
     private _userLocation?: IMapPoint;
+    private _removeCommandsHook?: () => void;
 
     constructor(map: IMap, parameters: IGeolocationParameters) {
         this._map = map;
@@ -49,9 +54,10 @@ export class Geolocation implements IGeolocation {
         if (parameters.enableLocationDot ?? true) {
             map.hooks.surfaces.add(this._onSurfaces, HOOK_PRIORITY.module);
         }
-        if (parameters.enableLocateOnLoad ?? true) {
-            map.lifecycle.events.addEventListener('onStatusChanged', this._onStatusChanged);
+        if (parameters.enableLocationButton ?? true) {
+            this._removeCommandsHook = map.datasetControl.ribbon.hooks.commands.add(this._addCommands, HOOK_PRIORITY.module);
         }
+        map.lifecycle.events.addEventListener('onStatusChanged', this._onStatusChanged);
     }
 
     public get events(): IEventSubscriber<IGeolocationEvents> {
@@ -75,6 +81,10 @@ export class Geolocation implements IGeolocation {
     }
 
     public destroy(): void {
+        if (this._removeCommandsHook) {
+            this._removeCommandsHook();
+            this._map.datasetControl.ribbon.reload();
+        }
         this._events.clearEventListeners();
     }
 
@@ -97,10 +107,31 @@ export class Geolocation implements IGeolocation {
     }
 
     private _onStatusChanged = (status: RuntimeStatus): void => {
-        if (status === 'ready') {
+        if (status !== 'ready') {
+            return;
+        }
+        if (this._removeCommandsHook) {
+            this._map.datasetControl.ribbon.reload();
+        }
+        if (this._parameters.enableLocateOnLoad ?? true) {
             this._locateOnLoad();
         }
     };
+
+    private _addCommands = (commands: IRibbonCommand[]): void => {
+        commands.push({
+            id: 'showUserLocation',
+            label: this._map.datasetControl.getLabels(GEOLOCATION_LABELS).get('geolocation.goToMyLocation'),
+            icon: { name: 'Location' },
+            disabled: this._map.lifecycle.getStatus() !== 'ready',
+            onExecute: () => this._onLocationButtonClicked(),
+        });
+    };
+
+    private async _onLocationButtonClicked(): Promise<void> {
+        const title = this._map.datasetControl.getLabels(GEOLOCATION_LABELS).get('geolocation.locateFailed');
+        await this._map.execute(() => this.showUserLocation(), { loading: { show: false }, error: { title, rethrow: false } });
+    }
 
     private _onSurfaces = (surfaces: IMapSurface[]): void => {
         surfaces.push({ key: 'geolocation', onRender: () => createElement(LocationDot, { components: this._parameters.components?.locationDot }) });

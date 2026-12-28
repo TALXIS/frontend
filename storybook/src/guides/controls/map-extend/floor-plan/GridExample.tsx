@@ -4,10 +4,12 @@ import { loadRooms } from './rooms'
 import { FloorPlan } from './FloorPlan'
 
 //no map library to wait for: the floor plan is plain HTML
-const FLOOR_PLAN: IMapModule = { name: 'library', onLoad: () => ({ getInstance: () => undefined }) }
+const FLOOR_PLAN: IMapModule = { name: 'library', onLoad: () => ({ getInstance: () => undefined, getView: () => undefined, attachElement: () => () => undefined }) }
+
+const loadPins = () => ({ fieldMapping: { latitude: 'y', longitude: 'x' } })
 
 const GridExample = () => <DatasetControl.Root onLoad={loadRooms}>
-    <Map.Root fieldMapping={{ latitude: 'y', longitude: 'x' }} modules={[FLOOR_PLAN]}>
+    <Map.Root onLoad={loadPins} modules={[FLOOR_PLAN]}>
         <FloorPlan />
     </Map.Root>
 </DatasetControl.Root>

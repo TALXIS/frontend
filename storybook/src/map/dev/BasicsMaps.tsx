@@ -52,7 +52,18 @@ const createFlakyLoad = () => {
 
 export const MapSection = (props: { title: string; onLoad?: typeof loadOffices; children: React.ReactNode }) => <section style={{ minWidth: 0 }}>
     <Text variant='mediumPlus' block style={{ marginBottom: 8, fontWeight: 600 }}>{props.title}</Text>
-    <DatasetControl.Root onLoad={props.onLoad ?? loadOffices}>{props.children}</DatasetControl.Root>
+    <DatasetControl.Root onLoad={props.onLoad ?? loadOffices}>
+        <DatasetControl.Header>
+            <DatasetControl.Header.Start>
+                <DatasetControl.Ribbon />
+            </DatasetControl.Header.Start>
+            <DatasetControl.Header.End>
+                <DatasetControl.QuickFind />
+            </DatasetControl.Header.End>
+        </DatasetControl.Header>
+        <DatasetControl.Notifications />
+        <DatasetControl.Body>{props.children}</DatasetControl.Body>
+    </DatasetControl.Root>
 </section>
 
 const RefreshedWhileLoadingMap = () => {
