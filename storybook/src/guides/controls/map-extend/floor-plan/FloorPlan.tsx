@@ -33,7 +33,7 @@ export const FloorPlan = () => {
 
     return <div className={styles.floor}>
         <div className={styles.rooms}>
-            <Map.Markers><Room /></Map.Markers>
+            <Map.Records>{room => <Room room={room} />}</Map.Records>
             <div className={styles.corridor}><Text>Second floor: {free} of {rooms.length} rooms free</Text></div>
         </div>
     </div>

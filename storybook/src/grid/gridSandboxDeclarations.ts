@@ -10055,10 +10055,10 @@ interface IMapPopupFieldProps {
     components?: Partial<IFieldValueComponents>;
 }
 
-/** Props for \`Map.Markers\`. */
-interface IMapMarkersProps {
-    /** One pin, drawn once per record; it reads its record with \`useMapRecord()\`. */
-    children: React.ReactNode;
+/** Props for \`Map.Records\`. */
+interface IMapRecordsProps {
+    /** Draws one record; what it returns can also read it with \`useMapRecord()\`. */
+    children: (record: IRecord) => React.ReactNode;
 }
 
 interface IMapGoogleMapsMarkersMarkerPinProps {
@@ -12083,7 +12083,7 @@ interface IMapParts {
     /** What a pin's popup shows, with the parts it is composed of; each reads the pin's record. */
     Popup: ((props: IMapPopupProps) => JSX.Element | null) & IMapPopupParts;
     /** Draws its children once for each record with a position, inside that record's context. */
-    Markers: (props: IMapMarkersProps) => JSX.Element;
+    Records: (props: IMapRecordsProps) => JSX.Element;
     /** A \`Map\` drawn with the Google Maps JavaScript API, with its parts. */
     GoogleMaps: { Root: (props: IGoogleMapsProps) => JSX.Element } & IMapGoogleMapsParts;
     /** A \`Map\` drawn with Leaflet, with its parts. */

@@ -1,8 +1,9 @@
 import { AdvancedMarker, useAdvancedMarkerRef } from "@vis.gl/react-google-maps";
+import type { IRecord } from "@talxis/client-libraries";
 import { useEventEmitter, useRerender } from "@core";
-import { useMap, useMapModule, useMapRecord } from "../../../../adapters/root/context";
+import { useMap, useMapModule } from "../../../../adapters/root/context";
 import { IMarkerComponents as IUiMarkerComponents } from "../../../../ui/marker";
-import { Markers as MapMarkers } from "../../../../adapters/markers";
+import { Records } from "../../../../adapters/records";
 import { IPopupComponents, Popup as MapPopup } from "../../../../adapters/popup";
 import type { IGoogleMapsEvents, IGoogleMaps } from "../../GoogleMaps";
 import { IPopupComponents as IUiPopupComponents } from "../../ui/popup";
@@ -33,19 +34,18 @@ export interface IMarkersProps {
 
 /** Draws a pin for each record with a position, with its popup. */
 export const Markers = (props: IMarkersProps) => {
-    return <MapMarkers>
-        <GoogleMapsMarker components={props.components?.marker} />
-    </MapMarkers>;
+    return <Records>
+        {record => <GoogleMapsMarker record={record} components={props.components?.marker} />}
+    </Records>;
 };
 
-const GoogleMapsMarker = (props: { components?: IMarkerComponents }) => {
-    const record = useMapRecord();
-    const point = useMap().getPoint(record)!;
+const GoogleMapsMarker = (props: { record: IRecord; components?: IMarkerComponents }) => {
+    const point = useMap().getPoint(props.record)!;
     const googleMaps = useMapModule('library') as IGoogleMaps;
     const [markerRef, marker] = useAdvancedMarkerRef();
     const { rerender } = useRerender();
     useEventEmitter<IGoogleMapsEvents>(googleMaps.events, 'onPopupChanged', rerender);
-    const recordId = record.getRecordId();
+    const recordId = props.record.getRecordId();
     const popup = props.components?.popup;
 
     return <>
