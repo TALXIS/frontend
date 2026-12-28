@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { IRuntimeModule, IServiceLocator } from "@core";
 import type { IMap } from "./runtime/MapRuntime";
+import type { IMapView, IMapViewRequest } from "./runtime/Viewport";
 import type { IMapComponents } from "./Map";
 
 export interface IMapPoint {
@@ -25,6 +26,8 @@ export interface IMapFieldMapping {
 export interface IMapLibrary {
     /** The library's own map, once its adapter has drawn it. */
     getInstance(): unknown;
+    /** What the map shows now; `undefined` until it is drawn. */
+    getView(): IMapView | undefined;
 }
 
 /** The instances the map's modules return, by name; extend it for a module of your own. */
@@ -37,16 +40,27 @@ export interface IMapModule<TName extends keyof IMapModuleMap = keyof IMapModule
 
 export type IMapModuleLocator = IServiceLocator<IMapModuleMap>;
 
-export interface IMapProps {
+/** A view of its own, or with `geolocation` the user's location, which the browser asks for. */
+export type IMapDefaultView =
+    | (IMapViewRequest & { geolocation?: never })
+    | { geolocation: boolean; center?: never; zoom?: never; bounds?: never; padding?: never };
+
+/** What the map's `onLoad` returns. */
+export interface IMapLoadResult {
     fieldMapping: IMapFieldMapping;
+    /** Where the map looks when the first load has no pins; the whole world when left out. */
+    defaultView?: IMapDefaultView;
+}
+
+export interface IMapProps {
+    /** Called once per mount after the map's modules have loaded, and before it is drawn. */
+    onLoad: (map: IMap) => IMapLoadResult | Promise<IMapLoadResult>;
     /** The map's modules, read on every mount; one of them must be a `library`. */
     modules: IMapModule[];
     /** Called with the runtime of each mount, before its init; subscribe here. */
     onSetup?: (map: IMap) => void;
     /** Called once per mount when the control has loaded and is drawn. */
     onReady?: (map: IMap) => void;
-    /** Called once as the map loads, after its modules. */
-    onLoad?: (map: IMap) => void | Promise<void>;
     /** A length such as `'480px'`; left out, the map fills its parent. */
     height?: string;
     className?: string;

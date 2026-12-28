@@ -1,9 +1,15 @@
 import { EventEmitter } from "@talxis/client-libraries";
+import type { IEventSubscriber } from "@core";
 import type { IMapBounds, IMapPoint } from "../interfaces";
 import type { IMap } from "./MapRuntime";
 
+export interface IMapView {
+    center: IMapPoint;
+    zoom: number;
+}
+
 export type IMapViewRequest =
-    | { center: IMapPoint; zoom: number }
+    | IMapView
     | { bounds: IMapBounds; padding: number };
 
 export interface IViewportEvents {
@@ -15,30 +21,59 @@ export interface IViewportParameters {
     map: IMap;
 }
 
+/** What a map shows until its view is first moved. */
+export const WORLD_VIEW: IMapView = { center: { latitude: 20, longitude: 0 }, zoom: 2 };
+
 //fitBounds on a single point collapses to the max zoom level, so it needs its own fixed zoom
 const SINGLE_POINT_ZOOM = 15;
 const BOUNDS_PADDING = 48;
-//IP-based geolocation is coarse, so the guessed view stays zoomed out enough to tolerate it being off by a city or two
-const IP_GUESS_ZOOM = 8;
-//lets a fast-loading dataset win the race and skip the network call entirely
-const IP_GUESS_DEBOUNCE_MS = 400;
-const IP_GUESS_TIMEOUT_MS = 2500;
+const USER_LOCATION_ZOOM = 11;
 
-/** Asks for the view to move to the pins, or without pins to where the user probably is. */
+/** Moves the map's view: to the pins, to the user or wherever it is told. */
 export class Viewport {
-    public readonly events = new EventEmitter<IViewportEvents>();
+    private _events = new EventEmitter<IViewportEvents>();
     private _map: IMap;
-    private _cancelGuess?: () => void;
-    private _hasShownRecords = false;
     private _stopListening: () => void;
 
     constructor(parameters: IViewportParameters) {
         this._map = parameters.map;
-        this._stopListening = this._map.provider.addEventListener('onNewDataLoaded', this._onNewDataLoaded);
+        this._stopListening = this._map.provider.addEventListener('onNewDataLoaded', () => this.fit());
     }
 
-    /** The view for the records the provider holds now; `undefined` while none has a position. */
-    public getView(): IMapViewRequest | undefined {
+    public get events(): IEventSubscriber<IViewportEvents> {
+        return this._events;
+    }
+
+    /** What the map shows now; `undefined` until it is drawn. */
+    public getCurrentView(): IMapView | undefined {
+        return this._map.modules.find('library')?.getView();
+    }
+
+    /** Moves to the given view; does nothing until the library has drawn its map. */
+    public setView(view: IMapViewRequest): void {
+        this._events.dispatchEvent('onViewRequested', view);
+    }
+
+    /** Moves to the current records; does nothing while none has a position. */
+    public fit(): void {
+        const view = this._getRecordsInView();
+        if (view) {
+            this.setView(view);
+        }
+    }
+
+    /** Asks the browser where the user is and moves there; rejects when it does not tell. */
+    public async showUserLocation(): Promise<void> {
+        const { coords } = await new Promise<GeolocationPosition>((resolve, reject) => navigator.geolocation.getCurrentPosition(resolve, reject));
+        this.setView({ center: { latitude: coords.latitude, longitude: coords.longitude }, zoom: USER_LOCATION_ZOOM });
+    }
+
+    public destroy(): void {
+        this._stopListening();
+        this._events.clearEventListeners();
+    }
+
+    private _getRecordsInView(): IMapViewRequest | undefined {
         const points = this._map.provider.getRecords().flatMap(record => this._map.getPoint(record) ?? []);
         if (points.length === 0) {
             return undefined;
@@ -47,63 +82,6 @@ export class Viewport {
             return { center: points[0], zoom: SINGLE_POINT_ZOOM };
         }
         return { bounds: this._getBounds(points), padding: BOUNDS_PADDING };
-    }
-
-    /** Asks for the view of the current records; with none, guesses one unless records were shown before. */
-    public fit(): void {
-        this._cancelGuess?.();
-        const view = this.getView();
-        if (view) {
-            this._hasShownRecords = true;
-            this.events.dispatchEvent('onViewRequested', view);
-            return;
-        }
-        if (!this._hasShownRecords) {
-            this._guessFromIp();
-        }
-    }
-
-    public destroy(): void {
-        this._stopListening();
-        this._cancelGuess?.();
-        this.events.clearEventListeners();
-    }
-
-    private _onNewDataLoaded = (): void => {
-        this.fit();
-    };
-
-    private _guessFromIp(): void {
-        const controller = new AbortController();
-        const debounce = setTimeout(async () => {
-            const timeout = setTimeout(() => controller.abort(), IP_GUESS_TIMEOUT_MS);
-            const point = await this._fetchIpLocation(controller.signal);
-            clearTimeout(timeout);
-            if (point && !controller.signal.aborted) {
-                this.events.dispatchEvent('onViewRequested', { center: point, zoom: IP_GUESS_ZOOM });
-            }
-        }, IP_GUESS_DEBOUNCE_MS);
-        this._cancelGuess = () => {
-            clearTimeout(debounce);
-            controller.abort();
-            this._cancelGuess = undefined;
-        };
-    }
-
-    private async _fetchIpLocation(signal: AbortSignal): Promise<IMapPoint | null> {
-        try {
-            const response = await fetch('https://get.geojs.io/v1/ip/geo.json', { signal });
-            if (!response.ok) {
-                return null;
-            }
-            const data = await response.json();
-            const latitude = parseFloat(data.latitude);
-            const longitude = parseFloat(data.longitude);
-            return isNaN(latitude) || isNaN(longitude) ? null : { latitude, longitude };
-        }
-        catch {
-            return null;
-        }
     }
 
     private _getBounds(points: IMapPoint[]): IMapBounds {

@@ -2,7 +2,7 @@ import { EventEmitter } from "@talxis/client-libraries";
 import type { IEventSubscriber } from "@core";
 import type { IMapLibrary } from "../../interfaces";
 import type { IMap } from "../../runtime/MapRuntime";
-import type { IMapViewRequest, Viewport } from "../../runtime/Viewport";
+import type { IMapView, IMapViewRequest, Viewport } from "../../runtime/Viewport";
 
 export interface IGoogleMapsParameters {
     /** A Google Maps JavaScript API key. */
@@ -55,6 +55,12 @@ export class GoogleMaps implements IGoogleMaps {
 
     public getInstance(): google.maps.Map | undefined {
         return this._instance;
+    }
+
+    public getView(): IMapView | undefined {
+        const center = this._instance?.getCenter();
+        const zoom = this._instance?.getZoom();
+        return center && zoom !== undefined ? { center: { latitude: center.lat(), longitude: center.lng() }, zoom } : undefined;
     }
 
     public getParameters(): IGoogleMapsParameters {

@@ -16,6 +16,8 @@ export interface ILeafletMapRenderProps {
 export interface ITileLayerRenderProps {
     url: string;
     attribution: string;
+    /** The closest zoom the tiles are served at. */
+    maxZoom: number;
 }
 
 /** The replaceable pieces of the Leaflet map. */

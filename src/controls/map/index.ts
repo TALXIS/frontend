@@ -14,6 +14,6 @@ export type {
     IGoogleMapsNamespace, IGoogleMapsParts, IGoogleMapsProps, IGoogleMaps, IGoogleMapsEvents, IGoogleMapsComponents, IGoogleMapsUi,
 } from './modules/google-maps';
 export type {
-    ILeafletNamespace, ILeafletParts, ILeafletProps, ILeaflet, ILeafletEvents, ILeafletComponents, ILeafletUi,
+    ILeafletNamespace, ILeafletParts, ILeafletProps, ILeaflet, ILeafletEvents, ILeafletTiles, ILeafletComponents, ILeafletUi,
 } from './modules/leaflet';
-export type { Viewport, IMapViewRequest, IViewportEvents } from './runtime/Viewport';
+export type { Viewport, IMapView, IMapViewRequest, IViewportEvents } from './runtime/Viewport';

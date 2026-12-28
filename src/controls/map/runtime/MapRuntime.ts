@@ -1,6 +1,6 @@
 import { IDataProvider, IRecord } from "@talxis/client-libraries";
-import { IRuntime, IServiceRegistry, Runtime, ServiceRegistry } from "@core";
-import type { IMapModule, IMapModuleLocator, IMapModuleMap, IMapPoint, IMapProps } from "../interfaces";
+import { IRuntime, IServiceRegistry, Runtime, RuntimeStatus, ServiceRegistry } from "@core";
+import type { IMapDefaultView, IMapFieldMapping, IMapModule, IMapModuleLocator, IMapModuleMap, IMapPoint, IMapProps } from "../interfaces";
 import { Viewport } from "./Viewport";
 
 /** What the map's modules provide; each module adds its own entry. */
@@ -16,6 +16,8 @@ export interface IMap extends IRuntime {
     readonly viewport: Viewport;
     /** The loaded modules, by name; `library` is always among them. */
     readonly modules: IMapModuleLocator;
+    /** The columns a pin's position comes from; throws until `onLoad` has returned them. */
+    getFieldMapping(): IMapFieldMapping;
     /** Where the record's pin goes; `undefined` when its position is not a number. */
     getPoint(record: IRecord): IMapPoint | undefined;
 }
@@ -30,6 +32,8 @@ export class MapRuntime extends Runtime<IMapModuleMap, IMap> implements IMap {
     private _getProps: () => IMapProps;
     private _provider: IDataProvider;
     private _viewport: Viewport;
+    private _fieldMapping?: IMapFieldMapping;
+    private _defaultView?: IMapDefaultView;
 
     constructor(parameters: IMapRuntimeParameters) {
         super();
@@ -46,8 +50,18 @@ export class MapRuntime extends Runtime<IMapModuleMap, IMap> implements IMap {
         return this._viewport;
     }
 
+    public getFieldMapping(): IMapFieldMapping {
+        if (!this._fieldMapping) {
+            throw new Error('The map has no field mapping until its onLoad has returned one.');
+        }
+        return this._fieldMapping;
+    }
+
     public getPoint(record: IRecord): IMapPoint | undefined {
-        const { latitude, longitude } = this._getProps().fieldMapping;
+        if (!this._fieldMapping) {
+            return undefined;
+        }
+        const { latitude, longitude } = this._fieldMapping;
         try {
             const lat = this._toNumber(record.getValue(latitude));
             const lng = this._toNumber(record.getValue(longitude));
@@ -67,12 +81,53 @@ export class MapRuntime extends Runtime<IMapModuleMap, IMap> implements IMap {
         if (!this.modules.find('library')) {
             throw new Error('Map needs a library module: use Map.GoogleMaps.Root or Map.Leaflet.Root, or give a library module of your own and draw its map as a child.');
         }
-        await this._getProps().onLoad?.(this);
+        const { fieldMapping, defaultView } = await this._getProps().onLoad(this);
+        this._assertColumnsLoaded(fieldMapping);
+        this._fieldMapping = fieldMapping;
+        this._defaultView = defaultView;
+        this.lifecycle.events.addEventListener('onStatusChanged', this._onStatusChanged);
     }
 
     protected onDestroy(): void {
         this._viewport.destroy();
         this.services.destroy();
+    }
+
+    private _onStatusChanged = (status: RuntimeStatus): void => {
+        if (status === 'ready' && !this._hasPins()) {
+            this._showDefaultView();
+        }
+    };
+
+    private async _showDefaultView(): Promise<void> {
+        if (!this._defaultView) {
+            return;
+        }
+        if (this._defaultView.geolocation === undefined) {
+            this._viewport.setView(this._defaultView);
+        }
+        else if (this._defaultView.geolocation) {
+            try {
+                await this._viewport.showUserLocation();
+                //records may have arrived while the user was being asked
+                this._viewport.fit();
+            }
+            catch {
+                //a user who declines keeps the starting view
+            }
+        }
+    }
+
+    private _hasPins(): boolean {
+        return this._provider.getRecords().some(record => this.getPoint(record));
+    }
+
+    private _assertColumnsLoaded(fieldMapping: IMapFieldMapping): void {
+        const columns = this._provider.getColumnsMap();
+        const missing = [fieldMapping.latitude, fieldMapping.longitude].filter(columnName => !columns[columnName]);
+        if (missing.length > 0) {
+            throw new Error(`The map's position columns are not loaded: ${missing.join(', ')}. Add them to the provider's columns, marked isPersistent so that every view keeps them.`);
+        }
     }
 
     private _toNumber(value: unknown): number {

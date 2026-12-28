@@ -1,14 +1,12 @@
 import { useEffect } from "react";
 import { APIProvider, useMap as useGoogleMapsInstance } from "@vis.gl/react-google-maps";
 import { useMapModule } from "../../../../adapters/root/context";
+import { WORLD_VIEW } from "../../../../runtime/Viewport";
 import type { IGoogleMaps } from "../../GoogleMaps";
 import { IGoogleMapComponents } from "../../ui/map";
 import { Markers, IMarkersComponents } from "../markers";
 import { GoogleMapsUi } from "../../ui";
 
-//Czechia, shown until the map's viewport moves the view
-const DEFAULT_CENTER = { latitude: 49.8175, longitude: 15.4730 };
-const DEFAULT_ZOOM = 6;
 //Google's shared Map ID for development and demos
 const DEMO_MAP_ID = 'DEMO_MAP_ID';
 
@@ -28,7 +26,7 @@ export const GoogleMapsAdapter = (props: IGoogleMapsAdapterProps) => {
     const { apiKey, mapId } = googleMaps.getParameters();
 
     return <APIProvider apiKey={apiKey}>
-        <GoogleMapsUi.Map defaultCenter={DEFAULT_CENTER} defaultZoom={DEFAULT_ZOOM} mapId={mapId ?? DEMO_MAP_ID} components={map}>
+        <GoogleMapsUi.Map defaultCenter={WORLD_VIEW.center} defaultZoom={WORLD_VIEW.zoom} mapId={mapId ?? DEMO_MAP_ID} components={map}>
             <GoogleMapsInstance googleMaps={googleMaps} />
             <Markers components={markerComponents} />
         </GoogleMapsUi.Map>

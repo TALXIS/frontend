@@ -3,13 +3,15 @@ import { EventEmitter } from "@talxis/client-libraries";
 import type { IEventSubscriber } from "@core";
 import type { IMapLibrary } from "../../interfaces";
 import type { IMap } from "../../runtime/MapRuntime";
-import type { IMapViewRequest, Viewport } from "../../runtime/Viewport";
+import type { IMapView, IMapViewRequest, Viewport } from "../../runtime/Viewport";
 
 export interface ILeafletParameters {
     /** The tile URL template; OpenStreetMap's by default. */
     tileUrl?: string;
     /** The attribution the tiles require; OpenStreetMap's by default. */
     attribution?: string;
+    /** The closest zoom the tiles are served at; 18 by default. */
+    maxZoom?: number;
 }
 
 export interface ILeafletEvents {
@@ -17,12 +19,19 @@ export interface ILeafletEvents {
     onInstanceReady: (instance: LeafletMap) => void;
 }
 
+/** The tiles a Leaflet map is drawn over. */
+export interface ILeafletTiles {
+    tileUrl: string;
+    attribution: string;
+    maxZoom?: number;
+}
+
 /** The map drawn with Leaflet; it is the map's `library` module. */
 export interface ILeaflet extends IMapLibrary {
     readonly events: IEventSubscriber<ILeafletEvents>;
     /** `undefined` until Leaflet has drawn the map. */
     getInstance(): LeafletMap | undefined;
-    getTiles(): { tileUrl: string; attribution: string };
+    getTiles(): ILeafletTiles;
     /** @returns Unsets `instance`. */
     setInstance(instance: LeafletMap): () => void;
 }
@@ -54,10 +63,19 @@ export class Leaflet implements ILeaflet {
         return this._instance;
     }
 
-    public getTiles(): { tileUrl: string; attribution: string } {
+    public getView(): IMapView | undefined {
+        if (!this._instance) {
+            return undefined;
+        }
+        const { lat, lng } = this._instance.getCenter();
+        return { center: { latitude: lat, longitude: lng }, zoom: this._instance.getZoom() };
+    }
+
+    public getTiles(): ILeafletTiles {
         return {
             tileUrl: this._parameters.tileUrl ?? OPEN_STREET_MAP_TILES,
             attribution: this._parameters.attribution ?? OPEN_STREET_MAP_ATTRIBUTION,
+            maxZoom: this._parameters.maxZoom,
         };
     }
 
