@@ -83,7 +83,6 @@ export interface IMarkers {
     getMarkers(): IMarker[];
     /** Reads the store's markers again and redraws every marker. */
     reload(): Promise<void>;
-    getComponents(): IMarkersComponents;
 }
 
 
@@ -141,12 +140,8 @@ export class Markers implements IMarkers {
         return [...markers, ...this._storeMarkers];
     }
 
-    public getComponents(): IMarkersComponents {
-        return this._parameters.components ?? {};
-    }
-
     private _onSurfaces = (surfaces: IGanttSurface[]): void => {
-        surfaces.push({ key: 'markers', onRender: () => createElement(Layer) });
+        surfaces.push({ key: 'markers', onRender: () => createElement(Layer, { components: this._parameters.components }) });
     };
 }
 

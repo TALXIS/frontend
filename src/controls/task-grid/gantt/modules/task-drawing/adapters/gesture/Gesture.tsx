@@ -4,6 +4,7 @@ import { useGantt, useGanttModule } from "../../../../context";
 import type { IGanttDragging } from "../../../../dragging";
 import { TASK_BAR_HEIGHT } from "../../../../tasks";
 import { GANTT_TASK_LINE_CLASS } from "../../../../chart";
+import type { ITaskDrawingComponents } from "../../TaskDrawing";
 import { TASK_DRAWING_ARMED_CLASS } from "../../classNames";
 import { getCreateTarget, isCreateTarget, ITimelineCreateTarget } from "./timelineGeometry";
 import { IPreviewProps } from "../../ui/preview";
@@ -13,6 +14,7 @@ import { TaskDrawingUi } from "../../ui";
 export interface IGestureProps {
     chart: GanttStatic;
     dragging: IGanttDragging;
+    components?: ITaskDrawingComponents;
 }
 
 interface IActiveDrag extends ITimelineCreateTarget {
@@ -194,5 +196,5 @@ export const Gesture = (props: IGestureProps) => {
         };
     }, [chart, listeners]);
 
-    return preview ? <TaskDrawingUi.Preview {...preview} components={taskDrawing.getComponents().preview} /> : null;
+    return preview ? <TaskDrawingUi.Preview {...preview} components={props.components?.preview} /> : null;
 };

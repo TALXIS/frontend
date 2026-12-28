@@ -3,9 +3,10 @@ import type { IUiPoint } from "@ui";
 import { useEventEmitter } from "@core";
 import type { ITaskDependency } from "../../../../../modules/dependencies";
 import { GANTT_TASK_LINK_CLASS } from "../../../../chart";
-import { useGantt, useGanttModule, useGanttService } from "../../../../context";
+import { useGantt, useGanttService } from "../../../../context";
 import type { IGanttDraggingEvents } from "../../../../dragging";
 import { isChartPointerBusy, useHoverIntent } from "../../../../hover";
+import type { ILinkTooltipComponents } from "../../Links";
 import { Renderer } from "../renderer/Renderer";
 import { LinkTooltipContext } from "./context";
 
@@ -14,10 +15,14 @@ interface IHoveredLink {
     target: IUiPoint;
 }
 
+export interface ILinkTooltipSurfaceProps {
+    components?: ILinkTooltipComponents;
+}
+
 /** Finds the dependency line under the pointer and draws its tooltip. */
-export const LinkTooltipSurface = () => {
+export const LinkTooltipSurface = (props: ILinkTooltipSurfaceProps) => {
     const gantt = useGantt();
-    const { onRender, ...parts } = useGanttModule('links').getComponents().tooltip ?? {};
+    const { onRender, ...parts } = props.components ?? {};
     const chart = useGanttService('chart');
     const dragging = useGantt().dragging;
     const tasks = useGantt().tasks;

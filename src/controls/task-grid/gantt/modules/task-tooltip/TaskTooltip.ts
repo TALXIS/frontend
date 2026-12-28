@@ -20,7 +20,6 @@ export interface ITaskTooltipParameters {
 /** The `taskTooltip` module: what a bar says when the pointer is on it. */
 export interface ITaskTooltip {
     getStatusColumnName(): string | undefined;
-    getComponents(): ITaskTooltipComponents;
 }
 
 export class TaskTooltip implements ITaskTooltip {
@@ -35,12 +34,8 @@ export class TaskTooltip implements ITaskTooltip {
         return this._parameters.statusColumnName;
     }
 
-    public getComponents(): ITaskTooltipComponents {
-        return this._parameters.components ?? {};
-    }
-
     private _onSurfaces = (surfaces: IGanttSurface[]): void => {
-        surfaces.push({ key: 'taskTooltip', onRender: () => createElement(TaskTooltipSurface) });
+        surfaces.push({ key: 'taskTooltip', onRender: () => createElement(TaskTooltipSurface, { components: this._parameters.components }) });
     };
 }
 

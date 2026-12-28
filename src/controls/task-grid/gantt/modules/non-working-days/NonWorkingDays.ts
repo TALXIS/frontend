@@ -81,7 +81,6 @@ export interface INonWorkingDays<TData = { [key: string]: unknown }> {
     /** The days that cover a date, the weekend among them. */
     getNonWorkingDays(date: Date): INonWorkingDay<TData>[];
     isNonWorkingDay(date: Date): boolean;
-    getComponents(): INonWorkingDaysComponents;
     /** Called as the Gantt goes. */
     destroy(): void;
 }
@@ -92,7 +91,7 @@ export class NonWorkingDays<TData = { [key: string]: unknown }> implements INonW
     private _isVisibleByDefault: boolean;
     private _isWeekendEnabled: boolean;
     private _store?: INonWorkingDaysStore<TData>;
-    private _components: INonWorkingDaysComponents;
+    private _components?: INonWorkingDaysComponents;
     private _calendar: NonWorkingDayCalendar<TData>;
     private _isDestroyed = false;
     private _unwatchUserQueries: () => void;
@@ -102,7 +101,7 @@ export class NonWorkingDays<TData = { [key: string]: unknown }> implements INonW
         this._gantt = gantt;
         this._isVisibleByDefault = parameters.isVisibleByDefault ?? true;
         this._isWeekendEnabled = parameters.enableWeekends ?? true;
-        this._components = parameters.components ?? {};
+        this._components = parameters.components;
         this._store = parameters.createStore?.(gantt.getTaskRuntime());
         this._calendar = new NonWorkingDayCalendar(this._getWeekends());
         gantt.theme.hooks.styles.add((result, theme) => result.styles.push(getNonWorkingDaysStyles(theme)), HOOK_PRIORITY.module);
@@ -157,10 +156,6 @@ export class NonWorkingDays<TData = { [key: string]: unknown }> implements INonW
 
     public isNonWorkingDay(date: Date): boolean {
         return this._calendar.isNonWorkingDay(date);
-    }
-
-    public getComponents(): INonWorkingDaysComponents {
-        return this._components;
     }
 
     public destroy(): void {
@@ -273,7 +268,7 @@ export class NonWorkingDays<TData = { [key: string]: unknown }> implements INonW
     }
 
     private _onSurfaces = (surfaces: IGanttSurface[]): void => {
-        surfaces.push({ key: 'nonWorkingDays', onRender: () => createElement(ScaleTooltip) });
+        surfaces.push({ key: 'nonWorkingDays', onRender: () => createElement(ScaleTooltip, { components: this._components }) });
     };
 
     private _addSettings = (settings: ITaskGridSetting[]): void => {

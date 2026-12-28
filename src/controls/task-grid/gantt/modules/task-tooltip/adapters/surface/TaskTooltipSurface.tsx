@@ -2,9 +2,10 @@ import { useEffect, useRef } from "react";
 import type { IUiPoint } from "@ui";
 import { useEventEmitter } from "@core";
 import { GANTT_TASK_LINE_CLASS } from "../../../../chart";
-import { useGantt, useGanttModule, useGanttService } from "../../../../context";
+import { useGantt, useGanttService } from "../../../../context";
 import type { IGanttDraggingEvents } from "../../../../dragging";
 import { isChartPointerBusy, useHoverIntent } from "../../../../hover";
+import type { ITaskTooltipComponents } from "../../TaskTooltip";
 import { Renderer } from "../renderer/Renderer";
 import { TaskTooltipContext } from "./context";
 
@@ -13,10 +14,14 @@ interface IHoveredTask {
     target: IUiPoint;
 }
 
+export interface ITaskTooltipSurfaceProps {
+    components?: ITaskTooltipComponents;
+}
+
 /** Finds the bar under the pointer, or the one being dragged, and draws its tooltip. */
-export const TaskTooltipSurface = () => {
+export const TaskTooltipSurface = (props: ITaskTooltipSurfaceProps) => {
     const gantt = useGantt();
-    const { onRender, ...parts } = useGanttModule('taskTooltip').getComponents();
+    const { onRender, ...parts } = props.components ?? {};
     const chart = useGanttService('chart');
     const dragging = useGantt().dragging;
     const tasks = useGantt().tasks;

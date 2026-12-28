@@ -27,7 +27,6 @@ export interface ITaskDrawing {
     canDrawDates(taskId: string): boolean;
     /** Saves the span as the dates of a task that has none. */
     drawDates(taskId: string, span: IGanttSpan): void;
-    getComponents(): ITaskDrawingComponents;
 }
 
 export class TaskDrawing implements ITaskDrawing {
@@ -70,12 +69,8 @@ export class TaskDrawing implements ITaskDrawing {
         }
     }
 
-    public getComponents(): ITaskDrawingComponents {
-        return this._parameters.components ?? {};
-    }
-
     private _onSurfaces = (surfaces: IGanttSurface[]): void => {
-        surfaces.push({ key: 'taskDrawing', onRender: () => createElement(Layer) });
+        surfaces.push({ key: 'taskDrawing', onRender: () => createElement(Layer, { components: this._parameters.components }) });
     };
 }
 

@@ -33,7 +33,6 @@ export interface ILinksComponents {
 export interface ILinks {
     /** Whether links can be drawn and deleted on the chart. */
     isEditable(): boolean;
-    getComponents(): ILinksComponents;
     /** Called as the Gantt goes. */
     destroy(): void;
 }
@@ -101,10 +100,6 @@ export class Links implements ILinks {
         return this._dependencies.isEditable() && this._gantt.getTaskRuntime().isEditingEnabled();
     }
 
-    public getComponents(): ILinksComponents {
-        return this._parameters.components ?? {};
-    }
-
     public destroy(): void {
         this._offDependenciesChanged();
     }
@@ -139,7 +134,7 @@ export class Links implements ILinks {
     }
 
     private _onSurfaces = (surfaces: IGanttSurface[]): void => {
-        surfaces.push({ key: 'linkTooltip', onRender: () => createElement(LinkTooltipSurface) });
+        surfaces.push({ key: 'linkTooltip', onRender: () => createElement(LinkTooltipSurface, { components: this._parameters.components?.tooltip }) });
     };
 
     private _onChart = (chart: GanttStatic): (() => void) => {
