@@ -8,6 +8,7 @@ const CLUSTERING: IMapExample[] = [
     { title: '360 offices in six cities', path: 'clustering/Default' },
     { title: 'Five companies at one address: the badge opens their cards', path: 'clustering/OneAddress' },
     { title: 'A badge of your own, and a radius of 80 pixels', path: 'clustering/OwnBadge' },
+    { title: 'Badges of 5 to 20 offices', path: 'clustering/PointLimits' },
     { title: 'Stops on a line keep their pins', path: 'clustering/WithLines' },
 ]
 

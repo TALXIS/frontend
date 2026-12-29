@@ -6,7 +6,7 @@ import type { ICoordinates, IDrawnPoint, IMapBounds, IPoint } from "../../interf
 import type { IMap } from "../../runtime/MapRuntime";
 import type { IPaths } from "../paths";
 import { Cluster } from "./adapters/cluster";
-import { ClusterIndex } from "./ClusterIndex";
+import { CLOSEST_SPLIT_ZOOM, ClusterIndex } from "./ClusterIndex";
 import { ClusterPoint } from "./ClusterPoint";
 import type { IBadgeComponents } from "./ui/badge";
 import type { IContainerComponents } from "./ui/container";
@@ -33,9 +33,19 @@ export interface IClusteringComponents {
     popup?: IClusterPopupComponents;
 }
 
+/** How many points one badge stands for. */
+export interface IClusterPoints {
+    /** Fewer points than this keep their own pins; 2 when left out. */
+    min?: number;
+    /** A larger group is drawn as several badges, unless its points share one spot; no limit when left out. */
+    max?: number;
+}
+
 export interface IClusteringParameters {
     /** How close in pixels two points are drawn as one; 40 when left out. */
     radius?: number;
+    /** How many points one badge stands for. */
+    points?: IClusterPoints;
     /** Replacements for the badge's slots and its popup's. */
     components?: IClusteringComponents;
 }
@@ -59,8 +69,7 @@ export interface IClustering {
 }
 
 const DEFAULT_RADIUS = 40;
-//as close as the default tiles go
-const CLOSEST_SPLIT_ZOOM = 18;
+const DEFAULT_MIN_POINTS = 2;
 //a share of the view, so a pin whose tip is just outside still shows
 const BOUNDS_MARGIN = 0.2;
 
@@ -146,6 +155,8 @@ export class Clustering implements IClustering {
             points,
             isExcluded: point => !point.getRecord() || stops.has(this._toKey(point)),
             radius: this._parameters.radius ?? DEFAULT_RADIUS,
+            minPoints: this._parameters.points?.min ?? DEFAULT_MIN_POINTS,
+            maxPoints: this._parameters.points?.max ?? Infinity,
         });
     }
 
