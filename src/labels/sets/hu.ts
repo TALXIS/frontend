@@ -28,6 +28,7 @@ import { DEPENDENCIES_LABELS_HU } from '@controls/task-grid/modules/dependencies
 import { GANTT_LABELS_HU } from '@controls/task-grid/gantt/labels/hu';
 import { LINKS_LABELS_HU } from '@controls/task-grid/gantt/modules/links/labels/hu';
 import { GEOLOCATION_LABELS_HU } from '@controls/map/modules/geolocation/labels/hu';
+import { PATHS_LABELS_HU } from '@controls/map/modules/paths/labels/hu';
 import { MARKERS_LABELS_HU } from '@controls/task-grid/gantt/modules/markers/labels/hu';
 import { NON_WORKING_DAYS_LABELS_HU } from '@controls/task-grid/gantt/modules/non-working-days/labels/hu';
 import { TASK_TOOLTIP_LABELS_HU } from '@controls/task-grid/gantt/modules/task-tooltip/labels/hu';
@@ -73,6 +74,7 @@ export const HUNGARIAN_LABELS: Labels = {
     ...GANTT_LABELS_HU,
     ...LINKS_LABELS_HU,
     ...GEOLOCATION_LABELS_HU,
+    ...PATHS_LABELS_HU,
     ...MARKERS_LABELS_HU,
     ...NON_WORKING_DAYS_LABELS_HU,
     ...TASK_TOOLTIP_LABELS_HU,

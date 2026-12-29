@@ -28,6 +28,7 @@ import { DEPENDENCIES_LABELS_SV } from '@controls/task-grid/modules/dependencies
 import { GANTT_LABELS_SV } from '@controls/task-grid/gantt/labels/sv';
 import { LINKS_LABELS_SV } from '@controls/task-grid/gantt/modules/links/labels/sv';
 import { GEOLOCATION_LABELS_SV } from '@controls/map/modules/geolocation/labels/sv';
+import { PATHS_LABELS_SV } from '@controls/map/modules/paths/labels/sv';
 import { MARKERS_LABELS_SV } from '@controls/task-grid/gantt/modules/markers/labels/sv';
 import { NON_WORKING_DAYS_LABELS_SV } from '@controls/task-grid/gantt/modules/non-working-days/labels/sv';
 import { TASK_TOOLTIP_LABELS_SV } from '@controls/task-grid/gantt/modules/task-tooltip/labels/sv';
@@ -73,6 +74,7 @@ export const SWEDISH_LABELS: Labels = {
     ...GANTT_LABELS_SV,
     ...LINKS_LABELS_SV,
     ...GEOLOCATION_LABELS_SV,
+    ...PATHS_LABELS_SV,
     ...MARKERS_LABELS_SV,
     ...NON_WORKING_DAYS_LABELS_SV,
     ...TASK_TOOLTIP_LABELS_SV,

@@ -28,6 +28,7 @@ import { DEPENDENCIES_LABELS } from '@controls/task-grid/modules/dependencies/la
 import { GANTT_LABELS } from '@controls/task-grid/gantt/labels/en';
 import { LINKS_LABELS } from '@controls/task-grid/gantt/modules/links/labels/en';
 import { GEOLOCATION_LABELS } from '@controls/map/modules/geolocation/labels/en';
+import { PATHS_LABELS } from '@controls/map/modules/paths/labels/en';
 import { MARKERS_LABELS } from '@controls/task-grid/gantt/modules/markers/labels/en';
 import { NON_WORKING_DAYS_LABELS } from '@controls/task-grid/gantt/modules/non-working-days/labels/en';
 import { TASK_TOOLTIP_LABELS } from '@controls/task-grid/gantt/modules/task-tooltip/labels/en';
@@ -73,6 +74,7 @@ export const BASE_CONTROLS_LABEL_SETS: ILabelSet[] = [
     GANTT_LABELS,
     LINKS_LABELS,
     GEOLOCATION_LABELS,
+    PATHS_LABELS,
     MARKERS_LABELS,
     NON_WORKING_DAYS_LABELS,
     TASK_TOOLTIP_LABELS,

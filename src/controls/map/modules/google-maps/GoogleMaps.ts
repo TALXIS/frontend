@@ -1,6 +1,6 @@
 import { EventEmitter } from "@talxis/client-libraries";
 import type { IEventSubscriber } from "@core";
-import type { IMapAttachedElement, IMapLibrary, IMapPoint } from "../../interfaces";
+import type { IMapAttachedElement, IMapAttachedLine, IMapLibrary, IMapLine, IMapPoint } from "../../interfaces";
 import type { IMap } from "../../runtime/MapRuntime";
 import type { IMapView, IMapViewRequest, Viewport } from "../../runtime/Viewport";
 
@@ -102,6 +102,14 @@ export class GoogleMaps implements IGoogleMaps {
         };
     }
 
+    public attachLine(line: IMapLine): IMapAttachedLine {
+        const attached = new google.maps.Polyline({ map: this._instance, clickable: false, ...this._toPolylineOptions(line) });
+        return {
+            setLine: line => attached.setOptions(this._toPolylineOptions(line)),
+            detach: () => attached.setMap(null),
+        };
+    }
+
     public getParameters(): IGoogleMapsParameters {
         return this._parameters;
     }
@@ -142,6 +150,10 @@ export class GoogleMaps implements IGoogleMaps {
         }
         this._openRecordId = recordId;
         this.events.dispatchEvent('onPopupChanged', recordId);
+    }
+
+    private _toPolylineOptions(line: IMapLine): google.maps.PolylineOptions {
+        return { path: line.points.map(point => this._toLatLng(point)), strokeColor: line.color, strokeWeight: line.weight };
     }
 
     private _toLatLng(point: IMapPoint): google.maps.LatLngLiteral {

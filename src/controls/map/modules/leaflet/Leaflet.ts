@@ -1,7 +1,7 @@
-import { divIcon, marker, type Map as LeafletMap } from "leaflet";
+import { divIcon, marker, polyline, type LatLngTuple, type Map as LeafletMap } from "leaflet";
 import { EventEmitter } from "@talxis/client-libraries";
 import type { IEventSubscriber } from "@core";
-import type { IMapAttachedElement, IMapLibrary, IMapPoint } from "../../interfaces";
+import type { IMapAttachedElement, IMapAttachedLine, IMapLibrary, IMapLine, IMapPoint } from "../../interfaces";
 import type { IMap } from "../../runtime/MapRuntime";
 import type { IMapView, IMapViewRequest, Viewport } from "../../runtime/Viewport";
 
@@ -92,6 +92,18 @@ export class Leaflet implements ILeaflet {
         };
     }
 
+    public attachLine(line: IMapLine): IMapAttachedLine {
+        const attached = polyline(this._toLatLngs(line.points), { color: line.color, weight: line.weight, interactive: false });
+        attached.addTo(this._instance!);
+        return {
+            setLine: ({ points, color, weight }) => {
+                attached.setLatLngs(this._toLatLngs(points));
+                attached.setStyle({ color, weight });
+            },
+            detach: () => { attached.remove(); },
+        };
+    }
+
     public getTiles(): ILeafletTiles {
         return {
             tileUrl: this._parameters.tileUrl ?? OPEN_STREET_MAP_TILES,
@@ -115,6 +127,10 @@ export class Leaflet implements ILeaflet {
 
     public destroy(): void {
         this.events.clearEventListeners();
+    }
+
+    private _toLatLngs(points: IMapPoint[]): LatLngTuple[] {
+        return points.map(({ latitude, longitude }) => [latitude, longitude]);
     }
 
     private _onMove = (): void => this._viewport.notifyViewChanged();

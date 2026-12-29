@@ -28,6 +28,24 @@ export interface IMapAttachedElement {
     detach(): void;
 }
 
+/** A line as a library draws it. */
+export interface IMapLine {
+    /** Where the line goes, in order. */
+    points: IMapPoint[];
+    /** A CSS colour, by hex or `rgb()`. */
+    color: string;
+    /** The line's width in pixels. */
+    weight: number;
+}
+
+/** A line a library has drawn. */
+export interface IMapAttachedLine {
+    /** Redraws it with new points, colour or width. */
+    setLine(line: IMapLine): void;
+    /** Takes it off the map. */
+    detach(): void;
+}
+
 /** How far out and how close the user can zoom; the library's own limits where left out. */
 export interface IMapZoom {
     min?: number;
@@ -44,6 +62,8 @@ export interface IMapLibrary {
     setView(view: IMapViewRequest): void;
     /** Holds an element of no size at the point, under the pins. */
     attachElement(element: HTMLElement, point: IMapPoint): IMapAttachedElement;
+    /** Draws a line through the points, under the pins; clicks pass through it. */
+    attachLine(line: IMapLine): IMapAttachedLine;
 }
 
 /** The instances the map's modules return, by name; extend it for a module of your own. */

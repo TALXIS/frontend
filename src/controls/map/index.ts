@@ -11,6 +11,7 @@ export { useMap, useMapModule, useMapRecord, useMapRecords } from './adapters/ro
 export * from './runtime/MapRuntime';
 export type { IMapUi } from './ui';
 export * from './modules/geolocation';
+export * from './modules/paths';
 export type {
     IGoogleMapsNamespace, IGoogleMapsParts, IGoogleMapsProps, IGoogleMaps, IGoogleMapsEvents, IGoogleMapsComponents, IGoogleMapsUi,
 } from './modules/google-maps';

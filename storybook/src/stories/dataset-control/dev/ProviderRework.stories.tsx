@@ -437,6 +437,39 @@ Completing a column needs what the provider knows about its data, and for Datave
 - **The dataset control:** \`_completeColumns\` stops awaiting; a view's columns are completed in one pass after \`loadMetadata\`.
 - **Edit columns and user queries** list and complete columns without awaiting.
 - **Hosts that save the state,** like the Portal in \`sessionStorage\`, keep columns small with nothing to strip.
+
+## 16. Settle loads that overlap
+
+A load can start while another still runs: a search typed during a refresh, a page change during a filter, a script that refreshes twice. The provider should sort this out itself, so that nobody who loads or listens has to ask whether an answer is still the current one.
+
+### Today
+
+Nothing in \`DataProvider\` knows that another load is running: \`_loadPage\` starts a second one next to the first, and both write their result.
+
+- **The first answer wins, even an outdated one.** Each load empties the records as it starts, and the first to answer fills them. \`getRecords()\` caches them, so the later answer does not replace them. When the older load answers first, the newer one's records never show.
+- **The rest comes from the last answer:** \`totalRecordCount\` and \`hasNextPage\` can belong to another load than the records on screen.
+- **The raw data holds both answers,** one after the other, in \`_rawRecordArray\`.
+- **\`onNewDataLoaded\` fires for each answer,** and \`onLoading(false)\` with the first, while the other still runs.
+- **An outdated load that fails** puts the provider into an error state over the data that did load.
+
+What works around it:
+
+- **The dataset control** disables quick find, paging, the view switcher, Edit columns and the ribbon while \`isLoading()\`. That keeps the user from starting a second load, not a script or a module.
+- **The map's \`paths\` module** loads its lines on \`onNewDataLoaded\`, numbers those loads and drops the outdated answers.
+
+### What every provider should do
+
+- **Let the newest load win:** a load that starts while another runs replaces it. The replaced one changes nothing when it answers or fails: no records, total, page, event or error.
+- **Announce it once:** \`onLoading(true)\` as the first load starts, \`onLoading(false)\` and \`onNewDataLoaded\` once, when the newest has settled.
+- **Give every caller the newest result:** the promise of a replaced \`refresh()\` settles with the load that replaced it, so after \`await provider.refresh()\` the current data is there.
+- **Cancel the replaced request:** \`getDataAsync\` is handed an \`AbortSignal\`, so a provider can stop a request nobody waits for.
+- **Let others load along:** a hook, for example \`hooks.load.add(async signal => …)\`, for a part that loads data of its own whenever the provider does. It gets the same signal. Without it such a part starts its own load on \`onNewDataLoaded\`, and two of those can still overlap, however well the provider settles its own.
+
+### What would use it
+
+- **The map's \`paths\` module** loads its lines through the hook and drops \`_lastLoadId\`; its store gets the signal.
+- **The dataset control** can keep quick find enabled while loading, so a search can be corrected before its answer is there.
+- **Loading by the map's bounds,** where moving the map again replaces the load it started.
 `
 
 const meta = {

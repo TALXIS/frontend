@@ -28,6 +28,7 @@ import { DEPENDENCIES_LABELS_CS } from '@controls/task-grid/modules/dependencies
 import { GANTT_LABELS_CS } from '@controls/task-grid/gantt/labels/cs';
 import { LINKS_LABELS_CS } from '@controls/task-grid/gantt/modules/links/labels/cs';
 import { GEOLOCATION_LABELS_CS } from '@controls/map/modules/geolocation/labels/cs';
+import { PATHS_LABELS_CS } from '@controls/map/modules/paths/labels/cs';
 import { MARKERS_LABELS_CS } from '@controls/task-grid/gantt/modules/markers/labels/cs';
 import { NON_WORKING_DAYS_LABELS_CS } from '@controls/task-grid/gantt/modules/non-working-days/labels/cs';
 import { TASK_TOOLTIP_LABELS_CS } from '@controls/task-grid/gantt/modules/task-tooltip/labels/cs';
@@ -73,6 +74,7 @@ export const CZECH_LABELS: Labels = {
     ...GANTT_LABELS_CS,
     ...LINKS_LABELS_CS,
     ...GEOLOCATION_LABELS_CS,
+    ...PATHS_LABELS_CS,
     ...MARKERS_LABELS_CS,
     ...NON_WORKING_DAYS_LABELS_CS,
     ...TASK_TOOLTIP_LABELS_CS,
