@@ -1,33 +1,22 @@
-import { useTheme } from "@theme";
 import { useMemo } from "react";
-
 import { getClassNames } from "@core";
-import { FooterComponents, IFooterComponents } from "./components";
+import { useTheme } from "@theme";
+import { ResponsiveRow, IResponsiveRowProps } from "@ui";
 import { getFooterStyles } from "./styles";
-import { FooterStart } from "./start";
-import { FooterEnd } from "./end";
 
 /** Props for the footer, as plain UI. */
-export interface IFooterProps {
-    /** The start and end regions. */
-    children?: React.ReactNode;
-    /** Added to its box. */
-    className?: string;
-    /** Replacements for its slots. */
-    components?: Partial<IFooterComponents>;
-}
+export interface IFooterProps extends IResponsiveRowProps { }
 
 const FooterRoot = (props: IFooterProps) => {
-    const components = { ...FooterComponents, ...props.components };
     const theme = useTheme();
     const styles = useMemo(() => getFooterStyles(theme), [theme]);
-    return components.onRender({ className: getClassNames([styles.datasetControlFooter, props.className]), children: props.children });
+    return <ResponsiveRow.Root {...props} className={getClassNames([styles.datasetControlFooter, props.className])} />;
 };
 
 /** The row below the records, holding the paging and the record count. */
 export const Footer = Object.assign(FooterRoot, {
     /** The footer's left region. */
-    Start: FooterStart,
+    Start: ResponsiveRow.Start,
     /** The footer's right region. */
-    End: FooterEnd,
+    End: ResponsiveRow.End,
 });

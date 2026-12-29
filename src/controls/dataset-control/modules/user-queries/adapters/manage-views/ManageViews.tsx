@@ -9,7 +9,6 @@ import type { IGridComponents } from "@controls/grid/components";
 import type { IRibbonComponents } from "@controls/ribbon";
 import type { IResponsiveRowComponents } from "@ui";
 import type { IBodyComponents } from "../../../../ui/body";
-import type { IFooterComponents } from "../../../../ui/footer";
 import type { IPaginationComponents } from "../../../../ui/pagination";
 import type { IQuickFindComponents } from "../../../../ui/quick-find";
 import { DatasetControlRoot, IDatasetControlComponents } from "../../../../DatasetControl";
@@ -31,7 +30,7 @@ export interface IManageViewsComponents {
     datasetControl?: IDatasetControlComponents & {
         header?: Partial<IResponsiveRowComponents>;
         body?: Partial<IBodyComponents>;
-        footer?: Partial<IFooterComponents>;
+        footer?: Partial<IResponsiveRowComponents>;
         ribbon?: IRibbonComponents;
         quickFind?: Partial<IQuickFindComponents>;
         pagination?: Partial<IPaginationComponents>;

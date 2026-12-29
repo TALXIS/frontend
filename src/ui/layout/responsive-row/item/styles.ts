@@ -1,11 +1,13 @@
 import { mergeStyleSets } from "@fluentui/react";
-import { HIDDEN_LAYER_HOSTS } from "../../layerHosts";
 
 export const getResponsiveRowItemStyles = () => mergeStyleSets({
     //draws no box of its own, so what it holds lays out as if it were not there
     responsiveRowItem: {
-        ...HIDDEN_LAYER_HOSTS,
         display: 'contents',
+        //a Fluent layer leaves an empty span where it renders, which the row's gap would make room for
+        '& > .ms-layer': {
+            display: 'none',
+        },
     },
     hidden: {
         display: 'none',

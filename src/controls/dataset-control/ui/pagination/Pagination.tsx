@@ -1,6 +1,6 @@
 import { useMemo } from "react";
-import { css } from "@fluentui/react";
 import { useTheme } from "@theme";
+import { useCompact } from "@ui";
 import { IPaginationComponents, PaginationComponents, PaginationTarget } from "./components";
 import { PageNumberField } from "./page-number-field";
 import { getPaginationStyles } from "./styles";
@@ -57,10 +57,11 @@ export interface IPaginationProps {
 const PaginationRoot = (props: IPaginationProps) => {
     const components = { ...PaginationComponents, ...props.components };
     const theme = useTheme();
+    const isCompact = useCompact();
     const styles = useMemo(() => getPaginationStyles(theme, props.align ?? 'end'), [theme, props.align]);
     const { labels } = props;
     const renderButton = (target: PaginationTarget, title: string, canMove: boolean, onMove: () => void) => components.onRenderButton({
-        className: css(styles.button, (target === 'first' || target === 'last') && styles.edgeButton),
+        className: styles.button,
         target,
         title,
         disabled: !canMove,
@@ -69,23 +70,23 @@ const PaginationRoot = (props: IPaginationProps) => {
     return components.onRender({
         className: styles.datasetControlPagination,
         children: <>
-            {renderButton('first', labels.firstPageTooltip, props.canMovePrevious, props.onMoveFirst)}
+            {!isCompact && renderButton('first', labels.firstPageTooltip, props.canMovePrevious, props.onMoveFirst)}
             {renderButton('previous', labels.previousPageTooltip, props.canMovePrevious, props.onMovePrevious)}
             {components.onRenderPageNumber({
                 className: styles.pageNumber,
                 children: <>
-                    {components.onRenderPageText({ className: styles.pageText, children: labels.page })}
+                    {!isCompact && components.onRenderPageText({ children: labels.page })}
                     <PageNumberField pageNumber={props.pageNumber} ariaLabel={labels.pageNumber} disabled={props.pageNumberDisabled} onMoveTo={props.onMoveTo} components={components.pageNumberField} />
                     {labels.pageCount !== undefined && components.onRenderPageCount({ className: styles.pageCount, children: labels.pageCount })}
                 </>,
             })}
             {renderButton('next', labels.nextPageTooltip, props.canMoveNext, props.onMoveNext)}
-            {renderButton('last', labels.lastPageTooltip, props.canMoveLast, props.onMoveLast)}
+            {!isCompact && renderButton('last', labels.lastPageTooltip, props.canMoveLast, props.onMoveLast)}
         </>,
     });
 };
 
-/** Moves between pages: first, previous, a field for the page number, next and last. */
+/** Moves between pages: first, previous, a field for the page number, next and last; only previous, the field and next while compact. */
 export const Pagination = Object.assign(PaginationRoot, {
     /** A first, previous, next or last page button. */
     Button: PaginationButton,

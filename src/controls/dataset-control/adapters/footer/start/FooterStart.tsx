@@ -1,5 +1,4 @@
-import { IFooterStartComponents } from "../../../ui/footer/start";
-import { RegionContext } from "@ui/layout/responsive-row/context";
+import { IResponsiveRowStartComponents } from "@ui";
 import { DatasetControlUi } from "../../../ui";
 
 /** Props for `DatasetControl.Footer.Start`. */
@@ -9,10 +8,8 @@ export interface IFooterStartProps {
     /** Added to the region's box. */
     className?: string;
     /** Replacements for the region's slots. */
-    components?: Partial<IFooterStartComponents>;
+    components?: Partial<IResponsiveRowStartComponents>;
 }
 
 /** The footer's left region, such as for the record count. */
-export const FooterStart = (props: IFooterStartProps) => <RegionContext.Provider value="start">
-    <DatasetControlUi.Footer.Start {...props} />
-</RegionContext.Provider>;
+export const FooterStart = (props: IFooterStartProps) => <DatasetControlUi.Footer.Start {...props} />;
