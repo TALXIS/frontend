@@ -10,9 +10,7 @@ const MODULES = [createPathsModule({
 })]
 
 const GridExample = () => <OfficesControl onLoad={loadStops}>
-    <Map.Leaflet.Root onLoad={loadPins} modules={[{
-        onLoad: (map, par) => par.signal.addEventListener()
-    }]} height='420px'>
+    <Map.Leaflet.Root onLoad={loadPins} modules={MODULES} height='420px'>
         <Map.Overlay>
             <Map.Legend>
                 {STATUSES.map(status => <Map.Legend.Item key={status.Value} color={status.Color} text={status.Label} />)}
