@@ -12,6 +12,7 @@ const PINS: IMapExample[] = [
     { title: 'An icon in a colour', path: 'pins/IconInColour' },
     { title: 'An image', path: 'pins/Image' },
     { title: 'All three, by record', path: 'pins/ByRecord' },
+    { title: 'Redrawn when its record changes', path: 'pins/Redrawn' },
 ]
 
 const meta = {
