@@ -1,10 +1,10 @@
 import { EventEmitter } from "@talxis/client-libraries";
 import type { IEventSubscriber } from "@core";
-import type { IMapBounds, IMapPoint, IMapZoom } from "../interfaces";
+import type { ICoordinates, IMapBounds, IMapZoom } from "../interfaces";
 import type { IMap } from "./MapRuntime";
 
 export interface IMapView {
-    center: IMapPoint;
+    center: ICoordinates;
     zoom: number;
 }
 
@@ -29,7 +29,7 @@ export const WORLD_VIEW: IMapView = { center: { latitude: 20, longitude: 0 }, zo
 const SINGLE_POINT_ZOOM = 15;
 const BOUNDS_PADDING = 48;
 
-/** Moves the map's view: to the pins or wherever it is told. */
+/** Moves the map's view: to the points or wherever it is told. */
 export class Viewport {
     private _events = new EventEmitter<IViewportEvents>();
     private _map: IMap;
@@ -51,6 +51,11 @@ export class Viewport {
         return this._map.modules.find('library')?.getView();
     }
 
+    /** The area the map shows; `undefined` until it is drawn. */
+    public getBounds(): IMapBounds | undefined {
+        return this._map.modules.find('library')?.getBounds();
+    }
+
     /** How far out and how close the user can zoom, for the library to keep to. */
     public getZoomLimits(): IMapZoom {
         return this._getZoomLimits();
@@ -68,7 +73,7 @@ export class Viewport {
 
     /** Moves to the current records; does nothing while none has a position. */
     public fit(): void {
-        const view = this._getRecordsInView();
+        const view = this._getPointsInView();
         if (view) {
             this.setView(view);
         }
@@ -79,7 +84,7 @@ export class Viewport {
         this._events.clearEventListeners();
     }
 
-    private _getRecordsInView(): IMapViewRequest | undefined {
+    private _getPointsInView(): IMapViewRequest | undefined {
         const points = this._map.provider.getRecords().flatMap(record => this._map.getPoint(record) ?? []);
         if (points.length === 0) {
             return undefined;
@@ -90,7 +95,7 @@ export class Viewport {
         return { bounds: this._getBounds(points), padding: BOUNDS_PADDING };
     }
 
-    private _getBounds(points: IMapPoint[]): IMapBounds {
+    private _getBounds(points: ICoordinates[]): IMapBounds {
         const latitudes = points.map(point => point.latitude);
         const longitudes = points.map(point => point.longitude);
         return { north: Math.max(...latitudes), south: Math.min(...latitudes), east: Math.max(...longitudes), west: Math.min(...longitudes) };

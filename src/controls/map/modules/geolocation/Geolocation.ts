@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { EventEmitter } from "@talxis/client-libraries";
 import { HOOK_PRIORITY, type IEventSubscriber, type RuntimeStatus } from "@core";
 import type { IRibbonCommand } from "@controls/ribbon";
-import type { IMapPoint, IMapSurface } from "../../interfaces";
+import type { ICoordinates, IMapSurface } from "../../interfaces";
 import type { IMap } from "../../runtime/MapRuntime";
 import { UserLocation } from "./adapters/user-location";
 import { GEOLOCATION_LABELS } from "./labels";
@@ -10,7 +10,7 @@ import type { IDotComponents } from "./ui/dot";
 import type { IRingComponents } from "./ui/ring";
 
 /** Where the user is, as the browser tells it. */
-export interface IUserLocation extends IMapPoint {
+export interface IUserLocation extends ICoordinates {
     /** How far off it may be, in metres. */
     accuracy: number;
 }
@@ -24,7 +24,7 @@ export interface IGeolocationComponents {
 }
 
 export interface IGeolocationParameters {
-    /** Asks for the user's location once the map is ready, and moves there unless it has pins; defaults to `true`. */
+    /** Asks for the user's location once the map is ready, and moves there unless it has points; defaults to `true`. */
     enableLocateOnLoad?: boolean;
     /** Draws a dot and its accuracy ring where the user is; defaults to `true`. */
     enableLocationDot?: boolean;
@@ -135,16 +135,16 @@ export class Geolocation implements IGeolocation {
         }
     };
 
-    private _moveTo(point: IMapPoint): void {
+    private _moveTo(coordinates: ICoordinates): void {
         const currentZoom = this._map.viewport.getCurrentView()?.zoom ?? 0;
-        this._map.viewport.setView({ center: point, zoom: Math.max(currentZoom, USER_LOCATION_ZOOM) });
+        this._map.viewport.setView({ center: coordinates, zoom: Math.max(currentZoom, USER_LOCATION_ZOOM) });
     }
 
     private async _locateOnLoad(): Promise<void> {
         try {
             const userLocation = await this.locate();
-            //pins may have arrived while the user was being asked
-            if (!this._map.hasPins()) {
+            //points may have arrived while the user was being asked
+            if (!this._map.hasPoints()) {
                 this._moveTo(userLocation);
             }
         }

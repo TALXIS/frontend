@@ -27,6 +27,7 @@ import { CUSTOM_COLUMNS_LABELS_SV } from '@controls/task-grid/modules/custom-col
 import { DEPENDENCIES_LABELS_SV } from '@controls/task-grid/modules/dependencies/labels/sv';
 import { GANTT_LABELS_SV } from '@controls/task-grid/gantt/labels/sv';
 import { LINKS_LABELS_SV } from '@controls/task-grid/gantt/modules/links/labels/sv';
+import { CLUSTERING_LABELS_SV } from '@controls/map/modules/clustering/labels/sv';
 import { GEOLOCATION_LABELS_SV } from '@controls/map/modules/geolocation/labels/sv';
 import { PATHS_LABELS_SV } from '@controls/map/modules/paths/labels/sv';
 import { MARKERS_LABELS_SV } from '@controls/task-grid/gantt/modules/markers/labels/sv';
@@ -73,6 +74,7 @@ export const SWEDISH_LABELS: Labels = {
     ...DEPENDENCIES_LABELS_SV,
     ...GANTT_LABELS_SV,
     ...LINKS_LABELS_SV,
+    ...CLUSTERING_LABELS_SV,
     ...GEOLOCATION_LABELS_SV,
     ...PATHS_LABELS_SV,
     ...MARKERS_LABELS_SV,

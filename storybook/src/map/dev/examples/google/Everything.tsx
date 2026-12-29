@@ -65,10 +65,10 @@ const useOffice = () => {
 }
 
 //blue once selected, otherwise in the colour of its status
-const OfficePin = (props: React.ComponentProps<typeof Map.Ui.Marker>) => {
+const OfficePin = (props: React.ComponentProps<typeof Map.Ui.Point>) => {
     const { record, isSelected } = useOffice()
     const status = STATUSES.find(({ Value }) => Value === Number(record.getValue('status')))
-    return <Map.Ui.Marker {...props} colors={{ background: isSelected ? '#0078d4' : status?.Color }} />
+    return <Map.Ui.Point {...props} colors={{ background: isSelected ? '#0078d4' : status?.Color }} />
 }
 
 const OfficePopup = () => {
@@ -90,7 +90,7 @@ const OfficePopup = () => {
 }
 
 const COMPONENTS: React.ComponentProps<typeof Map.GoogleMaps.Root>['components'] = {
-    marker: { onRender: props => <OfficePin {...props} />, popup: { onRender: () => <OfficePopup /> } },
+    point: { onRender: props => <OfficePin {...props} />, popup: { onRender: () => <OfficePopup /> } },
 }
 
 /** Where the map looks, live from `onViewChanged`. */
@@ -104,7 +104,7 @@ const ViewStatus = () => {
     </Text>
 }
 
-const OstravaAnchor = () => <Map.Anchor point={{ latitude: 49.8209, longitude: 18.2625 }}>
+const OstravaAnchor = () => <Map.Anchor coordinates={{ latitude: 49.8209, longitude: 18.2625 }}>
     <Text style={{ background: 'white', color: 'black', padding: 4, whiteSpace: 'nowrap' }}>Next office?</Text>
 </Map.Anchor>
 

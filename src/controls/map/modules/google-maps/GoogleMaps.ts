@@ -1,6 +1,6 @@
 import { EventEmitter } from "@talxis/client-libraries";
 import type { IEventSubscriber } from "@core";
-import type { IMapAttachedElement, IMapAttachedLine, IMapLibrary, IMapLine, IMapPoint } from "../../interfaces";
+import type { ICoordinates, IMapAttachedElement, IMapAttachedLine, IMapBounds, IMapLibrary, IMapLine } from "../../interfaces";
 import type { IMap } from "../../runtime/MapRuntime";
 import type { IMapView, IMapViewRequest, Viewport } from "../../runtime/Viewport";
 
@@ -14,8 +14,8 @@ export interface IGoogleMapsParameters {
 export interface IGoogleMapsEvents {
     /** Fires once Google Maps has drawn the map, with its instance. */
     onInstanceReady: (instance: google.maps.Map) => void;
-    /** Fires when a pin's popup opens or closes, with the open popup's record id. */
-    onPopupChanged: (recordId: string | undefined) => void;
+    /** Fires when a point's popup opens or closes, with the id of the point it is open for. */
+    onPopupChanged: (pointId: string | undefined) => void;
 }
 
 /** The map drawn with Google Maps; it is the map's `library` module. */
@@ -26,9 +26,9 @@ export interface IGoogleMaps extends IMapLibrary {
     getParameters(): IGoogleMapsParameters;
     /** @returns Unsets `instance`. */
     setInstance(instance: google.maps.Map): () => void;
-    /** The record whose pin's popup is open; one at a time, as Leaflet keeps it. */
-    getOpenRecordId(): string | undefined;
-    openPopup(recordId: string): void;
+    /** The id of the point whose popup is open; one at a time, as Leaflet keeps it. */
+    getOpenPointId(): string | undefined;
+    openPopup(pointId: string): void;
     closePopup(): void;
 }
 
@@ -44,7 +44,7 @@ export class GoogleMaps implements IGoogleMaps {
     private _viewport: Viewport;
     private _parameters: IGoogleMapsParameters;
     private _instance?: google.maps.Map;
-    private _openRecordId?: string;
+    private _openPointId?: string;
     private _resolveInstanceReady?: () => void;
 
     constructor(parameters: IGoogleMapsConstructorParameters) {
@@ -63,6 +63,10 @@ export class GoogleMaps implements IGoogleMaps {
         return center && zoom !== undefined ? { center: { latitude: center.lat(), longitude: center.lng() }, zoom } : undefined;
     }
 
+    public getBounds(): IMapBounds | undefined {
+        return this._instance?.getBounds()?.toJSON();
+    }
+
     public setView(view: IMapViewRequest): void {
         if (!this._instance) {
             return;
@@ -75,8 +79,8 @@ export class GoogleMaps implements IGoogleMaps {
         this._instance.setZoom(view.zoom);
     }
 
-    public attachElement(element: HTMLElement, point: IMapPoint): IMapAttachedElement {
-        let position = this._toLatLng(point);
+    public attachElement(element: HTMLElement, coordinates: ICoordinates): IMapAttachedElement {
+        let position = this._toLatLng(coordinates);
         let marker: google.maps.marker.AdvancedMarkerElement | undefined;
         let isDetached = false;
         const attach = async () => {
@@ -87,8 +91,8 @@ export class GoogleMaps implements IGoogleMaps {
         };
         attach();
         return {
-            setPoint: point => {
-                position = this._toLatLng(point);
+            setCoordinates: coordinates => {
+                position = this._toLatLng(coordinates);
                 if (marker) {
                     marker.position = position;
                 }
@@ -128,35 +132,35 @@ export class GoogleMaps implements IGoogleMaps {
         };
     }
 
-    public getOpenRecordId(): string | undefined {
-        return this._openRecordId;
+    public getOpenPointId(): string | undefined {
+        return this._openPointId;
     }
 
-    public openPopup(recordId: string): void {
-        this._setOpenRecordId(recordId);
+    public openPopup(pointId: string): void {
+        this._setOpenPointId(pointId);
     }
 
     public closePopup(): void {
-        this._setOpenRecordId(undefined);
+        this._setOpenPointId(undefined);
     }
 
     public destroy(): void {
         this.events.clearEventListeners();
     }
 
-    private _setOpenRecordId(recordId: string | undefined): void {
-        if (this._openRecordId === recordId) {
+    private _setOpenPointId(pointId: string | undefined): void {
+        if (this._openPointId === pointId) {
             return;
         }
-        this._openRecordId = recordId;
-        this.events.dispatchEvent('onPopupChanged', recordId);
+        this._openPointId = pointId;
+        this.events.dispatchEvent('onPopupChanged', pointId);
     }
 
     private _toPolylineOptions(line: IMapLine): google.maps.PolylineOptions {
         return { path: line.points.map(point => this._toLatLng(point)), strokeColor: line.color, strokeWeight: line.weight };
     }
 
-    private _toLatLng(point: IMapPoint): google.maps.LatLngLiteral {
-        return { lat: point.latitude, lng: point.longitude };
+    private _toLatLng(coordinates: ICoordinates): google.maps.LatLngLiteral {
+        return { lat: coordinates.latitude, lng: coordinates.longitude };
     }
 }

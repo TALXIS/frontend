@@ -8,7 +8,7 @@ const GridExample = () => <OfficesControl>
     <Map.Leaflet.Root
         onLoad={loadPins}
         height='320px'
-        components={{ marker: {
-            onRender: props => <Map.Ui.Marker {...props} colors={{ background: '#107c10' }} components={{ pin: { onRender: () => <Map.Ui.Marker.Icon iconName='Shop' /> } }} />,
+        components={{ point: {
+            onRender: props => <Map.Ui.Point {...props} colors={{ background: '#107c10' }} components={{ pin: { onRender: () => <Map.Ui.Point.Icon iconName='Shop' /> } }} />,
         } }} />
 </OfficesControl>

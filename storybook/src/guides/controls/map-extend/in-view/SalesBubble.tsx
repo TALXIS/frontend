@@ -20,6 +20,6 @@ const SalesBubble = () => {
     }} />
 }
 
-export const BUBBLE_PINS: ILeafletComponents['marker'] = {
+export const BUBBLE_PINS: ILeafletComponents['point'] = {
     onRender: props => <div {...props}><SalesBubble />{props.children}</div>,
 }

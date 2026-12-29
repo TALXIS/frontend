@@ -1,7 +1,7 @@
-import { IDataProvider, IRecord } from "@talxis/client-libraries";
-import { HookRegistry, IRuntime, IServiceRegistry, Runtime, RuntimeStatus, ServiceRegistry } from "@core";
+import { EventEmitter, IDataProvider, IRecord } from "@talxis/client-libraries";
+import { HookRegistry, IEventSubscriber, IRuntime, IServiceRegistry, Runtime, RuntimeStatus, ServiceRegistry } from "@core";
 import type { IDatasetControl } from "@controls/dataset-control/runtime/interfaces";
-import type { IMapFieldMapping, IMapHooks, IMapModule, IMapModuleLocator, IMapModuleMap, IMapPoint, IMapProps, IMapSurface, MapSurfacesHook } from "../interfaces";
+import type { ICoordinates, IDrawnPoint, IMapFieldMapping, IMapHooks, IMapModule, IMapModuleLocator, IMapModuleMap, IMapProps, IMapSurface, IPoint, MapPointHook, MapPointsHook, MapSurfacesHook } from "../interfaces";
 import { IMapViewRequest, Viewport } from "./Viewport";
 
 /** What the map's modules provide; each module adds its own entry. */
@@ -9,23 +9,35 @@ export interface IMapServiceMap { }
 
 export type IMapServiceRegistry = IServiceRegistry<IMapServiceMap>;
 
+export interface IMapEvents {
+    /** Fires when the map has other points, or the provider has loaded new data. */
+    onPointsChanged: () => void;
+}
+
 /** Where the provider's records sit and where the view goes, whatever draws them. */
 export interface IMap extends IRuntime {
+    readonly events: IEventSubscriber<IMapEvents>;
     readonly hooks: IMapHooks;
     readonly services: IMapServiceRegistry;
     readonly datasetControl: IDatasetControl;
     /** Where the records come from. */
     readonly provider: IDataProvider;
-    /** Asks the library to move its map to the pins. */
+    /** Asks the library to move its map to the points. */
     readonly viewport: Viewport;
     /** The loaded modules, by name; `library` is always among them. */
     readonly modules: IMapModuleLocator;
-    /** The columns a pin's position comes from; throws until `onLoad` has returned them. */
+    /** The columns a point's position comes from; throws until `onLoad` has returned them. */
     getFieldMapping(): IMapFieldMapping;
-    /** Where the record's pin goes; `undefined` when its position is not a number. */
-    getPoint(record: IRecord): IMapPoint | undefined;
+    /** The record's point; `undefined` when its position is not a number. */
+    getPoint(record: IRecord): IPoint | undefined;
+    /** The points the map draws, after the hooks. */
+    getPoints(): IPoint[];
+    /** Asks the hooks again which points to draw; does nothing while the provider loads. */
+    refreshPoints(): void;
+    /** Draws a point with `onRender`, unless a hook draws it another way. */
+    drawPoint(point: IPoint, onRender: IDrawnPoint['onRender']): JSX.Element | null;
     /** Whether any current record has a position. */
-    hasPins(): boolean;
+    hasPoints(): boolean;
     /** What the modules draw on the map. */
     getSurfaces(): IMapSurface[];
 }
@@ -37,7 +49,10 @@ export interface IMapRuntimeParameters {
 }
 
 export class MapRuntime extends Runtime<IMapModuleMap, IMap> implements IMap {
+    public readonly events = new EventEmitter<IMapEvents>();
     public readonly hooks = {
+        points: new HookRegistry<MapPointsHook>({ onChange: () => this.refreshPoints() }),
+        point: new HookRegistry<MapPointHook>(),
         surfaces: new HookRegistry<MapSurfacesHook>(),
     };
     public readonly services = new ServiceRegistry<IMapServiceMap>();
@@ -47,6 +62,10 @@ export class MapRuntime extends Runtime<IMapModuleMap, IMap> implements IMap {
     private _viewport: Viewport;
     private _fieldMapping?: IMapFieldMapping;
     private _defaultView?: IMapViewRequest;
+    private _pointsByRecord = new WeakMap<IRecord, IPoint>();
+    private _recordPoints = new Map<IRecord, IPoint>();
+    private _points: IPoint[] = [];
+    private _removers: (() => void)[] = [];
 
     constructor(parameters: IMapRuntimeParameters) {
         super();
@@ -75,23 +94,43 @@ export class MapRuntime extends Runtime<IMapModuleMap, IMap> implements IMap {
         return this._fieldMapping;
     }
 
-    public getPoint(record: IRecord): IMapPoint | undefined {
-        if (!this._fieldMapping) {
+    public getPoint(record: IRecord): IPoint | undefined {
+        const coordinates = this._readCoordinates(record);
+        if (!coordinates) {
             return undefined;
         }
-        const { latitude, longitude } = this._fieldMapping;
-        try {
-            const lat = this._toNumber(record.getValue(latitude));
-            const lng = this._toNumber(record.getValue(longitude));
-            return isNaN(lat) || isNaN(lng) ? undefined : { latitude: lat, longitude: lng };
+        const id = record.getRecordId();
+        const current = this._pointsByRecord.get(record);
+        if (current?.id === id && current.latitude === coordinates.latitude && current.longitude === coordinates.longitude) {
+            return current;
         }
-        catch (error) {
-            console.warn(`Failed to read the position of record ${record.getRecordId()}:`, error);
-            return undefined;
+        const point: IPoint = { id, ...coordinates, getRecord: () => record };
+        this._pointsByRecord.set(record, point);
+        return point;
+    }
+
+    public getPoints(): IPoint[] {
+        return this._points;
+    }
+
+    public refreshPoints(): void {
+        //a loading provider has no records, and the drawn points stay until it has
+        if (!this._fieldMapping || this.lifecycle.isDestroyed() || this._provider.isLoading()) {
+            return;
+        }
+        const points = this._getPointsToDraw();
+        if (points.length !== this._points.length || points.some((point, index) => point !== this._points[index])) {
+            this._setPoints(points);
         }
     }
 
-    public hasPins(): boolean {
+    public drawPoint(point: IPoint, onRender: IDrawnPoint['onRender']): JSX.Element | null {
+        const drawn: IDrawnPoint = { point, onRender };
+        this.hooks.point.apply(drawn);
+        return drawn.onRender();
+    }
+
+    public hasPoints(): boolean {
         return this._provider.getRecords().some(record => this.getPoint(record));
     }
 
@@ -113,16 +152,71 @@ export class MapRuntime extends Runtime<IMapModuleMap, IMap> implements IMap {
         this._assertColumnsLoaded(fieldMapping);
         this._fieldMapping = fieldMapping;
         this._defaultView = defaultView;
+        this._points = this._getPointsToDraw();
+        this._removers.push(
+            this._provider.addEventListener('onNewDataLoaded', this._onNewDataLoaded),
+            this._provider.addEventListener('onRecordColumnValueChanged', this._onRecordChanged),
+            this._provider.addEventListener('onRecordLoaded', this._onRecordChanged),
+        );
         this.lifecycle.events.addEventListener('onStatusChanged', this._onStatusChanged);
     }
 
     protected onDestroy(): void {
+        this._removers.forEach(remove => remove());
         this._viewport.destroy();
+        this.events.clearEventListeners();
         this.services.destroy();
     }
 
+    private _readCoordinates(record: IRecord): ICoordinates | undefined {
+        if (!this._fieldMapping) {
+            return undefined;
+        }
+        try {
+            const latitude = this._toNumber(record.getValue(this._fieldMapping.latitude));
+            const longitude = this._toNumber(record.getValue(this._fieldMapping.longitude));
+            return isNaN(latitude) || isNaN(longitude) ? undefined : { latitude, longitude };
+        }
+        catch (error) {
+            console.warn(`Failed to read the position of record ${record.getRecordId()}:`, error);
+            return undefined;
+        }
+    }
+
+    private _getPointsToDraw(): IPoint[] {
+        const recordPoints = new Map<IRecord, IPoint>();
+        for (const record of this._provider.getRecords()) {
+            //reading every position again would slow down each move of the map
+            const point = this._recordPoints.get(record) ?? this.getPoint(record);
+            if (point) {
+                recordPoints.set(record, point);
+            }
+        }
+        this._recordPoints = recordPoints;
+        const points = [...recordPoints.values()];
+        this.hooks.points.apply(points);
+        return points;
+    }
+
+    private _setPoints(points: IPoint[]): void {
+        this._points = points;
+        this.events.dispatchEvent('onPointsChanged');
+    }
+
+    private _onNewDataLoaded = (): void => {
+        this._recordPoints.clear();
+        this._setPoints(this._getPointsToDraw());
+    };
+
+    private _onRecordChanged = (record: IRecord): void => {
+        if (this.getPoint(record) !== this._recordPoints.get(record)) {
+            this._recordPoints.delete(record);
+            this.refreshPoints();
+        }
+    };
+
     private _onStatusChanged = (status: RuntimeStatus): void => {
-        if (status === 'ready' && this._defaultView && !this.hasPins()) {
+        if (status === 'ready' && this._defaultView && !this.hasPoints()) {
             this._viewport.setView(this._defaultView);
         }
     };

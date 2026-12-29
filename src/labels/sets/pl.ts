@@ -27,6 +27,7 @@ import { CUSTOM_COLUMNS_LABELS_PL } from '@controls/task-grid/modules/custom-col
 import { DEPENDENCIES_LABELS_PL } from '@controls/task-grid/modules/dependencies/labels/pl';
 import { GANTT_LABELS_PL } from '@controls/task-grid/gantt/labels/pl';
 import { LINKS_LABELS_PL } from '@controls/task-grid/gantt/modules/links/labels/pl';
+import { CLUSTERING_LABELS_PL } from '@controls/map/modules/clustering/labels/pl';
 import { GEOLOCATION_LABELS_PL } from '@controls/map/modules/geolocation/labels/pl';
 import { PATHS_LABELS_PL } from '@controls/map/modules/paths/labels/pl';
 import { MARKERS_LABELS_PL } from '@controls/task-grid/gantt/modules/markers/labels/pl';
@@ -73,6 +74,7 @@ export const POLISH_LABELS: Labels = {
     ...DEPENDENCIES_LABELS_PL,
     ...GANTT_LABELS_PL,
     ...LINKS_LABELS_PL,
+    ...CLUSTERING_LABELS_PL,
     ...GEOLOCATION_LABELS_PL,
     ...PATHS_LABELS_PL,
     ...MARKERS_LABELS_PL,

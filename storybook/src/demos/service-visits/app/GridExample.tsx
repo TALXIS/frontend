@@ -8,7 +8,7 @@ import { VisitsRibbon } from './VisitsRibbon'
 import { loadVisits } from './views'
 
 const loadPins = () => ({ fieldMapping: { latitude: 'lat', longitude: 'lng' } })
-const MAP_COMPONENTS: ILeafletComponents = { marker: { ...VISIT_PIN, popup: { onRender: () => <VisitCard /> } } }
+const MAP_COMPONENTS: ILeafletComponents = { point: { ...VISIT_PIN, popup: { onRender: () => <VisitCard /> } } }
 
 //map tiles do not follow the app's theme
 const DARK_TILES = {

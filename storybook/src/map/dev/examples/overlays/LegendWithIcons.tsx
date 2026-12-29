@@ -5,10 +5,10 @@ import { OfficesControl } from '../OfficesControl'
 
 const loadPins = () => ({ fieldMapping: { latitude: 'lat', longitude: 'lng' } })
 
-const OfficeIcon = () => <Map.Ui.Marker.Icon iconName={useMapRecord().getRecordId() === 'prague' ? 'CityNext' : 'Shop'} />
+const OfficeIcon = () => <Map.Ui.Point.Icon iconName={useMapRecord().getRecordId() === 'prague' ? 'CityNext' : 'Shop'} />
 
 const GridExample = () => <OfficesControl>
-    <Map.Leaflet.Root onLoad={loadPins} height='320px' components={{ marker: { pin: { onRender: () => <OfficeIcon /> } } }}>
+    <Map.Leaflet.Root onLoad={loadPins} height='320px' components={{ point: { pin: { onRender: () => <OfficeIcon /> } } }}>
         <Map.Overlay>
             <Map.Legend>
                 <Map.Legend.Item text='Head office' components={{ swatch: { onRender: ({ color }) => <Icon iconName='CityNext' style={{ color }} /> } }} />

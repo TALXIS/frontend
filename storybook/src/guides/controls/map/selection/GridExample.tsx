@@ -2,7 +2,7 @@ import React from 'react'
 import { Map, DatasetControl, useDataProviderEvents } from '@talxis/frontend'
 import { DefaultButton, Stack, Text } from '@fluentui/react'
 import { loadVenues } from './venues'
-import { VenuePin, VenuePopup } from './VenueMarker'
+import { VenuePin, VenuePopup } from './VenuePoint'
 
 const loadPins = () => ({ fieldMapping: { latitude: 'lat', longitude: 'lng' } })
 
@@ -25,7 +25,7 @@ const GridExample = () => <DatasetControl.Root onLoad={loadVenues}>
         <Map.Leaflet.Root
             onLoad={loadPins}
             height='480px'
-            components={{ marker: { onRender: props => <VenuePin {...props} />, popup: { onRender: () => <VenuePopup /> } } }} />
+            components={{ point: { onRender: props => <VenuePin {...props} />, popup: { onRender: () => <VenuePopup /> } } }} />
     </DatasetControl.Body>
     <DatasetControl.Footer>
         <DatasetControl.Footer.Start>

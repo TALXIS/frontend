@@ -1,7 +1,7 @@
 import { css } from "@fluentui/react";
 import { ReactNode, useMemo } from 'react';
 import { useTheme } from '@theme';
-import type { IMapPoint } from '../../../../interfaces';
+import type { ICoordinates } from '../../../../interfaces';
 import { GoogleMapComponents, IGoogleMapComponents } from './components';
 import { getGoogleMapStyles } from './styles';
 import { MapContainer } from "./container";
@@ -9,7 +9,7 @@ import { MapContainer } from "./container";
 /** Props for the Google map, as plain UI; it renders inside an `APIProvider`. */
 export interface IGoogleMapProps {
     /** Where the view starts. */
-    defaultCenter: IMapPoint;
+    defaultCenter: ICoordinates;
     defaultZoom: number;
     minZoom?: number;
     maxZoom?: number;

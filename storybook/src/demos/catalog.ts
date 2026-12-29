@@ -171,7 +171,7 @@ export const APP_DEMOS = [
         tagline: 'List and map side by side',
         iconName: 'MapPin',
         features: ['List beside a map', 'Pins of your own', 'Cards on the map', 'Ribbon menu', 'A view per person', 'Search'],
-        builtWith: ['DatasetControl', 'Grid.ClientSide', 'Map.Leaflet', 'Map.Ui.Marker', 'Map.Popup', 'useMapRecord', 'useDataProviderEvents', 'DatasetControl.Ribbon', 'hooks.openRecord'],
+        builtWith: ['DatasetControl', 'Grid.ClientSide', 'Map.Leaflet', 'Map.Ui.Point', 'Map.Popup', 'useMapRecord', 'useDataProviderEvents', 'DatasetControl.Ribbon', 'hooks.openRecord'],
         files: loadFiles('service-visits'),
         demo: {
             steps: [

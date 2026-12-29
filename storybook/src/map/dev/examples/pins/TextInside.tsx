@@ -12,7 +12,7 @@ const GridExample = () => <OfficesControl>
     <Map.Leaflet.Root
         onLoad={loadPins}
         height='320px'
-        components={{ marker: {
-            onRender: props => <Map.Ui.Marker {...props} colors={{ background: '#ffd335' }} components={{ pin: { dot: { onRender: () => <Letter /> } } }} />,
+        components={{ point: {
+            onRender: props => <Map.Ui.Point {...props} colors={{ background: '#ffd335' }} components={{ pin: { dot: { onRender: () => <Letter /> } } }} />,
         } }} />
 </OfficesControl>

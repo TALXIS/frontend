@@ -18,16 +18,16 @@ const StopNumber = () => {
 }
 
 //the customer's name shows on hover
-const VisitPin = (props: React.ComponentProps<typeof Map.Ui.Marker>) => {
+const VisitPin = (props: React.ComponentProps<typeof Map.Ui.Point>) => {
     const visit = useMapRecord()
     const customer = visit.getFormattedValue('customer') ?? undefined
-    return <Map.Ui.Marker {...props} colors={{ background: findTechnician(visit)?.Color ?? NOBODY_COLOUR }} components={{
+    return <Map.Ui.Point {...props} colors={{ background: findTechnician(visit)?.Color ?? NOBODY_COLOUR }} components={{
         onRender: box => <div {...box} title={customer} />,
         pin: { dot: { onRender: () => <StopNumber /> } },
     }} />
 }
 
-//the marker's slots, for components.marker
-export const VISIT_PIN: ILeafletComponents['marker'] = {
+//the point's slots, for components.point
+export const VISIT_PIN: ILeafletComponents['point'] = {
     onRender: props => <VisitPin {...props} />,
 }

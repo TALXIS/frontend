@@ -3,7 +3,7 @@ import { PopupWindow } from "./window";
 /** What the popup is handed. */
 export interface IPopupRenderProps {
     className: string;
-    /** The marker it opens over. */
+    /** Google's marker it opens over. */
     anchor?: google.maps.marker.AdvancedMarkerElement | null;
     children?: React.ReactNode;
     /** Called when Google closes it, such as on Escape. */

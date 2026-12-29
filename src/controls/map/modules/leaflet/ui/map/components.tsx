@@ -1,12 +1,12 @@
 import { TileLayer } from "./tile-layer";
 import { MapContainer } from "./container";
-import type { IMapPoint } from "../../../../interfaces";
+import type { ICoordinates } from "../../../../interfaces";
 
 /** What the Leaflet map is handed. */
 export interface ILeafletMapRenderProps {
     className: string;
     /** Where the view starts. */
-    center: IMapPoint;
+    center: ICoordinates;
     zoom: number;
     minZoom?: number;
     /** The tiles' own when left out. */

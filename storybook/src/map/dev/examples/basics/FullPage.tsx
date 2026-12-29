@@ -9,16 +9,16 @@ const REGIONS = Array.from({ length: 30 }, (_, index) => ({ text: `Sales region 
 
 const OFFICE_REGIONS: Record<string, number> = { prague: 1, vienna: 12, berlin: 23 }
 
-const OfficePin = (props: React.ComponentProps<typeof Map.Ui.Marker>) => {
+const OfficePin = (props: React.ComponentProps<typeof Map.Ui.Point>) => {
     const officeId = useMapRecord().getRecordId()
     const region = REGIONS[OFFICE_REGIONS[officeId] - 1]
     const iconName = officeId === 'prague' ? 'CityNext' : 'Shop'
-    return <Map.Ui.Marker {...props} colors={{ background: region.color }} components={{ pin: { onRender: () => <Map.Ui.Marker.Icon iconName={iconName} /> } }} />
+    return <Map.Ui.Point {...props} colors={{ background: region.color }} components={{ pin: { onRender: () => <Map.Ui.Point.Icon iconName={iconName} /> } }} />
 }
 
 //without a height the map grows into what the control leaves it
 const GridExample = () => <OfficesControl height='100%'>
-    <Map.Leaflet.Root onLoad={loadPins} components={{ marker: { onRender: props => <OfficePin {...props} /> } }}>
+    <Map.Leaflet.Root onLoad={loadPins} components={{ point: { onRender: props => <OfficePin {...props} /> } }}>
         <Map.Overlay>
             <Map.Legend>
                 {REGIONS.map(region => <Map.Legend.Item key={region.text} {...region} />)}

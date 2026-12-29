@@ -27,6 +27,6 @@ const GridExample = () => {
             onLoad={loadPins}
             onReady={setMap}
             height='320px'
-            components={{ marker: { pin: { dot: { onRender: () => <Letter /> } } } }} />
+            components={{ point: { pin: { dot: { onRender: () => <Letter /> } } } }} />
     </OfficesControl>
 }

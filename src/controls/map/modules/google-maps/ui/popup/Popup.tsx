@@ -6,7 +6,7 @@ import { getPopupStyles, GOOGLE_MAPS_UI_POPUP_CLASS } from './styles';
 import { PopupWindow } from "./window";
 
 export interface IPopupProps {
-    /** The marker it opens over. */
+    /** Google's marker it opens over. */
     anchor?: google.maps.marker.AdvancedMarkerElement | null;
     /** What the popup shows, such as `Map.Popup`'s parts. */
     children?: ReactNode;

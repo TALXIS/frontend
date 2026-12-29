@@ -9,13 +9,13 @@ const REGIONS = Array.from({ length: 30 }, (_, index) => ({ text: `Sales region 
 
 const OFFICE_REGIONS: Record<string, number> = { prague: 1, vienna: 12, berlin: 23 }
 
-const OfficePin = (props: React.ComponentProps<typeof Map.Ui.Marker>) => {
+const OfficePin = (props: React.ComponentProps<typeof Map.Ui.Point>) => {
     const region = REGIONS[OFFICE_REGIONS[useMapRecord().getRecordId()] - 1]
-    return <Map.Ui.Marker {...props} colors={{ background: region.color }} />
+    return <Map.Ui.Point {...props} colors={{ background: region.color }} />
 }
 
 const GridExample = () => <OfficesControl>
-    <Map.Leaflet.Root onLoad={loadPins} height='320px' components={{ marker: { onRender: props => <OfficePin {...props} /> } }}>
+    <Map.Leaflet.Root onLoad={loadPins} height='320px' components={{ point: { onRender: props => <OfficePin {...props} /> } }}>
         <Map.Overlay>
             <Map.Legend>
                 {REGIONS.map(region => <Map.Legend.Item key={region.text} {...region} />)}

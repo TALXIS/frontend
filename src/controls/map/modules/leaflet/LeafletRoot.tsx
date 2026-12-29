@@ -14,18 +14,18 @@ export interface ILeafletProps extends Omit<IMapProps, 'modules' | 'components' 
     modules?: IMapModule[];
     /** Drawn in the map's box under the library's map. */
     children?: ReactNode;
-    /** Replacements for the map's slots, its pins' and their popups'. */
+    /** Replacements for the map's slots, its points' and their popups'. */
     components?: IMapComponents & ILeafletComponents;
 }
 
 /** A `Map` drawn with Leaflet, over OpenStreetMap tiles unless told otherwise. */
 export const LeafletRoot = (props: ILeafletProps) => {
     const { tileUrl, attribution, modules, components, children, ...mapProps } = props;
-    const { map, marker, ...mapComponents } = components ?? {};
+    const { map, point, ...mapComponents } = components ?? {};
     const library = createLeafletModule({ tileUrl, attribution });
     //the library is set up as the map mounts, so new library props mount it again
     return <MapRoot key={`${tileUrl ?? ''}|${attribution ?? ''}`} {...mapProps} components={mapComponents} modules={[library, ...modules ?? []]}>
-        <LeafletAdapter components={{ map, marker }} />
+        <LeafletAdapter components={{ map, point }} />
         {children}
     </MapRoot>;
 };

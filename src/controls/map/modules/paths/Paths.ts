@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { EventEmitter } from "@talxis/client-libraries";
 import { HOOK_PRIORITY, type IEventSubscriber, type RuntimeStatus } from "@core";
-import type { IMapPoint, IMapSurface } from "../../interfaces";
+import type { ICoordinates, IMapSurface } from "../../interfaces";
 import type { IMap } from "../../runtime/MapRuntime";
 import { Lines } from "./adapters/lines";
 import { PATHS_LABELS } from "./labels";
@@ -11,7 +11,7 @@ export interface IMapPath {
     /** Tells the paths apart; the same id after a reload updates the line already drawn. */
     id: string;
     /** The stops the line goes through, from start to end; at least two. */
-    points: IMapPoint[];
+    points: ICoordinates[];
     /** A CSS colour, by hex or `rgb()`; the theme's primary when left out. */
     color?: string;
     /** The line's width in pixels; 4 when left out. */

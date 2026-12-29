@@ -25,7 +25,7 @@ export const UserLocation = (props: IUserLocationProps) => {
     if (!userLocation) {
         return null;
     }
-    return <Anchor point={userLocation}>
+    return <Anchor coordinates={userLocation}>
         {zoom !== undefined && <GeolocationUi.Ring diameter={2 * userLocation.accuracy / getMetersPerPixel(userLocation.latitude, zoom)} components={props.components?.ring} />}
         <GeolocationUi.Dot components={props.components?.dot} />
     </Anchor>;

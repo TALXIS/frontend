@@ -1,7 +1,7 @@
 import { divIcon, marker, polyline, type LatLngTuple, type Map as LeafletMap } from "leaflet";
 import { EventEmitter } from "@talxis/client-libraries";
 import type { IEventSubscriber } from "@core";
-import type { IMapAttachedElement, IMapAttachedLine, IMapLibrary, IMapLine, IMapPoint } from "../../interfaces";
+import type { ICoordinates, IMapAttachedElement, IMapAttachedLine, IMapBounds, IMapLibrary, IMapLine } from "../../interfaces";
 import type { IMap } from "../../runtime/MapRuntime";
 import type { IMapView, IMapViewRequest, Viewport } from "../../runtime/Viewport";
 
@@ -68,6 +68,11 @@ export class Leaflet implements ILeaflet {
         return { center: { latitude: lat, longitude: lng }, zoom: this._instance.getZoom() };
     }
 
+    public getBounds(): IMapBounds | undefined {
+        const bounds = this._instance?.getBounds();
+        return bounds && { north: bounds.getNorth(), south: bounds.getSouth(), east: bounds.getEast(), west: bounds.getWest() };
+    }
+
     public setView(view: IMapViewRequest): void {
         if (!this._instance) {
             return;
@@ -81,13 +86,13 @@ export class Leaflet implements ILeaflet {
         this._instance.setView([view.center.latitude, view.center.longitude], view.zoom, { animate: false });
     }
 
-    public attachElement(element: HTMLElement, point: IMapPoint): IMapAttachedElement {
+    public attachElement(element: HTMLElement, coordinates: ICoordinates): IMapAttachedElement {
         //an empty className drops the white square Leaflet draws behind a div icon
         const icon = divIcon({ html: element, className: '', iconSize: [0, 0] });
-        const attached = marker([point.latitude, point.longitude], { icon, interactive: false, keyboard: false, zIndexOffset: UNDER_PINS });
+        const attached = marker([coordinates.latitude, coordinates.longitude], { icon, interactive: false, keyboard: false, zIndexOffset: UNDER_PINS });
         attached.addTo(this._instance!);
         return {
-            setPoint: ({ latitude, longitude }) => { attached.setLatLng([latitude, longitude]); },
+            setCoordinates: ({ latitude, longitude }) => { attached.setLatLng([latitude, longitude]); },
             detach: () => { attached.remove(); },
         };
     }
@@ -129,7 +134,7 @@ export class Leaflet implements ILeaflet {
         this.events.clearEventListeners();
     }
 
-    private _toLatLngs(points: IMapPoint[]): LatLngTuple[] {
+    private _toLatLngs(points: ICoordinates[]): LatLngTuple[] {
         return points.map(({ latitude, longitude }) => [latitude, longitude]);
     }
 

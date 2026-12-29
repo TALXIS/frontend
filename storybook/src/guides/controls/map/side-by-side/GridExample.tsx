@@ -33,7 +33,7 @@ const GridExample = () => <DatasetControl.Root onLoad={loadStores}>
                 <Map.Leaflet.Root
                     onLoad={loadPins}
                     height='360px'
-                    components={{ marker: { onRender: props => <SelectedPin {...props} /> } }} />
+                    components={{ point: { onRender: props => <SelectedPin {...props} /> } }} />
             </Stack.Item>
         </Stack>
     </DatasetControl.Body>

@@ -10,7 +10,7 @@ export interface IFieldListProps {
 
 /** The record's fields, one under another. */
 export const FieldList = (props: IFieldListProps) => {
-    //called only to throw outside a pin
+    //called only to throw outside a point
     useMapRecord();
     return <Field.List components={props.components}>{props.children}</Field.List>;
 };

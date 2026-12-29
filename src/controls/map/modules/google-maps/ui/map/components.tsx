@@ -1,11 +1,11 @@
 import { MapContainer } from "./container";
-import type { IMapPoint } from "../../../../interfaces";
+import type { ICoordinates } from "../../../../interfaces";
 
 /** What the Google map is handed. */
 export interface IGoogleMapRenderProps {
     className: string;
     /** Where the view starts. */
-    center: IMapPoint;
+    center: ICoordinates;
     zoom: number;
     minZoom?: number;
     maxZoom?: number;

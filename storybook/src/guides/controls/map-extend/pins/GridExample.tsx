@@ -2,7 +2,7 @@ import React from 'react'
 import { Stack } from '@fluentui/react'
 import { DatasetControl, Field, Map } from '@talxis/frontend'
 import { loadSites, STATUSES } from './sites'
-import { SITE_MARKER } from './SiteMarker'
+import { SITE_POINT } from './SitePoint'
 
 const loadPins = () => ({ fieldMapping: { latitude: 'lat', longitude: 'lng' } })
 
@@ -16,7 +16,7 @@ const GridExample = () => <DatasetControl.Root onLoad={loadSites}>
         </DatasetControl.Header.End>
     </DatasetControl.Header>
     <DatasetControl.Body>
-        <Map.Leaflet.Root onLoad={loadPins} height='460px' components={{ marker: SITE_MARKER }} />
+        <Map.Leaflet.Root onLoad={loadPins} height='460px' components={{ point: SITE_POINT }} />
     </DatasetControl.Body>
     <DatasetControl.Footer>
         <DatasetControl.Footer.Start>

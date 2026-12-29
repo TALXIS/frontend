@@ -14,18 +14,18 @@ export interface IGoogleMapsProps extends Omit<IMapProps, 'modules' | 'component
     modules?: IMapModule[];
     /** Drawn in the map's box under the library's map. */
     children?: ReactNode;
-    /** Replacements for the map's slots, its pins' and their popups'. */
+    /** Replacements for the map's slots, its points' and their popups'. */
     components?: IMapComponents & IGoogleMapsComponents;
 }
 
 /** A `Map` drawn with the Google Maps JavaScript API, under a key of yours. */
 export const GoogleMapsRoot = (props: IGoogleMapsProps) => {
     const { apiKey, mapId, modules, components, children, ...mapProps } = props;
-    const { map, marker, ...mapComponents } = components ?? {};
+    const { map, point, ...mapComponents } = components ?? {};
     const library = createGoogleMapsModule({ apiKey, mapId });
     //the library is set up as the map mounts, so new library props mount it again
     return <MapRoot key={`${apiKey}|${mapId ?? ''}`} {...mapProps} components={mapComponents} modules={[library, ...modules ?? []]}>
-        <GoogleMapsAdapter components={{ map, marker }} />
+        <GoogleMapsAdapter components={{ map, point }} />
         {children}
     </MapRoot>;
 };

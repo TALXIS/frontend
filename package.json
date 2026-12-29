@@ -129,6 +129,7 @@
     "react-window": "1.8.10",
     "rrule": "^2.8.1",
     "selecto": "^1.26.3",
+    "supercluster": "^9.1.0",
     "use-debounce": "^10.0.1",
     "validator": "^13.11.9"
   },

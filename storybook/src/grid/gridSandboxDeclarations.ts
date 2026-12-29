@@ -5350,11 +5350,14 @@ type IViewportEvents = import('@talxis/frontend').IViewportEvents;
 declare const useMap: typeof import('@talxis/frontend').useMap;
 declare const useMapModule: typeof import('@talxis/frontend').useMapModule;
 declare const useMapRecords: typeof import('@talxis/frontend').useMapRecords;
+declare const useMapPoint: typeof import('@talxis/frontend').useMapPoint;
 declare const useMapRecord: typeof import('@talxis/frontend').useMapRecord;
+declare const createClusteringModule: typeof import('@talxis/frontend').createClusteringModule;
 declare const createGeolocationModule: typeof import('@talxis/frontend').createGeolocationModule;
 declare const createPathsModule: typeof import('@talxis/frontend').createPathsModule;
 declare const createRecordPathsStore: typeof import('@talxis/frontend').createRecordPathsStore;
 type IMapPath = import('@talxis/frontend').IMapPath;
+type IMapCluster = import('@talxis/frontend').IMapCluster;
 type IPathsStore = import('@talxis/frontend').IPathsStore;
 type IGoogleMapsProps = import('@talxis/frontend').IGoogleMapsProps;
 type ILeafletProps = import('@talxis/frontend').ILeafletProps;
@@ -5362,7 +5365,8 @@ type IMapModule<TName extends keyof import('@talxis/frontend').IMapModuleMap = k
 type IMapProps = import('@talxis/frontend').IMapProps;
 type IMapLibrary = import('@talxis/frontend').IMapLibrary;
 type IMap = import('@talxis/frontend').IMap;
-type IMapPoint = import('@talxis/frontend').IMapPoint;
+type ICoordinates = import('@talxis/frontend').ICoordinates;
+type IPoint = import('@talxis/frontend').IPoint;
 type IMapBounds = import('@talxis/frontend').IMapBounds;
 type IMapFieldMapping = import('@talxis/frontend').IMapFieldMapping;
 type IMapComponents = import('@talxis/frontend').IMapComponents;
@@ -10043,7 +10047,7 @@ interface IMapPopupContentProps {
     components?: Partial<IMapPopupContentComponents>;
 }
 
-/** A pin's popup content: the whole of it, or the default's parts. */
+/** A point's popup content: the whole of it, or the default's parts. */
 interface IMapPopupComponents extends IMapPopupRendererComponents, Partial<IMapPopupContentComponents> { }
 
 /** Props for \`Map.Popup\`. */
@@ -10076,49 +10080,49 @@ interface IMapPopupFieldProps {
     components?: Partial<IFieldValueComponents>;
 }
 
-/** Props for \`Map.Records\`. */
-interface IMapRecordsProps {
-    /** Draws one record; what it returns can also read it with \`useMapRecord()\`. */
-    children: (record: IRecord) => React.ReactNode;
+/** Props for \`Map.Points\`. */
+interface IMapPointsProps {
+    /** Draws one point; what it returns can also read it with \`useMapPoint()\`. */
+    children: (point: IPoint) => React.ReactNode;
 }
 
-interface IMapGoogleMapsMarkersMarkerIconProps {
+interface IMapGoogleMapsPointsPointIconProps {
     /** A Fluent icon's name. */
     iconName: string;
     className?: string;
 }
 
-interface IMapGoogleMapsMarkersMarkerImageProps {
+interface IMapGoogleMapsPointsPointImageProps {
     url: string;
     className?: string;
 }
 
 /** The replaceable pieces of a pin's dot. */
-interface IMapGoogleMapsMarkersMarkerDotComponents {
+interface IMapGoogleMapsPointsPointDotComponents {
     /** The dot itself. */
     onRender: (props: React.HTMLAttributes<HTMLDivElement>) => JSX.Element | null;
 }
 
 /** The replaceable pieces of the pin. */
-interface IMapGoogleMapsMarkersMarkerPinComponents {
-    /** The pin itself; \`Map.Ui.Marker.Icon\` and \`Image\` fit here. */
+interface IMapGoogleMapsPointsPointPinComponents {
+    /** The pin itself; \`Map.Ui.Point.Icon\` and \`Image\` fit here. */
     onRender: (props: React.HTMLAttributes<HTMLDivElement>) => JSX.Element | null;
     /** The slots of the dot in its centre. */
-    dot?: Partial<IMapGoogleMapsMarkersMarkerDotComponents>;
+    dot?: Partial<IMapGoogleMapsPointsPointDotComponents>;
 }
 
-/** The replaceable pieces of a marker. */
-interface IMapGoogleMapsMarkersMarkerComponents2 {
-    /** The box anchored at its bottom centre; \`Map.Ui.Marker\` with \`colors\` fits here. */
+/** The replaceable pieces of a point. */
+interface IMapGoogleMapsPointsPointComponents2 {
+    /** The box anchored at its bottom centre; \`Map.Ui.Point\` with \`colors\` fits here. */
     onRender: (props: React.HTMLAttributes<HTMLDivElement>) => JSX.Element | null;
     /** The slots of the pin in the box. */
-    pin?: Partial<IMapGoogleMapsMarkersMarkerPinComponents>;
+    pin?: Partial<IMapGoogleMapsPointsPointPinComponents>;
 }
 
 /** What the popup is handed. */
-interface IMapGoogleMapsMarkersPopupRenderProps {
+interface IMapGoogleMapsPointsPopupRenderProps {
     className: string;
-    /** The marker it opens over. */
+    /** Google's marker it opens over. */
     anchor?: any | null;
     children?: React.ReactNode;
     /** Called when Google closes it, such as on Escape. */
@@ -10126,36 +10130,36 @@ interface IMapGoogleMapsMarkersPopupRenderProps {
 }
 
 /** The replaceable pieces of the popup. */
-interface IMapGoogleMapsMarkersPopupComponents {
+interface IMapGoogleMapsPointsPopupComponents {
     /** Defaults to \`Map.GoogleMaps.Ui.Popup.Window\`. */
-    onRender: (props: IMapGoogleMapsMarkersPopupRenderProps) => JSX.Element | null;
+    onRender: (props: IMapGoogleMapsPointsPopupRenderProps) => JSX.Element | null;
 }
 
-/** The popup a pin opens. */
-interface IMapGoogleMapsMarkersMarkerPopupComponents extends IMapPopupComponents {
+/** The popup a point opens. */
+interface IMapGoogleMapsPointsPointPopupComponents extends IMapPopupComponents {
     /** Google's info window around the content. */
-    container?: Partial<IMapGoogleMapsMarkersPopupComponents>;
+    container?: Partial<IMapGoogleMapsPointsPopupComponents>;
 }
 
-/** Replacements for a marker, its pin and its popup. */
-interface IMapGoogleMapsMarkersMarkerComponents extends Partial<IMapGoogleMapsMarkersMarkerComponents2> {
-    popup?: IMapGoogleMapsMarkersMarkerPopupComponents;
+/** Replacements for a point, its pin and its popup. */
+interface IMapGoogleMapsPointsPointComponents extends Partial<IMapGoogleMapsPointsPointComponents2> {
+    popup?: IMapGoogleMapsPointsPointPopupComponents;
 }
 
-/** Replacements for a pin's slots and its popup's. */
-interface IMapGoogleMapsMarkersComponents {
-    marker?: IMapGoogleMapsMarkersMarkerComponents;
+/** Replacements for a point's slots and its popup's. */
+interface IMapGoogleMapsPointsComponents {
+    point?: IMapGoogleMapsPointsPointComponents;
 }
 
-interface IMapGoogleMapsMarkersProps {
-    components?: IMapGoogleMapsMarkersComponents;
+interface IMapGoogleMapsPointsProps {
+    components?: IMapGoogleMapsPointsComponents;
 }
 
 /** What the Google map is handed. */
 interface IMapGoogleMapsUiMapGoogleMapRenderProps {
     className: string;
     /** Where the view starts. */
-    center: IMapPoint;
+    center: ICoordinates;
     zoom: number;
     /** The Map ID from Google Cloud's Map management. */
     mapId: string;
@@ -10173,7 +10177,7 @@ interface IMapGoogleMapsUiMapGoogleMapComponents {
 /** Props for the Google map, as plain UI; it renders inside an \`APIProvider\`. */
 interface IMapGoogleMapsUiMapGoogleMapProps {
     /** Where the view starts. */
-    defaultCenter: IMapPoint;
+    defaultCenter: ICoordinates;
     defaultZoom: number;
     /** The Map ID from Google Cloud's Map management; Advanced Markers need one. */
     mapId: string;
@@ -10185,7 +10189,7 @@ interface IMapGoogleMapsUiMapGoogleMapProps {
 }
 
 interface IMapGoogleMapsUiPopupProps {
-    /** The marker it opens over. */
+    /** Google's marker it opens over. */
     anchor?: any | null;
     /** What the popup shows, such as \`Map.Popup\`'s parts. */
     children?: React.ReactNode;
@@ -10193,46 +10197,46 @@ interface IMapGoogleMapsUiPopupProps {
     onClose?: () => void;
     className?: string;
     /** Replacements for its slots. */
-    components?: Partial<IMapGoogleMapsMarkersPopupComponents>;
+    components?: Partial<IMapGoogleMapsPointsPopupComponents>;
 }
 
 /** What the popup is handed. */
-interface IMapLeafletMarkersPopupRenderProps {
+interface IMapLeafletPointsPopupRenderProps {
     className: string;
     children?: React.ReactNode;
 }
 
 /** The replaceable pieces of the popup. */
-interface IMapLeafletMarkersPopupComponents {
+interface IMapLeafletPointsPopupComponents {
     /** Defaults to \`Map.Leaflet.Ui.Popup.Window\`. */
-    onRender: (props: IMapLeafletMarkersPopupRenderProps) => JSX.Element | null;
+    onRender: (props: IMapLeafletPointsPopupRenderProps) => JSX.Element | null;
 }
 
-/** The popup a pin opens. */
-interface IMapLeafletMarkersMarkerPopupComponents extends IMapPopupComponents {
+/** The popup a point opens. */
+interface IMapLeafletPointsPointPopupComponents extends IMapPopupComponents {
     /** Leaflet's popup around the content. */
-    container?: Partial<IMapLeafletMarkersPopupComponents>;
+    container?: Partial<IMapLeafletPointsPopupComponents>;
 }
 
-/** Replacements for a marker, its pin and its popup. */
-interface IMapLeafletMarkersMarkerComponents extends Partial<IMapGoogleMapsMarkersMarkerComponents2> {
-    popup?: IMapLeafletMarkersMarkerPopupComponents;
+/** Replacements for a point, its pin and its popup. */
+interface IMapLeafletPointsPointComponents extends Partial<IMapGoogleMapsPointsPointComponents2> {
+    popup?: IMapLeafletPointsPointPopupComponents;
 }
 
-/** Replacements for a pin's slots and its popup's. */
-interface IMapLeafletMarkersComponents {
-    marker?: IMapLeafletMarkersMarkerComponents;
+/** Replacements for a point's slots and its popup's. */
+interface IMapLeafletPointsComponents {
+    point?: IMapLeafletPointsPointComponents;
 }
 
-interface IMapLeafletMarkersProps {
-    components?: IMapLeafletMarkersComponents;
+interface IMapLeafletPointsProps {
+    components?: IMapLeafletPointsComponents;
 }
 
 /** What the Leaflet map is handed. */
 interface IMapLeafletUiMapLeafletMapRenderProps {
     className: string;
     /** Where the view starts. */
-    center: IMapPoint;
+    center: ICoordinates;
     zoom: number;
     /** The tiles and what is drawn inside the map, where its hooks work. */
     children?: React.ReactNode;
@@ -10257,7 +10261,7 @@ interface IMapLeafletUiMapLeafletMapProps {
     tileUrl: string;
     attribution: string;
     /** Where the view starts. */
-    defaultCenter: IMapPoint;
+    defaultCenter: ICoordinates;
     defaultZoom: number;
     /** Drawn inside the Leaflet map, where its hooks work. */
     children?: React.ReactNode;
@@ -10271,7 +10275,7 @@ interface IMapLeafletUiPopupProps {
     children?: React.ReactNode;
     className?: string;
     /** Replacements for its slots. */
-    components?: Partial<IMapLeafletMarkersPopupComponents>;
+    components?: Partial<IMapLeafletPointsPopupComponents>;
 }
 
 /** The replaceable pieces of the map's box. */
@@ -10291,12 +10295,12 @@ interface IMapUiContainerProps {
     components?: Partial<IMapUiContainerComponents>;
 }
 
-interface IMapUiMarkerProps {
+interface IMapUiPointProps {
     /** Fills with \`background\`, the app's primary by default; \`primary\` draws the border and dot. */
     colors?: Partial<IThemeColors>;
     className?: string;
     /** Replacements for its slots. */
-    components?: Partial<IMapGoogleMapsMarkersMarkerComponents2>;
+    components?: Partial<IMapGoogleMapsPointsPointComponents2>;
 }
 
 /** What the placeholder is shaped like; fits \`DatasetControl\`'s \`components.skeleton.onRender\`. */
@@ -12041,7 +12045,7 @@ interface IMapGoogleMapsUi {
 interface IMapGoogleMapsParts {
     /** Draws the map with Google Maps, a pin for each record, and its view; goes inside a \`Map\` with the Google Maps module. */
     Map: () => JSX.Element;
-    /** Draws a pin for each record with a position, with its popup. */
+    /** Draws a pin for each point of the map, with its popup. */
     Markers: (props: IMapGoogleMapsMarkersProps) => JSX.Element;
     /** The Google map as plain UI, with no runtime behind it. */
     Ui: IMapGoogleMapsUi;
@@ -12072,8 +12076,8 @@ interface IMapLeafletUi {
 interface IMapLeafletParts {
     /** Draws the map with Leaflet, a pin for each record, and its view; goes inside a \`Map\` with the Leaflet module. */
     Map: () => JSX.Element;
-    /** Draws a pin for each record with a position, with its popup. */
-    Markers: (props: IMapLeafletMarkersProps) => JSX.Element;
+    /** Draws a pin for each point of the map, with its popup. */
+    Points: (props: IMapLeafletPointsProps) => JSX.Element;
     /** The Leaflet map as plain UI, with no runtime behind it. */
     Ui: IMapLeafletUi;
 }
@@ -12120,11 +12124,11 @@ interface IMapLegendParts {
 }
 
 /** The Fluent pin both map libraries draw, with what can take its place. */
-interface IMapUiMarkerParts {
+interface IMapUiPointParts {
     /** An icon in place of the pin. */
-    Icon: (props: IMapGoogleMapsMarkersMarkerIconProps) => JSX.Element;
+    Icon: (props: IMapGoogleMapsPointsPointIconProps) => JSX.Element;
     /** An image in place of the pin. */
-    Image: (props: IMapGoogleMapsMarkersMarkerImageProps) => JSX.Element;
+    Image: (props: IMapGoogleMapsPointsPointImageProps) => JSX.Element;
 }
 
 /** The band at the bottom, below a divider; \`Footer.Start\` and \`Footer.End\` are its two sides. */
@@ -12152,7 +12156,7 @@ interface IMapUi {
     /** A card of rows that say what the pins' colours mean. */
     Legend: ((props: IMapLegendProps) => JSX.Element | null) & IMapLegendParts;
     /** The Fluent pin both map libraries draw, with what can take its place. */
-    Marker: ((props: IMapUiMarkerProps) => JSX.Element | null) & IMapUiMarkerParts;
+    Point: ((props: IMapUiPointProps) => JSX.Element | null) & IMapUiPointParts;
     /** Holds its children in a corner of the map, clear of what the libraries draw there. */
     Overlay: (props: IMapOverlayProps) => JSX.Element | null;
     /** The pieces a pin's popup is built from besides its adapters. */
@@ -12169,8 +12173,8 @@ interface IMapParts {
     Overlay: (props: IMapOverlayProps) => JSX.Element | null;
     /** What a pin's popup shows, with the parts it is composed of; each reads the pin's record. */
     Popup: ((props: IMapPopupProps) => JSX.Element | null) & IMapPopupParts;
-    /** Draws its children once for each record with a position, inside that record's context. */
-    Records: (props: IMapRecordsProps) => JSX.Element;
+    /** Draws each point of the map, and again whenever its record changes. */
+    Points: (props: IMapPointsProps) => JSX.Element;
     /** A \`Map\` drawn with the Google Maps JavaScript API, with its parts. */
     GoogleMaps: { Root: (props: IGoogleMapsProps) => JSX.Element } & IMapGoogleMapsParts;
     /** A \`Map\` drawn with Leaflet, with its parts. */

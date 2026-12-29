@@ -13,7 +13,7 @@ const GridExample = () => <DatasetControl.Root onLoad={loadStores}>
         </DatasetControl.Header.End>
     </DatasetControl.Header>
     <DatasetControl.Body>
-        <Map.Leaflet.Root onLoad={loadPins} height='460px' components={{ marker: BUBBLE_PINS }}>
+        <Map.Leaflet.Root onLoad={loadPins} height='460px' components={{ point: BUBBLE_PINS }}>
             <InView />
         </Map.Leaflet.Root>
     </DatasetControl.Body>

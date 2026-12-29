@@ -4,14 +4,14 @@ import { useMap, useMapModule } from "../../../../adapters/root/context";
 import { WORLD_VIEW } from "../../../../runtime/Viewport";
 import type { IGoogleMaps } from "../../GoogleMaps";
 import { IGoogleMapComponents } from "../../ui/map";
-import { Markers, IMarkersComponents } from "../markers";
+import { Points, IPointsComponents } from "../points";
 import { GoogleMapsUi } from "../../ui";
 
 //Google's shared Map ID for development and demos
 const DEMO_MAP_ID = 'DEMO_MAP_ID';
 
-/** Replacements for the Google map's slots and its pins' slots. */
-export interface IGoogleMapsComponents extends IMarkersComponents {
+/** Replacements for the Google map's slots and its points' slots. */
+export interface IGoogleMapsComponents extends IPointsComponents {
     map?: Partial<IGoogleMapComponents>;
 }
 
@@ -19,17 +19,17 @@ export interface IGoogleMapsAdapterProps {
     components?: IGoogleMapsComponents;
 }
 
-/** Draws the map with Google Maps, a pin for each record, and its view. */
+/** Draws the map with Google Maps, a pin for each point, and its view. */
 export const GoogleMapsAdapter = (props: IGoogleMapsAdapterProps) => {
     const googleMaps = useMapModule('library') as IGoogleMaps;
-    const { map, ...markerComponents } = props.components ?? {};
+    const { map, ...pointComponents } = props.components ?? {};
     const { apiKey, mapId } = googleMaps.getParameters();
     const { min, max } = useMap().viewport.getZoomLimits();
 
     return <APIProvider apiKey={apiKey}>
         <GoogleMapsUi.Map defaultCenter={WORLD_VIEW.center} defaultZoom={WORLD_VIEW.zoom} minZoom={min} maxZoom={max} mapId={mapId ?? DEMO_MAP_ID} components={map}>
             <GoogleMapsInstance googleMaps={googleMaps} />
-            <Markers components={markerComponents} />
+            <Points components={pointComponents} />
         </GoogleMapsUi.Map>
     </APIProvider>;
 };

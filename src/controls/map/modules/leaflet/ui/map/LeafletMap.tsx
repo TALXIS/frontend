@@ -1,6 +1,6 @@
 import { css } from "@fluentui/react";
 import { ReactNode, useMemo } from 'react';
-import type { IMapPoint } from '../../../../interfaces';
+import type { ICoordinates } from '../../../../interfaces';
 import { ILeafletMapComponents, LeafletMapComponents } from './components';
 import { getLeafletMapStyles } from './styles';
 import { MapContainer } from "./container";
@@ -14,7 +14,7 @@ export interface ILeafletMapProps {
     /** Set it no higher than the tiles are served at; 18 by default. */
     maxZoom?: number;
     /** Where the view starts. */
-    defaultCenter: IMapPoint;
+    defaultCenter: ICoordinates;
     defaultZoom: number;
     /** Drawn inside the Leaflet map, where its hooks work. */
     children?: ReactNode;

@@ -1,7 +1,6 @@
 import React from 'react'
 import { Callout, DirectionalHint, ITheme, Link, mergeStyleSets, Text } from '@fluentui/react'
-import { Map, useMap, useTheme } from '@talxis/frontend'
-import type { IRecord } from '@talxis/frontend/data'
+import { type IPoint, Map, useMapRecord, useTheme } from '@talxis/frontend'
 import { BUSY, FREE, STATUSES } from './rooms'
 
 const getStyles = (theme: ITheme, color: string) => mergeStyleSets({
@@ -21,12 +20,12 @@ const getStyles = (theme: ITheme, color: string) => mergeStyleSets({
 })
 
 interface IRoomProps {
-    room: IRecord
+    point: IPoint
 }
 
 export const Room = (props: IRoomProps) => {
-    const { room } = props
-    const { latitude, longitude } = useMap().getPoint(room)!
+    const { latitude, longitude } = props.point
+    const room = useMapRecord()
     const [isOpen, setIsOpen] = React.useState(false)
     const buttonRef = React.useRef<HTMLButtonElement>(null)
     const theme = useTheme()

@@ -7,13 +7,13 @@ const loadPins = () => ({ fieldMapping: { latitude: 'lat', longitude: 'lng' } })
 const HEAD_OFFICE = '#107c10'
 const BRANCH = '#ca5010'
 
-const OfficePin = (props: React.ComponentProps<typeof Map.Ui.Marker>) => {
+const OfficePin = (props: React.ComponentProps<typeof Map.Ui.Point>) => {
     const isHeadOffice = useMapRecord().getRecordId() === 'prague'
-    return <Map.Ui.Marker {...props} colors={{ background: isHeadOffice ? HEAD_OFFICE : BRANCH }} />
+    return <Map.Ui.Point {...props} colors={{ background: isHeadOffice ? HEAD_OFFICE : BRANCH }} />
 }
 
 const GridExample = () => <OfficesControl>
-    <Map.Leaflet.Root onLoad={loadPins} height='320px' components={{ marker: { onRender: props => <OfficePin {...props} /> } }}>
+    <Map.Leaflet.Root onLoad={loadPins} height='320px' components={{ point: { onRender: props => <OfficePin {...props} /> } }}>
         <Map.Overlay position='bottomLeft'>
             <Map.Legend>
                 <Map.Legend.Item color={HEAD_OFFICE} text='Head office' />

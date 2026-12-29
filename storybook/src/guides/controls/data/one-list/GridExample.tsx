@@ -2,7 +2,7 @@ import React from 'react'
 import { Stack } from '@fluentui/react'
 import { createEditingModule, DatasetControl, Grid, Map } from '@talxis/frontend'
 import { loadVisits } from './visits'
-import { VISIT_MARKER } from './VisitMarker'
+import { VISIT_POINT } from './VisitPoint'
 import { DayProgress } from './DayProgress'
 
 const HALF = { root: { flexBasis: 340 } }
@@ -24,7 +24,7 @@ const GridExample = () => <DatasetControl.Root onLoad={loadVisits}>
                 <Grid.ClientSide enableOptionSetColors modules={[createEditingModule({ enableAutoSave: true })]} />
             </Stack.Item>
             <Stack.Item grow styles={HALF}>
-                <Map.Leaflet.Root onLoad={loadPins} height='340px' components={{ marker: VISIT_MARKER }} />
+                <Map.Leaflet.Root onLoad={loadPins} height='340px' components={{ point: VISIT_POINT }} />
             </Stack.Item>
         </Stack>
     </DatasetControl.Body>

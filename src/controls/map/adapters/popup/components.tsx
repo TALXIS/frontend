@@ -11,5 +11,5 @@ export interface IPopupRendererComponents {
     field?: Partial<IFieldValueComponents>;
 }
 
-/** A pin's popup content: the whole of it, or the default's parts. */
+/** A point's popup content: the whole of it, or the default's parts. */
 export interface IPopupComponents extends IPopupRendererComponents, Partial<IPopupContentComponents> { }

@@ -27,6 +27,7 @@ import { CUSTOM_COLUMNS_LABELS_HU } from '@controls/task-grid/modules/custom-col
 import { DEPENDENCIES_LABELS_HU } from '@controls/task-grid/modules/dependencies/labels/hu';
 import { GANTT_LABELS_HU } from '@controls/task-grid/gantt/labels/hu';
 import { LINKS_LABELS_HU } from '@controls/task-grid/gantt/modules/links/labels/hu';
+import { CLUSTERING_LABELS_HU } from '@controls/map/modules/clustering/labels/hu';
 import { GEOLOCATION_LABELS_HU } from '@controls/map/modules/geolocation/labels/hu';
 import { PATHS_LABELS_HU } from '@controls/map/modules/paths/labels/hu';
 import { MARKERS_LABELS_HU } from '@controls/task-grid/gantt/modules/markers/labels/hu';
@@ -73,6 +74,7 @@ export const HUNGARIAN_LABELS: Labels = {
     ...DEPENDENCIES_LABELS_HU,
     ...GANTT_LABELS_HU,
     ...LINKS_LABELS_HU,
+    ...CLUSTERING_LABELS_HU,
     ...GEOLOCATION_LABELS_HU,
     ...PATHS_LABELS_HU,
     ...MARKERS_LABELS_HU,

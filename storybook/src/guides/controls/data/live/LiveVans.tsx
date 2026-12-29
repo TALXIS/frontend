@@ -7,9 +7,9 @@ import { VanList } from './VanList'
 
 const loadPins = () => ({ fieldMapping: { latitude: 'lat', longitude: 'lng' } })
 
-const VanPin = (props: React.ComponentProps<typeof Map.Ui.Marker>) => <Map.Ui.Marker {...props} colors={{ background: getStatus(useMapRecord())?.Color }} />
+const VanPin = (props: React.ComponentProps<typeof Map.Ui.Point>) => <Map.Ui.Point {...props} colors={{ background: getStatus(useMapRecord())?.Color }} />
 
-const MARKER: ILeafletComponents['marker'] = { onRender: props => <VanPin {...props} /> }
+const POINT: ILeafletComponents['point'] = { onRender: props => <VanPin {...props} /> }
 
 export const LiveVans = () => {
     const provider = useDataProvider()
@@ -31,7 +31,7 @@ export const LiveVans = () => {
             <VanList />
         </Stack.Item>
         <Stack.Item grow={3} styles={{ root: { flexBasis: 320 } }}>
-            <Map.Leaflet.Root onLoad={loadPins} height='340px' components={{ marker: MARKER }} />
+            <Map.Leaflet.Root onLoad={loadPins} height='340px' components={{ point: POINT }} />
         </Stack.Item>
     </Stack>
 }

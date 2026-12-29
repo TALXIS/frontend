@@ -14,7 +14,7 @@ const PopupRoot = (props: IPopupProps) => <MapUi.Popup.Content components={props
     <PopupRenderer components={props.components} />
 </MapUi.Popup.Content>;
 
-/** What a pin's popup shows: the default popup, unless its slots replace it. */
+/** What a point's popup shows: the default popup, unless its slots replace it. */
 export const Popup = Object.assign(PopupRoot, {
     /** The default popup, built from the parts below. */
     Renderer: PopupRenderer,
