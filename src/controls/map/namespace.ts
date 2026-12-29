@@ -1,5 +1,7 @@
 export { MapRoot as Root } from './Map';
 export { Anchor } from './adapters/anchor';
+export { Legend } from './adapters/legend';
+export { Overlay } from './adapters/overlay';
 export { Popup } from './adapters/popup';
 export { Records } from './adapters/records';
 export * as Geolocation from './modules/geolocation/namespace';

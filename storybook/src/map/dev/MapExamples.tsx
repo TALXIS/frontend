@@ -15,17 +15,26 @@ export interface IMapExample {
 
 const TABS: IRunnerTab[] = ['preview', 'code']
 
+const useExampleFiles = (example: Pick<IMapExample, 'path' | 'replace'>) => React.useMemo(() => {
+    const [entry, ...others] = getExampleFiles(example.path)
+    const code = Object.entries(example.replace ?? {}).reduce((current, [text, replacement]) => current.replace(text, replacement), entry.code)
+    return [{ ...entry, code }, ...others]
+}, [])
+
 const MapExample = (props: IMapExample & { apiKey?: string }) => {
-    const files = React.useMemo(() => {
-        const [entry, ...others] = getExampleFiles(props.path)
-        const code = Object.entries(props.replace ?? {}).reduce((current, [text, replacement]) => current.replace(text, replacement), entry.code)
-        return [{ ...entry, code }, ...others]
-    }, [])
+    const files = useExampleFiles(props)
     return <section style={{ minWidth: 0 }}>
         <Text variant='mediumPlus' block style={{ marginBottom: 8, fontWeight: 600 }}>{props.title}</Text>
         <GridExampleRunner seedCode={files} tabs={TABS} previewProps={{ apiKey: props.apiKey }} editorHeight='420px' />
     </section>
 }
+
+/** One map that takes the height left in a flex column. */
+export const FullPageExample = (props: Pick<IMapExample, 'path' | 'replace'> & { apiKey?: string }) => <PcfContextProvider>
+    <div style={{ flex: 1, minHeight: 0, padding: 18 }}>
+        <GridExampleRunner seedCode={useExampleFiles(props)} tabs={TABS} previewProps={{ apiKey: props.apiKey }} />
+    </div>
+</PcfContextProvider>
 
 /** Maps beside each other, each with a switch to the code that draws it. */
 export const MapExamples = (props: { examples: IMapExample[]; apiKey?: string; isWide?: boolean }) => <PcfContextProvider>

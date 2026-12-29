@@ -12074,6 +12074,47 @@ interface IMapLeafletParts {
     Ui: IMapLeafletUi;
 }
 
+interface IMapOverlayProps {
+    /** The corner of the map it sits in; topRight by default. */
+    position?: 'topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight';
+    className?: string;
+    children?: React.ReactNode;
+    /** Replacements for its slots. */
+    components?: Partial<{ onRender: (props: React.HTMLAttributes<HTMLDivElement>) => JSX.Element | null }>;
+}
+
+interface IMapLegendProps {
+    className?: string;
+    /** The rows, one under another. */
+    children?: React.ReactNode;
+    /** Replacements for its slots. */
+    components?: Partial<{ onRender: (props: React.HTMLAttributes<HTMLDivElement>) => JSX.Element | null }>;
+}
+
+/** The replaceable pieces of a legend's row. */
+interface IMapLegendItemComponents {
+    /** The row. */
+    onRender: (props: React.HTMLAttributes<HTMLDivElement>) => JSX.Element | null;
+    /** The spot of colour; an icon or an image fits here. */
+    swatch?: Partial<{ onRender: (props: { className: string; color: string }) => JSX.Element | null }>;
+    /** The slots of the text. */
+    text?: Partial<{ onRender: (props: React.HTMLAttributes<HTMLSpanElement>) => JSX.Element | null }>;
+}
+
+interface IMapLegendItemProps {
+    text: string;
+    /** The theme's primary by default, like a pin's. */
+    color?: string;
+    className?: string;
+    /** Replacements for its slots. */
+    components?: Partial<IMapLegendItemComponents>;
+}
+
+interface IMapLegendParts {
+    /** One colour and what it means. */
+    Item: (props: IMapLegendItemProps) => JSX.Element | null;
+}
+
 /** The Fluent pin both map libraries draw, with what can take its place. */
 interface IMapUiMarkerParts {
     /** An icon in place of the pin. */
@@ -12104,8 +12145,12 @@ interface IMapUiPopupNamespace {
 interface IMapUi {
     /** The box the map is drawn in. */
     Container: (props: IMapUiContainerProps) => JSX.Element | null;
+    /** A card of rows that say what the pins' colours mean. */
+    Legend: ((props: IMapLegendProps) => JSX.Element | null) & IMapLegendParts;
     /** The Fluent pin both map libraries draw, with what can take its place. */
     Marker: ((props: IMapUiMarkerProps) => JSX.Element | null) & IMapUiMarkerParts;
+    /** Holds its children in a corner of the map, clear of what the libraries draw there. */
+    Overlay: (props: IMapOverlayProps) => JSX.Element | null;
     /** The pieces a pin's popup is built from besides its adapters. */
     Popup: IMapUiPopupNamespace;
     /** Stands in for a \`DatasetControl\` with a map body while it loads. */
@@ -12114,6 +12159,10 @@ interface IMapUi {
 
 /** Shows the records of the DatasetControl around it as pins, drawn by its library module. */
 interface IMapParts {
+    /** Says what the pins' colours mean; Map.Overlay puts it in a corner. */
+    Legend: ((props: IMapLegendProps) => JSX.Element | null) & IMapLegendParts;
+    /** Holds its children in a corner of the map, the same in every library. */
+    Overlay: (props: IMapOverlayProps) => JSX.Element | null;
     /** What a pin's popup shows, with the parts it is composed of; each reads the pin's record. */
     Popup: ((props: IMapPopupProps) => JSX.Element | null) & IMapPopupParts;
     /** Draws its children once for each record with a position, inside that record's context. */

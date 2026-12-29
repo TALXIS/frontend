@@ -30,7 +30,7 @@ export const guide: IGuideDefinition = {
             example: 'in-view',
             demo: {
                 steps: [
-                    { say: 'Seven stores, \u20ac19,500,000. How much of it is Dutch?', do: 'click', target: '.leaflet-control-zoom-in', pause: 1600 },
+                    { say: 'Seven stores, \u20ac19,500,000. How much of it is Dutch?', do: 'doubleClick', target: '.leaflet-container', pause: 1600 },
                     { say: 'Drag the map until only the Dutch stores are left.', do: 'drag', target: '.leaflet-container', by: { x: 0, y: 200 }, pause: 1800 },
                     { say: 'The total follows: \u20ac8,500,000 from three stores.', do: 'show', target: 'text:in view', pause: 2400 },
                 ],
