@@ -1,9 +1,6 @@
 import { mergeStyleSets } from "@fluentui/react";
+import { FOLDING_BAR_STYLE } from "@ui/layout/responsive-row/styles";
 
 export const getRibbonStyles = () => mergeStyleSets({
-    //folds its commands down to the overflow button before anything in the header wraps
-    datasetControlRibbon: {
-        flex: '1 1 44px',
-        minWidth: 44,
-    },
+    datasetControlRibbon: FOLDING_BAR_STYLE,
 });

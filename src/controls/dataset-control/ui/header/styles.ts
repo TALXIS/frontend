@@ -3,10 +3,6 @@ import { FILLED_HEADER_INSET, HEADER_PART_HEIGHT } from "../layout";
 
 export const getHeaderStyles = (isPadded: boolean) => mergeStyleSets({
     datasetControlHeader: {
-        display: 'flex',
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        gap: 8,
         marginBottom: 15,
         minHeight: HEADER_PART_HEIGHT,
         padding: isPadded ? `${FILLED_HEADER_INSET}px ${FILLED_HEADER_INSET}px 0` : undefined,

@@ -5,6 +5,8 @@ export * as Card from './namespace';
 export type ICardParts = Omit<typeof CardNamespace, 'Root'>;
 export type { ICardProps, ICardComponents } from './card';
 export type { ICardHeaderProps, ICardHeaderComponents, ICardHeaderPartsComponents } from './header';
+export type { ICardResponsiveHeaderProps } from './responsive-header';
 export type { ICardTitleProps, ICardTitleComponents } from './header/title';
 export type { ICardBodyProps, ICardBodyComponents } from './body';
 export type { ICardFooterProps, ICardFooterComponents } from './footer';
+export type { ICardResponsiveFooterProps } from './responsive-footer';

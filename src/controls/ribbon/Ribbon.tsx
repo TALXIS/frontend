@@ -1,11 +1,14 @@
-import { useEventEmitter, useLatest, useRerender } from "@core";
+import { useMemo } from "react";
+import { getClassNames, useEventEmitter, useLatest, useRerender } from "@core";
 import { ErrorMessageBar } from "@ui/error-message-bar";
+import { useOptionalResponsiveRow } from "@ui/layout";
 import { IUiCommand } from "@ui/slots";
 import { ILoadingBoundaryComponents } from "@ui/loading-boundary";
 import { IRuntimeHostComponents, IRuntimeMountErrorComponents, RuntimeHost, useRuntime } from "@controls/runtime-host";
 import { IRibbonCommand } from "./interfaces";
 import { IRibbon, IRibbonEvents, RibbonRuntime } from "./runtime/RibbonRuntime";
 import { RibbonUi } from "./ui";
+import { getRibbonStyles } from "./styles";
 import type { ICommandBarComponents } from "./ui/command-bar";
 import type { IShimmerComponents } from "./ui/shimmer";
 
@@ -20,7 +23,7 @@ export interface IRibbonComponents extends Partial<Omit<IRuntimeHostComponents, 
 export interface IRibbonProps {
     /** Called on init and on every `reload()`, and may return the commands directly; the ones `hooks.commands` adds follow. */
     onLoad?: (ribbon: IRibbon) => IRibbonCommand[] | Promise<IRibbonCommand[]>;
-    /** Which side the commands are drawn against; defaults to `'start'`. */
+    /** Which side the commands are drawn against; defaults to the side of the responsive row it is in, or `'start'`. */
     align?: 'start' | 'end';
     /** Put on the ribbon's box. */
     className?: string;
@@ -37,19 +40,22 @@ export interface IRibbonProps {
 /** A command bar of the commands `onLoad` returns: actions run when clicked, menus open. */
 export const RibbonRoot = (props: IRibbonProps) => {
     const propsRef = useLatest(props);
+    const row = useOptionalResponsiveRow();
+    const align = props.align ?? row?.region;
+    const styles = useMemo(() => getRibbonStyles(), []);
     const createRuntime = () => new RibbonRuntime({ onLoad: propsRef.current.onLoad && (ribbon => propsRef.current.onLoad!(ribbon)) });
 
     const { shimmer, container, loadingOverlay, executeError } = props.components ?? {};
     const placeholder: Partial<ILoadingBoundaryComponents> = {
-        onRender: () => <RibbonUi.Shimmer align={props.align} components={shimmer} />,
+        onRender: () => <RibbonUi.Shimmer align={align} components={shimmer} />,
     };
     const mountError: Partial<IRuntimeMountErrorComponents> = {
         onRender: error => <ErrorMessageBar.Root title={error.title} details={error.details} onRetry={error.onRetry} onOpenDetails={error.onOpenDetails && (() => error.onOpenDetails!())} />,
         ...props.components?.mountError,
     };
 
-    return <RuntimeHost.Root<RibbonRuntime> createRuntime={createRuntime} onSetup={ribbon => propsRef.current.onSetup?.(ribbon)} onReady={ribbon => propsRef.current.onReady?.(ribbon)} className={props.className} components={{ container, mountError, placeholder, loadingOverlay, executeError }}>
-        <RibbonMount {...props} />
+    return <RuntimeHost.Root<RibbonRuntime> createRuntime={createRuntime} onSetup={ribbon => propsRef.current.onSetup?.(ribbon)} onReady={ribbon => propsRef.current.onReady?.(ribbon)} className={getClassNames([row && styles.responsiveRowRibbon, props.className])} components={{ container, mountError, placeholder, loadingOverlay, executeError }}>
+        <RibbonMount {...props} align={align} />
     </RuntimeHost.Root>;
 };
 

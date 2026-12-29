@@ -4,17 +4,29 @@ import { RefObject, useLayoutEffect, useRef } from "react";
 export const useResizeEffect = (elementRef: RefObject<HTMLElement>, effect: () => void) => {
     const effectRef = useRef(effect);
     effectRef.current = effect;
+    const observerRef = useRef<ResizeObserver>();
+    const observedRef = useRef<HTMLElement | null>(null);
 
     useLayoutEffect(() => {
         effectRef.current();
     });
 
+    //the ref may move to another element on any render
     useLayoutEffect(() => {
-        if (!elementRef.current) {
+        const element = elementRef.current;
+        if (element === observedRef.current) {
             return;
         }
-        const observer = new ResizeObserver(() => effectRef.current());
-        observer.observe(elementRef.current);
-        return () => observer.disconnect();
+        observerRef.current?.disconnect();
+        observedRef.current = element;
+        if (element) {
+            observerRef.current = new ResizeObserver(() => effectRef.current());
+            observerRef.current.observe(element);
+        }
+    });
+
+    useLayoutEffect(() => () => {
+        observerRef.current?.disconnect();
+        observedRef.current = null;
     }, []);
 };
