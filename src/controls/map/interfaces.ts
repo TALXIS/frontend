@@ -23,8 +23,8 @@ export interface IPoint extends ICoordinates {
 export interface IDrawnPoint {
     /** The point being drawn. */
     readonly point: IPoint;
-    /** Draws it; starts as the library's own way, with the app's `components` applied. */
-    onRender: () => JSX.Element | null;
+    /** Draws it in place of the default, its place on the map included; set by a hook. */
+    onRender?: () => JSX.Element | null;
 }
 
 export interface IMapBounds {

@@ -20,7 +20,10 @@ export const Points = (props: IPointsProps) => {
     const { rerender } = useRerender();
     useEventEmitter<IMapEvents>(map.events, 'onPointsChanged', rerender);
     //one function for all, so only the points that changed are drawn again
-    const onRenderPoint = useCallback((point: IPoint) => map.drawPoint(point, () => <>{props.children(point)}</>), [map, props.children]);
+    const onRenderPoint = useCallback((point: IPoint) => {
+        const { onRender } = map.getDrawnPoint(point);
+        return onRender ? onRender() : props.children(point);
+    }, [map, props.children]);
     return <>{map.getPoints().map(point => <MapPoint key={point.id} point={point}>{onRenderPoint}</MapPoint>)}</>;
 };
 

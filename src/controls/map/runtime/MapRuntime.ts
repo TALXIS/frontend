@@ -35,8 +35,8 @@ export interface IMap extends IRuntime {
     getPoints(): IPoint[];
     /** Asks the hooks again which points to draw; does nothing while the provider loads. */
     refreshPoints(): void;
-    /** Draws a point with `onRender`, unless a hook draws it another way. */
-    drawPoint(point: IPoint, onRender: IDrawnPoint['onRender']): JSX.Element | null;
+    /** The point with what the hooks draw it with. */
+    getDrawnPoint(point: IPoint): IDrawnPoint;
     /** Whether any current record has a position. */
     hasPoints(): boolean;
     /** What the modules draw on the map. */
@@ -113,10 +113,10 @@ export class MapRuntime extends Runtime<IMapModuleMap, IMap> implements IMap {
         }
     }
 
-    public drawPoint(point: IPoint, onRender: IDrawnPoint['onRender']): JSX.Element | null {
-        const drawn: IDrawnPoint = { point, onRender };
+    public getDrawnPoint(point: IPoint): IDrawnPoint {
+        const drawn: IDrawnPoint = { point };
         this.hooks.point.apply(drawn);
-        return drawn.onRender();
+        return drawn;
     }
 
     public hasPoints(): boolean {
