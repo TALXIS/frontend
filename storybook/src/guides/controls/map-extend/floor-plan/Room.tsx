@@ -1,6 +1,6 @@
 import React from 'react'
 import { Callout, DirectionalHint, ITheme, Link, mergeStyleSets, Text } from '@fluentui/react'
-import { Map, useDataProviderEvents, useMap, useTheme } from '@talxis/frontend'
+import { Map, useMap, useTheme } from '@talxis/frontend'
 import type { IRecord } from '@talxis/frontend/data'
 import { BUSY, FREE, STATUSES } from './rooms'
 
@@ -26,7 +26,6 @@ interface IRoomProps {
 
 export const Room = (props: IRoomProps) => {
     const { room } = props
-    useDataProviderEvents(['onRecordColumnValueChanged'])
     const { latitude, longitude } = useMap().getPoint(room)!
     const [isOpen, setIsOpen] = React.useState(false)
     const buttonRef = React.useRef<HTMLButtonElement>(null)
