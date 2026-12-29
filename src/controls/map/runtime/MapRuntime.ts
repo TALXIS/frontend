@@ -2,6 +2,7 @@ import { EventEmitter, IDataProvider, IRecord } from "@talxis/client-libraries";
 import { HookRegistry, IEventSubscriber, IRuntime, IServiceRegistry, Runtime, RuntimeStatus, ServiceRegistry } from "@core";
 import type { IDatasetControl } from "@controls/dataset-control/runtime/interfaces";
 import type { ICoordinates, IDrawnPoint, IMapFieldMapping, IMapHooks, IMapModule, IMapModuleLocator, IMapModuleMap, IMapProps, IMapSurface, IPoint, MapPointHook, MapPointsHook, MapSurfacesHook } from "../interfaces";
+import { Point } from "./Point";
 import { IMapViewRequest, Viewport } from "./Viewport";
 
 /** What the map's modules provide; each module adds its own entry. */
@@ -158,7 +159,7 @@ export class MapRuntime extends Runtime<IMapModuleMap, IMap> implements IMap {
 
     private _createPoint(record: IRecord): IPoint | undefined {
         const coordinates = this._readCoordinates(record);
-        return coordinates && { id: record.getRecordId(), ...coordinates, getRecord: () => record };
+        return coordinates && new Point({ id: record.getRecordId(), ...coordinates, record });
     }
 
     private _readCoordinates(record: IRecord): ICoordinates | undefined {

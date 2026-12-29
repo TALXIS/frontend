@@ -48,6 +48,7 @@ export class Viewport {
 
     /** What the map shows now; `undefined` until it is drawn. */
     public getCurrentView(): IMapView | undefined {
+
         return this._map.modules.find('library')?.getView();
     }
 

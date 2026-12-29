@@ -9,6 +9,7 @@ export type IMapNamespace = typeof MapNamespace;
 export type { IMapComponents } from './Map';
 export { useMap, useMapModule, useMapPoint, useMapRecord, useMapRecords } from './adapters/root';
 export * from './runtime/MapRuntime';
+export * from './runtime/Point';
 export type { IMapUi } from './ui';
 export * from './modules/clustering';
 export * from './modules/geolocation';

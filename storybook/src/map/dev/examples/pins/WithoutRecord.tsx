@@ -1,11 +1,11 @@
 import React from 'react'
 import { Link, Text } from '@fluentui/react'
-import { Map, useMapPoint, useMapRecord, type ILeafletComponents, type IMap, type IPoint } from '@talxis/frontend'
+import { Map, Point, useMapPoint, useMapRecord, type ILeafletComponents, type IMap } from '@talxis/frontend'
 import { OfficesControl } from '../OfficesControl'
 
 const loadPins = () => ({ fieldMapping: { latitude: 'lat', longitude: 'lng' } })
 
-const MEETING: IPoint = { id: 'meeting', latitude: 49.8209, longitude: 18.2625, getRecord: () => undefined }
+const MEETING = new Point({ id: 'meeting', latitude: 49.8209, longitude: 18.2625 })
 
 const addMeeting = (map: IMap) => {
     map.hooks.points.add(points => { points.push(MEETING) })

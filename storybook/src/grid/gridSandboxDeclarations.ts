@@ -5351,6 +5351,7 @@ declare const useMap: typeof import('@talxis/frontend').useMap;
 declare const useMapModule: typeof import('@talxis/frontend').useMapModule;
 declare const useMapRecords: typeof import('@talxis/frontend').useMapRecords;
 declare const useMapPoint: typeof import('@talxis/frontend').useMapPoint;
+declare const Point: typeof import('@talxis/frontend').Point;
 declare const useMapRecord: typeof import('@talxis/frontend').useMapRecord;
 declare const createClusteringModule: typeof import('@talxis/frontend').createClusteringModule;
 declare const createGeolocationModule: typeof import('@talxis/frontend').createGeolocationModule;
