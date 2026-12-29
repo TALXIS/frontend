@@ -1,6 +1,6 @@
 import type { IHeaderStartComponents } from "./start";
 import type { IHeaderEndComponents } from "./end";
-import type { ICardTitleComponents } from "../title";
+import type { ICardTitleComponents } from "./title";
 
 /** The replaceable pieces of the card header. */
 export interface ICardHeaderComponents {

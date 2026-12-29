@@ -1,7 +1,7 @@
 import React from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { FormV2Playground } from '../../../form/form-v2/FormV2Playground'
-import { CardPlayground } from '../../../form/form-v2/CardPlayground'
+import { CardExamples } from '../../../ui/dev/CardExamples'
 
 const meta = {
     title: 'Dev/FormV2',
@@ -27,5 +27,5 @@ export const Playground: Story = {
 /** The Card the form's sections will be composed from. */
 export const Card: Story = {
     name: 'Card',
-    render: () => <div style={{ padding: 18 }}><CardPlayground /></div>,
+    render: () => <CardExamples />,
 }
