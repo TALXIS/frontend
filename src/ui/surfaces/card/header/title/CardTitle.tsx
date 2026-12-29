@@ -5,6 +5,7 @@ import { ICardTitleComponents, CardTitleComponents } from "./components";
 import { getCardTitleStyles } from "./styles";
 
 export interface ICardTitleProps {
+    /** A string is also its tooltip. */
     children?: ReactNode;
     /** Keeps the title on one line, cut off with an ellipsis; it wraps by default. */
     nowrap?: boolean;
@@ -18,5 +19,9 @@ export const CardTitle = (props: ICardTitleProps) => {
     const components = { ...CardTitleComponents, ...props.components };
     const theme = useTheme();
     const styles = useMemo(() => getCardTitleStyles(theme, !!props.nowrap), [theme, props.nowrap]);
-    return components.onRender({ className: getClassNames([styles.cardTitle, props.className]), children: props.children });
+    return components.onRender({
+        className: getClassNames([styles.cardTitle, props.className]),
+        title: typeof props.children === 'string' ? props.children : undefined,
+        children: props.children,
+    });
 };
