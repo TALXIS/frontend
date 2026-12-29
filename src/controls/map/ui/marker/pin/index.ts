@@ -1,1 +1,2 @@
-export * from './MarkerPin';
+export * from './Pin';
+export * from './components';

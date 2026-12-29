@@ -7,9 +7,9 @@ import { VanList } from './VanList'
 
 const loadPins = () => ({ fieldMapping: { latitude: 'lat', longitude: 'lng' } })
 
-const VanPin = (props: React.ComponentProps<typeof Map.Ui.Marker.Pin>) => <Map.Ui.Marker.Pin {...props} color={getStatus(useMapRecord())?.Color} />
+const VanPin = (props: React.ComponentProps<typeof Map.Ui.Marker>) => <Map.Ui.Marker {...props} colors={{ background: getStatus(useMapRecord())?.Color }} />
 
-const MARKER: ILeafletComponents['marker'] = { pin: { onRenderPin: props => <VanPin {...props} /> } }
+const MARKER: ILeafletComponents['marker'] = { onRender: props => <VanPin {...props} /> }
 
 export const LiveVans = () => {
     //a record reports onRecordLoaded when it is handed new values

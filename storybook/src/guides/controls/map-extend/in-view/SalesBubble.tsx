@@ -1,5 +1,5 @@
 import React from 'react'
-import { Map, useMapRecord, useTheme } from '@talxis/frontend'
+import { useMapRecord, useTheme, type ILeafletComponents } from '@talxis/frontend'
 
 const SalesBubble = () => {
     const sales = Number(useMapRecord().getValue('sales'))
@@ -20,6 +20,6 @@ const SalesBubble = () => {
     }} />
 }
 
-export const BUBBLE_PINS: React.ComponentProps<typeof Map.Ui.Marker>['components'] = {
+export const BUBBLE_PINS: ILeafletComponents['marker'] = {
     onRender: props => <div {...props}><SalesBubble />{props.children}</div>,
 }

@@ -1,6 +1,6 @@
 import { BaseSlots, createTheme, getColorFromString, IChoiceGroupOptionStyles, isDark, IThemeRules, mergeThemes, PartialTheme, ThemeGenerator as FluentThemeGenerator, themeRulesStandardCreator } from "@fluentui/react";
 import { MemoryCache } from '@talxis/client-libraries';
-import { getTintColors, isLightColor, ITintStrength, mixColors } from "../colors";
+import { getTextColorForBackground, getTintColors, isLightColor, ITintStrength, mixColors } from "../colors";
 import { ITheme, IThemeColors } from "../interfaces";
 
 //cloning disabled on purpose: MemoryCache deep-clones on every *hit*, and a generated v8 theme is a large
@@ -26,8 +26,17 @@ export interface IThemeBuilderFluentDesignState extends ComponentFramework.Fluen
     v8FluentOverrides?: PartialTheme;
 }
 
-/** A built theme whose colours are the seed, the three colours, or a Fluent v9 theme. */
-export type IThemeBuilderSource = { theme: ITheme } | { colors: IThemeColors } | { fluentDesignLanguage: IThemeBuilderFluentDesignState };
+/** The colours a theme is built from; only the background has to be given. */
+export interface IThemeBuilderColors extends Partial<IThemeColors> {
+    background: string;
+    /** The text colour when left out. */
+    primary?: string;
+    /** Black or white when left out, whichever reads better on the background. */
+    text?: string;
+}
+
+/** A built theme whose colours are the seed, the colours themselves, or a Fluent v9 theme. */
+export type IThemeBuilderSource = { theme: ITheme } | { colors: IThemeBuilderColors } | { fluentDesignLanguage: IThemeBuilderFluentDesignState };
 
 //an edit's key is the overrides' content, worked out once per overrides object
 const OverridesKeys = new WeakMap<PartialTheme, string>();
@@ -86,7 +95,8 @@ export class ThemeBuilder {
             }
         }
         else {
-            this._colors = { ...source.colors };
+            const { background, text = getTextColorForBackground(background), primary = text } = source.colors;
+            this._colors = { primary, background, text };
         }
     }
 
@@ -324,7 +334,7 @@ export class ThemeBuilder {
 }
 
 /**
- * A builder starting from a theme, three colours or a Fluent v9 theme.
+ * A builder starting from a theme, its colours or a Fluent v9 theme.
  *
  * @param source What to start from; Fluent's own default colours where left out.
  */

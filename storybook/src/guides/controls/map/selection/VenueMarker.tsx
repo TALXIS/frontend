@@ -3,7 +3,7 @@ import { Map } from '@talxis/frontend'
 import { Link } from '@fluentui/react'
 import { useVenue } from './useVenue'
 
-export const VenuePin = (props: React.ComponentProps<typeof Map.Ui.Marker.Pin>) => <Map.Ui.Marker.Pin {...props} color={useVenue().isSelected ? '#d13438' : undefined} />
+export const VenuePin = (props: React.ComponentProps<typeof Map.Ui.Marker>) => <Map.Ui.Marker {...props} colors={{ background: useVenue().isSelected ? '#d13438' : undefined }} />
 
 export const VenuePopup = () => {
     const { isSelected, toggle } = useVenue()

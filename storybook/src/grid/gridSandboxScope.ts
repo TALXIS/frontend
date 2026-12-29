@@ -11,7 +11,7 @@ import {
     Spinner, createAggregationModule, createCellRangeSelectionModule, createClientSideRowModelModule, createClipboardModule, createEditingModule, createFilteringModule, createGroupingModule, createLicenseModule, createRowSelectionModule, createServerSideRowModelModule, createSortingModule, DEFAULT_COLUMN_WIDTH, getColumnContext, getTextColorForBackground, getTintColors, mixColors, Grid, GRID_AGGREGATION_LABELS, GRID_FILTERING_LABELS, GRID_GROUPING_LABELS, GRID_LABELS, GRID_MODULE_PRIORITY, HOOK_PRIORITY, GRID_SORTING_LABELS, GROUP_EXPANSION_COLUMN_KEY, LOCKED_RECORD_ROW_CLASS, NotificationCard, NotificationMessageBar, RECORD_LOCK_COLUMN_KEY, SELECTION_COLUMN_KEY, CommandBar, DatasetControl, createUserQueriesModule, createLocalStorageUserQueriesModule, StateProvider, StateStore, useStateStore, useControlStateStore, useDatasetControl, useDatasetControlRegion, useDatasetControlModule, useProvidePart, createTalxisUserQueriesModule, createDataverseUserQueriesModule, DataverseUserQueriesStore, useCompact, useCompactItem, CompactContext, WrapCompactProvider, BreakpointCompactProvider, useDatasetControlHeader, MenuButton, Ribbon, RuntimeHost, Runtime, RuntimeLifecycle, useRuntime, Form, FormV2, useFormV2, Card, useField, NestedControlRenderer, BaseControls, createMemoryRecord, Panel, RECORD_SAVE_COLUMN_KEY, createThemeBuilder, ThemeProvider, AppThemeProvider, Callout, useAppTheme, useSurfaceMenuProps, useTheme, useThemeBuilder, TooltipHost, useDataProvider, useDataProviderEvents, useGridCell, useGridColumnHeader, useGridField, useGridModule, useGrid, useGridService, usePcfContext, RuntimeNotifications,
 } from '@talxis/frontend'
 import { ThemeContext, Dialog, useForm, useValidationSummary, Map, useEventEmitter, useMap, useMapModule, useMapRecords, useMapRecord, Field } from '@talxis/frontend'
-import { Circle, CircleMarker, LayerGroup, Polygon, Polyline, Popup, Rectangle, Tooltip, useMap as useLeafletMap } from 'react-leaflet'
+import { Circle, CircleMarker, LayerGroup, Polygon, Polyline, Popup, Rectangle, TileLayer, Tooltip, useMap as useLeafletMap } from 'react-leaflet'
 import * as FluentV8 from '@fluentui/react'
 import * as FluentV9 from '@fluentui/react-components'
 import { FluentProvider, Toast, ToastBody, Toaster, ToastTitle, useToastController, webLightTheme } from '@fluentui/react-components'
@@ -282,7 +282,7 @@ export const GRID_SANDBOX_PACKAGES: { [name: string]: { [name: string]: unknown 
     'dayjs': { default: dayjs, __esModule: true },
     '@fluentui/react': FluentV8,
     '@fluentui/react-components': FluentV9,
-    'react-leaflet': { Circle, CircleMarker, LayerGroup, Polygon, Polyline, Popup, Rectangle, Tooltip, useMap: useLeafletMap },
+    'react-leaflet': { Circle, CircleMarker, LayerGroup, Polygon, Polyline, Popup, Rectangle, TileLayer, Tooltip, useMap: useLeafletMap },
     //the icons the examples use, so the whole icon set stays out of the bundle
     '@fluentui/react-icons': { ArrowClockwiseRegular, ArrowLeftRegular, ArrowNextRegular, ArrowPreviousRegular, ArrowRightRegular, ArrowUndoRegular, CheckmarkRegular, ChevronDownRegular, ChevronUpRegular, ColumnEditRegular, CopyRegular, DeleteRegular, DismissRegular, DocumentSearchRegular, InfoRegular, MoreHorizontalRegular, PlugDisconnectedRegular, SaveEditRegular, SaveRegular, SearchRegular, SettingsRegular, TrophyRegular, WarningRegular },
 }

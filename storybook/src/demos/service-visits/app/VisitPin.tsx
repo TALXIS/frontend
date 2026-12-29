@@ -1,4 +1,4 @@
-import { Map, useDataProviderEvents, useMapRecord } from '@talxis/frontend'
+import { Map, useDataProviderEvents, useMapRecord, type ILeafletComponents } from '@talxis/frontend'
 import { Text } from '@fluentui/react'
 import { NOBODY_COLOUR, TECHNICIANS } from './visits'
 
@@ -16,17 +16,20 @@ const useStop = () => {
     return { color: technician.Color, text: `${day.findIndex(record => record.getRecordId() === visit.getRecordId()) + 1}` }
 }
 
-const VisitPin = (props: React.ComponentProps<typeof Map.Ui.Marker.Pin>) => <Map.Ui.Marker.Pin {...props} color={useStop().color} />
-
 //turned back upright inside the turned teardrop
-const StopNumber = () => <Text style={{ color: 'white', fontWeight: 600, transform: 'rotate(45deg)' }}>{useStop().text}</Text>
+const StopNumber = () => <Text style={{ fontWeight: 600, transform: 'rotate(45deg)' }}>{useStop().text}</Text>
 
 //the customer's name shows on hover
-const VisitMarker = (props: React.HTMLAttributes<HTMLDivElement>) => <div {...props} title={useMapRecord().getFormattedValue('customer') ?? undefined} />
+const VisitPin = (props: React.ComponentProps<typeof Map.Ui.Marker>) => {
+    const { color } = useStop()
+    const customer = useMapRecord().getFormattedValue('customer') ?? undefined
+    return <Map.Ui.Marker {...props} colors={{ background: color }} components={{
+        onRender: box => <div {...box} title={customer} />,
+        pin: { dot: { onRender: () => <StopNumber /> } },
+    }} />
+}
 
-//the pin's slots, for components.marker.pin
-export const VISIT_PIN: React.ComponentProps<typeof Map.Ui.Marker>['components'] = {
-    onRender: props => <VisitMarker {...props} />,
-    onRenderPin: props => <VisitPin {...props} />,
-    onRenderDot: () => <StopNumber />,
+//the marker's slots, for components.marker
+export const VISIT_PIN: ILeafletComponents['marker'] = {
+    onRender: props => <VisitPin {...props} />,
 }

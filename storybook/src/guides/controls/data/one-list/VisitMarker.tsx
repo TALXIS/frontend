@@ -9,9 +9,9 @@ const useVisitStatus = () => {
     return Number(useMapRecord().getValue('status'))
 }
 
-const VisitPin = (props: React.ComponentProps<typeof Map.Ui.Marker.Pin>) => {
+const VisitPin = (props: React.ComponentProps<typeof Map.Ui.Marker>) => {
     const status = useVisitStatus()
-    return <Map.Ui.Marker.Pin {...props} color={STATUSES.find(option => option.Value === status)?.Color} />
+    return <Map.Ui.Marker {...props} colors={{ background: STATUSES.find(option => option.Value === status)?.Color }} />
 }
 
 const VisitPopup = () => {
@@ -40,6 +40,6 @@ const VisitPopup = () => {
 }
 
 export const VISIT_MARKER: ILeafletComponents['marker'] = {
-    pin: { onRenderPin: props => <VisitPin {...props} /> },
+    onRender: props => <VisitPin {...props} />,
     popup: { onRender: () => <VisitPopup /> },
 }

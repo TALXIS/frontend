@@ -2,12 +2,12 @@ import React from 'react'
 import { Field, ILeafletComponents, Map, useMapRecord } from '@talxis/frontend'
 import { getStatus, isLate } from './sites'
 
-const SitePin = (props: React.ComponentProps<typeof Map.Ui.Marker.Pin>) => <Map.Ui.Marker.Pin {...props} color={getStatus(useMapRecord())?.Color} />
-
 //turned back upright inside the turned pin
 const SiteDot = (props: React.HTMLAttributes<HTMLDivElement>) => isLate(useMapRecord())
-    ? <strong style={{ color: 'white', transform: 'rotate(45deg)' }}>!</strong>
+    ? <strong style={{ transform: 'rotate(45deg)' }}>!</strong>
     : <div {...props} />
+
+const SitePin = (props: React.ComponentProps<typeof Map.Ui.Marker>) => <Map.Ui.Marker {...props} colors={{ background: getStatus(useMapRecord())?.Color }} components={{ pin: { dot: { onRender: dot => <SiteDot {...dot} /> } } }} />
 
 const SitePopup = () => {
     const progress = Number(useMapRecord().getValue('progress'))
@@ -24,9 +24,6 @@ const SitePopup = () => {
 }
 
 export const SITE_MARKER: ILeafletComponents['marker'] = {
-    pin: {
-        onRenderPin: props => <SitePin {...props} />,
-        onRenderDot: props => <SiteDot {...props} />,
-    },
+    onRender: props => <SitePin {...props} />,
     popup: { onRender: () => <SitePopup /> },
 }

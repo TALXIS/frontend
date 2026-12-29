@@ -3,9 +3,9 @@ import { DatasetControl, Map, useMapRecord } from '@talxis/frontend'
 import { loadStores, STATUSES } from './stores'
 
 //a component, so it may call React hooks
-const StorePin = (props: React.ComponentProps<typeof Map.Ui.Marker.Pin>) => {
+const StorePin = (props: React.ComponentProps<typeof Map.Ui.Marker>) => {
     const status = Number(useMapRecord().getValue('status'))
-    return <Map.Ui.Marker.Pin {...props} color={STATUSES.find(option => option.Value === status)?.Color} />
+    return <Map.Ui.Marker {...props} colors={{ background: STATUSES.find(option => option.Value === status)?.Color }} />
 }
 
 const loadPins = () => ({ fieldMapping: { latitude: 'lat', longitude: 'lng' } })
@@ -17,6 +17,6 @@ const GridExample = () => <DatasetControl.Root onLoad={loadStores} height='440px
         </DatasetControl.Header.Start>
     </DatasetControl.Header>
     <DatasetControl.Body>
-        <Map.Leaflet.Root onLoad={loadPins} components={{ marker: { pin: { onRenderPin: props => <StorePin {...props} /> } } }} />
+        <Map.Leaflet.Root onLoad={loadPins} components={{ marker: { onRender: props => <StorePin {...props} /> } }} />
     </DatasetControl.Body>
 </DatasetControl.Root>

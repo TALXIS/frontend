@@ -1,18 +1,14 @@
-import { IMarkerPinProps, MarkerPin } from "./pin";
+import type { IPinComponents } from "./pin";
 
-/** The replaceable pieces of a pin. */
+/** The replaceable pieces of a marker. */
 export interface IMarkerComponents {
-    /** The box the map library anchors at its bottom centre. */
+    /** The box anchored at its bottom centre; `Map.Ui.Marker` with `colors` fits here. */
     onRender: (props: React.HTMLAttributes<HTMLDivElement>) => JSX.Element | null;
-    /** The teardrop, given a `color` to change its fill; defaults to `Map.Ui.Marker.Pin`. */
-    onRenderPin: (props: IMarkerPinProps) => JSX.Element | null;
-    /** The white centre of the teardrop. */
-    onRenderDot: (props: React.HTMLAttributes<HTMLDivElement>) => JSX.Element | null;
+    /** The slots of the pin in the box. */
+    pin?: Partial<IPinComponents>;
 }
 
 /** The defaults for {@link IMarkerComponents}. */
 export const MarkerComponents: IMarkerComponents = {
     onRender: props => <div {...props} />,
-    onRenderPin: props => <MarkerPin {...props} />,
-    onRenderDot: props => <div {...props} />,
 };

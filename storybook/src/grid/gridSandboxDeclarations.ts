@@ -943,7 +943,15 @@ interface IThemeEdit {
 }
 
 /** A built theme whose colours are the seed, the three colours, or a Fluent v9 theme. */
-type IThemeBuilderSource = { theme: ITheme } | { colors: IThemeColors } | { fluentDesignLanguage: any };
+/** The colours a theme is built from; only the background has to be given. */
+interface IThemeBuilderColors extends Partial<IThemeColors> {
+    background: string;
+    /** The text colour when left out. */
+    primary?: string;
+    /** Black or white when left out, whichever reads better on the background. */
+    text?: string;
+}
+type IThemeBuilderSource = { theme: ITheme } | { colors: IThemeBuilderColors } | { fluentDesignLanguage: any };
 
 /** Builds a theme from three colours and the edits over the result. */
 interface ThemeBuilder {
@@ -10013,17 +10021,26 @@ interface IMapPopupRendererComponents {
     field?: Partial<IFieldValueComponents>;
 }
 
-/** What a pin's whole popup content is handed. */
-interface IMapPopupRenderProps {
-    /** The record behind the pin. */
-    record: IRecord;
+/** What a popup's whole content is handed. */
+interface IMapPopupContentRenderProps {
+    /** The default content. */
+    children?: React.ReactNode;
+}
+
+/** The replaceable pieces of a popup's content. */
+interface IMapPopupContentComponents {
+    /** The whole content, composed from \`Map.Popup\`'s parts or around the default. */
+    onRender: (props: IMapPopupContentRenderProps) => JSX.Element | null;
+}
+
+interface IMapPopupContentProps {
+    children?: React.ReactNode;
+    /** Replacements for its slots. */
+    components?: Partial<IMapPopupContentComponents>;
 }
 
 /** A pin's popup content: the whole of it, or the default's parts. */
-interface IMapPopupComponents extends IMapPopupRendererComponents {
-    /** The whole content, composed from \`Map.Popup\`'s parts; the other keys go unused with it. */
-    onRender?: (props: IMapPopupRenderProps) => JSX.Element | null;
-}
+interface IMapPopupComponents extends IMapPopupRendererComponents, Partial<IMapPopupContentComponents> { }
 
 /** Props for \`Map.Popup\`. */
 interface IMapPopupProps {
@@ -10061,22 +10078,37 @@ interface IMapRecordsProps {
     children: (record: IRecord) => React.ReactNode;
 }
 
-interface IMapGoogleMapsMarkersMarkerPinProps {
-    /** The fill; the theme's primary colour when left out. */
-    color?: string;
+interface IMapGoogleMapsMarkersMarkerIconProps {
+    /** A Fluent icon's name. */
+    iconName: string;
     className?: string;
-    /** Drawn in its centre, such as the white dot. */
-    children?: React.ReactNode;
 }
 
-/** The replaceable pieces of a pin. */
-interface IMapGoogleMapsMarkersMarkerComponents2 {
-    /** The box the map library anchors at its bottom centre. */
+interface IMapGoogleMapsMarkersMarkerImageProps {
+    url: string;
+    className?: string;
+}
+
+/** The replaceable pieces of a pin's dot. */
+interface IMapGoogleMapsMarkersMarkerDotComponents {
+    /** The dot itself. */
     onRender: (props: React.HTMLAttributes<HTMLDivElement>) => JSX.Element | null;
-    /** The teardrop, given a \`color\` to change its fill; defaults to \`Map.Ui.Marker.Pin\`. */
-    onRenderPin: (props: IMapGoogleMapsMarkersMarkerPinProps) => JSX.Element | null;
-    /** The white centre of the teardrop. */
-    onRenderDot: (props: React.HTMLAttributes<HTMLDivElement>) => JSX.Element | null;
+}
+
+/** The replaceable pieces of the pin. */
+interface IMapGoogleMapsMarkersMarkerPinComponents {
+    /** The pin itself; \`Map.Ui.Marker.Icon\` and \`Image\` fit here. */
+    onRender: (props: React.HTMLAttributes<HTMLDivElement>) => JSX.Element | null;
+    /** The slots of the dot in its centre. */
+    dot?: Partial<IMapGoogleMapsMarkersMarkerDotComponents>;
+}
+
+/** The replaceable pieces of a marker. */
+interface IMapGoogleMapsMarkersMarkerComponents2 {
+    /** The box anchored at its bottom centre; \`Map.Ui.Marker\` with \`colors\` fits here. */
+    onRender: (props: React.HTMLAttributes<HTMLDivElement>) => JSX.Element | null;
+    /** The slots of the pin in the box. */
+    pin?: Partial<IMapGoogleMapsMarkersMarkerPinComponents>;
 }
 
 /** What the popup is handed. */
@@ -10101,10 +10133,8 @@ interface IMapGoogleMapsMarkersMarkerPopupComponents extends IMapPopupComponents
     container?: Partial<IMapGoogleMapsMarkersPopupComponents>;
 }
 
-/** Replacements for a pin's and its popup's slots, by the part they belong to. */
-interface IMapGoogleMapsMarkersMarkerComponents {
-    /** The Fluent pin, \`Map.Ui.Marker\`. */
-    pin?: Partial<IMapGoogleMapsMarkersMarkerComponents2>;
+/** Replacements for a marker, its pin and its popup. */
+interface IMapGoogleMapsMarkersMarkerComponents extends Partial<IMapGoogleMapsMarkersMarkerComponents2> {
     popup?: IMapGoogleMapsMarkersMarkerPopupComponents;
 }
 
@@ -10180,10 +10210,8 @@ interface IMapLeafletMarkersMarkerPopupComponents extends IMapPopupComponents {
     container?: Partial<IMapLeafletMarkersPopupComponents>;
 }
 
-/** Replacements for a pin's and its popup's slots, by the part they belong to. */
-interface IMapLeafletMarkersMarkerComponents {
-    /** The Fluent pin, \`Map.Ui.Marker\`. */
-    pin?: Partial<IMapGoogleMapsMarkersMarkerComponents2>;
+/** Replacements for a marker, its pin and its popup. */
+interface IMapLeafletMarkersMarkerComponents extends Partial<IMapGoogleMapsMarkersMarkerComponents2> {
     popup?: IMapLeafletMarkersMarkerPopupComponents;
 }
 
@@ -10260,6 +10288,8 @@ interface IMapUiContainerProps {
 }
 
 interface IMapUiMarkerProps {
+    /** Fills with \`background\`, the app's primary by default; \`primary\` draws the border and dot. */
+    colors?: Partial<IThemeColors>;
     className?: string;
     /** Replacements for its slots. */
     components?: Partial<IMapGoogleMapsMarkersMarkerComponents2>;
@@ -12044,10 +12074,12 @@ interface IMapLeafletParts {
     Ui: IMapLeafletUi;
 }
 
-/** The Fluent pin both map libraries draw, with the \`Pin\` its slot draws. */
+/** The Fluent pin both map libraries draw, with what can take its place. */
 interface IMapUiMarkerParts {
-    /** The teardrop of the pin, in a colour. */
-    Pin: (props: IMapGoogleMapsMarkersMarkerPinProps) => JSX.Element;
+    /** An icon in place of the pin. */
+    Icon: (props: IMapGoogleMapsMarkersMarkerIconProps) => JSX.Element;
+    /** An image in place of the pin. */
+    Image: (props: IMapGoogleMapsMarkersMarkerImageProps) => JSX.Element;
 }
 
 /** The band at the bottom, below a divider; \`Footer.Start\` and \`Footer.End\` are its two sides. */
@@ -12060,6 +12092,8 @@ interface IMapUiPopupFooterParts {
 
 /** The pieces a pin's popup is built from besides its adapters. */
 interface IMapUiPopupNamespace {
+    /** Everything inside a popup. */
+    Content: (props: IMapPopupContentProps) => JSX.Element | null;
     /** Holds the fields below the header. */
     Body: (props: ICardBodyProps) => JSX.Element;
     /** The band at the bottom, below a divider; \`Footer.Start\` and \`Footer.End\` are its two sides. */
@@ -12070,7 +12104,7 @@ interface IMapUiPopupNamespace {
 interface IMapUi {
     /** The box the map is drawn in. */
     Container: (props: IMapUiContainerProps) => JSX.Element | null;
-    /** The Fluent pin both map libraries draw, with the \`Pin\` its slot draws. */
+    /** The Fluent pin both map libraries draw, with what can take its place. */
     Marker: ((props: IMapUiMarkerProps) => JSX.Element | null) & IMapUiMarkerParts;
     /** The pieces a pin's popup is built from besides its adapters. */
     Popup: IMapUiPopupNamespace;

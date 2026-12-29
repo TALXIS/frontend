@@ -18,10 +18,8 @@ export interface IMarkerPopupComponents extends IPopupComponents {
     container?: Partial<IUiPopupComponents>;
 }
 
-/** Replacements for a pin's and its popup's slots, by the part they belong to. */
-export interface IMarkerComponents {
-    /** The Fluent pin, `Map.Ui.Marker`. */
-    pin?: Partial<IUiMarkerComponents>;
+/** Replacements for a marker, its pin and its popup. */
+export interface IMarkerComponents extends Partial<IUiMarkerComponents> {
     popup?: IMarkerPopupComponents;
 }
 
@@ -58,6 +56,6 @@ const LeafletMarker = (props: { record: IRecord; components?: IMarkerComponents 
         <LeafletUi.Popup components={popup?.container}>
             <MapPopup components={popup} />
         </LeafletUi.Popup>
-        {createPortal(<MapUi.Marker components={props.components?.pin} />, element)}
+        {createPortal(<MapUi.Marker components={props.components} />, element)}
     </Marker>;
 };

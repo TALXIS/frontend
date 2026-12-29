@@ -16,10 +16,8 @@ export interface IMarkerPopupComponents extends IPopupComponents {
     container?: Partial<IUiPopupComponents>;
 }
 
-/** Replacements for a pin's and its popup's slots, by the part they belong to. */
-export interface IMarkerComponents {
-    /** The Fluent pin, `Map.Ui.Marker`. */
-    pin?: Partial<IUiMarkerComponents>;
+/** Replacements for a marker, its pin and its popup. */
+export interface IMarkerComponents extends Partial<IUiMarkerComponents> {
     popup?: IMarkerPopupComponents;
 }
 
@@ -50,7 +48,7 @@ const GoogleMapsMarker = (props: { record: IRecord; components?: IMarkerComponen
 
     return <>
         <AdvancedMarker ref={markerRef} position={{ lat: point.latitude, lng: point.longitude }} onClick={() => googleMaps.openPopup(recordId)}>
-            <MapUi.Marker components={props.components?.pin} />
+            <MapUi.Marker components={props.components} />
         </AdvancedMarker>
         {googleMaps.getOpenRecordId() === recordId && <GoogleMapsUi.Popup anchor={marker} onClose={() => googleMaps.closePopup()} components={popup?.container}>
             <MapPopup components={popup} />

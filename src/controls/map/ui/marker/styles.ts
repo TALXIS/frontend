@@ -1,10 +1,9 @@
-import { ITheme, mergeStyleSets } from "@fluentui/react";
+import { mergeStyleSets } from "@fluentui/react";
 
 export const MAP_UI_MARKER_WIDTH = 32;
 export const MAP_UI_MARKER_HEIGHT = 40;
-const DOT_SIZE = 10;
 
-export const getMarkerStyles = (theme: ITheme) => {
+export const getMarkerStyles = () => {
     return mergeStyleSets({
         container: {
             position: 'relative',
@@ -18,12 +17,6 @@ export const getMarkerStyles = (theme: ITheme) => {
                     transform: 'translateY(-2px) scale(1.08)',
                 },
             },
-        },
-        dot: {
-            width: DOT_SIZE,
-            height: DOT_SIZE,
-            borderRadius: '50%',
-            background: theme.palette.white,
         },
     });
 };

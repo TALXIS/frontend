@@ -25,7 +25,7 @@ const GridExample = () => <DatasetControl.Root onLoad={loadVenues}>
         <Map.Leaflet.Root
             onLoad={loadPins}
             height='480px'
-            components={{ marker: { pin: { onRenderPin: props => <VenuePin {...props} /> }, popup: { onRender: () => <VenuePopup /> } } }} />
+            components={{ marker: { onRender: props => <VenuePin {...props} />, popup: { onRender: () => <VenuePopup /> } } }} />
     </DatasetControl.Body>
     <DatasetControl.Footer>
         <DatasetControl.Footer.Start>

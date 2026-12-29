@@ -3,7 +3,7 @@ import { MAP_UI_MARKER_HEIGHT, MAP_UI_MARKER_WIDTH } from "../styles";
 
 const PIN_SIZE = 28;
 
-export const getMarkerPinStyles = (theme: ITheme, color?: string) => {
+export const getPinStyles = (theme: ITheme) => {
     return mergeStyleSets({
         pin: {
             position: 'absolute',
@@ -15,8 +15,9 @@ export const getMarkerPinStyles = (theme: ITheme, color?: string) => {
             boxSizing: 'border-box',
             borderRadius: '50% 50% 50% 0',
             transform: 'rotate(-45deg)',
-            background: color ?? theme.palette.themePrimary,
-            border: `2px solid ${theme.palette.white}`,
+            background: theme.semanticColors.bodyBackground,
+            color: theme.semanticColors.bodyText,
+            border: `2px solid ${theme.palette.themePrimary}`,
             boxShadow: theme.effects.elevation8,
             display: 'flex',
             alignItems: 'center',

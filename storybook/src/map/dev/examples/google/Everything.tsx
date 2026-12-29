@@ -2,7 +2,6 @@ import React from 'react'
 import { DefaultButton, Link, Text, TextField } from '@fluentui/react'
 import { DatasetControl, Grid, Map, createGeolocationModule, createRowSelectionModule, useDataProviderEvents, useMap, useMapRecord, useMapRecords, type IDatasetControlViewsStore, type IGrid, type IMap, type IMapLoadResult, type IMapView } from '@talxis/frontend'
 import { DataTypes, IColumn, IDataProvider, MemoryDataProvider, Operators, Type } from '@talxis/frontend/data'
-import { ApiKeyGate, MapSection, loadNoOffices, loadPinsOrPrague } from './BasicsMaps'
 
 const STATUSES = [
     { Value: 1, Label: 'Open', Color: '#107c10' },
@@ -66,10 +65,10 @@ const useOffice = () => {
 }
 
 //blue once selected, otherwise in the colour of its status
-const OfficePin = (props: React.ComponentProps<typeof Map.Ui.Marker.Pin>) => {
+const OfficePin = (props: React.ComponentProps<typeof Map.Ui.Marker>) => {
     const { record, isSelected } = useOffice()
     const status = STATUSES.find(({ Value }) => Value === Number(record.getValue('status')))
-    return <Map.Ui.Marker.Pin {...props} color={isSelected ? '#0078d4' : status?.Color} />
+    return <Map.Ui.Marker {...props} colors={{ background: isSelected ? '#0078d4' : status?.Color }} />
 }
 
 const OfficePopup = () => {
@@ -91,7 +90,7 @@ const OfficePopup = () => {
 }
 
 const COMPONENTS: React.ComponentProps<typeof Map.GoogleMaps.Root>['components'] = {
-    marker: { pin: { onRenderPin: props => <OfficePin {...props} /> }, popup: { onRender: () => <OfficePopup /> } },
+    marker: { onRender: props => <OfficePin {...props} />, popup: { onRender: () => <OfficePopup /> } },
 }
 
 /** Where the map looks, live from `onViewChanged`. */
@@ -120,7 +119,7 @@ const showOpenedOnMap = (grid: IGrid) => {
     })
 }
 
-const OfficesOnMap = (props: { apiKey: string }) => {
+const GridExample = (props: { apiKey: string }) => {
     const [map, setMap] = React.useState<IMap>()
     const [mapId, setMapId] = React.useState<string>()
     const [savedView, setSavedView] = React.useState<IMapView>()
@@ -153,13 +152,3 @@ const OfficesOnMap = (props: { apiKey: string }) => {
         </DatasetControl.Body>
     </DatasetControl.Root>
 }
-
-/** Everything the map can do, on Google Maps. */
-export const GoogleFullMap = () => <ApiKeyGate label='Google Maps API key'>
-    {apiKey => <div style={{ display: 'grid', gap: 32 }}>
-        <OfficesOnMap apiKey={apiKey} />
-        <MapSection title='Without pins: a default view of Prague' onLoad={loadNoOffices}>
-            <Map.GoogleMaps.Root apiKey={apiKey} onLoad={loadPinsOrPrague} height='320px' />
-        </MapSection>
-    </div>}
-</ApiKeyGate>
