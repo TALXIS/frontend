@@ -62,7 +62,6 @@ export class MapRuntime extends Runtime<IMapModuleMap, IMap> implements IMap {
     private _viewport: Viewport;
     private _fieldMapping?: IMapFieldMapping;
     private _defaultView?: IMapViewRequest;
-    private _pointsByRecord = new WeakMap<IRecord, IPoint>();
     private _recordPoints = new Map<IRecord, IPoint>();
     private _points: IPoint[] = [];
     private _removers: (() => void)[] = [];
@@ -95,18 +94,7 @@ export class MapRuntime extends Runtime<IMapModuleMap, IMap> implements IMap {
     }
 
     public getPoint(record: IRecord): IPoint | undefined {
-        const coordinates = this._readCoordinates(record);
-        if (!coordinates) {
-            return undefined;
-        }
-        const id = record.getRecordId();
-        const current = this._pointsByRecord.get(record);
-        if (current?.id === id && current.latitude === coordinates.latitude && current.longitude === coordinates.longitude) {
-            return current;
-        }
-        const point: IPoint = { id, ...coordinates, getRecord: () => record };
-        this._pointsByRecord.set(record, point);
-        return point;
+        return this._recordPoints.get(record) ?? this._createPoint(record);
     }
 
     public getPoints(): IPoint[] {
@@ -168,6 +156,11 @@ export class MapRuntime extends Runtime<IMapModuleMap, IMap> implements IMap {
         this.services.destroy();
     }
 
+    private _createPoint(record: IRecord): IPoint | undefined {
+        const coordinates = this._readCoordinates(record);
+        return coordinates && { id: record.getRecordId(), ...coordinates, getRecord: () => record };
+    }
+
     private _readCoordinates(record: IRecord): ICoordinates | undefined {
         if (!this._fieldMapping) {
             return undefined;
@@ -186,8 +179,7 @@ export class MapRuntime extends Runtime<IMapModuleMap, IMap> implements IMap {
     private _getPointsToDraw(): IPoint[] {
         const recordPoints = new Map<IRecord, IPoint>();
         for (const record of this._provider.getRecords()) {
-            //reading every position again would slow down each move of the map
-            const point = this._recordPoints.get(record) ?? this.getPoint(record);
+            const point = this.getPoint(record);
             if (point) {
                 recordPoints.set(record, point);
             }
@@ -209,7 +201,9 @@ export class MapRuntime extends Runtime<IMapModuleMap, IMap> implements IMap {
     };
 
     private _onRecordChanged = (record: IRecord): void => {
-        if (this.getPoint(record) !== this._recordPoints.get(record)) {
+        const current = this._recordPoints.get(record);
+        const changed = this._createPoint(record);
+        if (current?.id !== changed?.id || current?.latitude !== changed?.latitude || current?.longitude !== changed?.longitude) {
             this._recordPoints.delete(record);
             this.refreshPoints();
         }
