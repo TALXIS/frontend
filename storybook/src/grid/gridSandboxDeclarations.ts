@@ -4039,7 +4039,10 @@ interface IFitRowProps {
     /** Added to the row's box. */
     className?: string;
     /** Replacements for the row's slots. */
-    components?: { onRender?: (props: React.HTMLAttributes<HTMLDivElement> & React.RefAttributes<HTMLDivElement>) => JSX.Element | null };
+    components?: {
+        /** You MUST spread the props onto the row's box: they carry the \`ref\` the row measures. */
+        onRender?: (props: React.HTMLAttributes<HTMLDivElement> & React.RefAttributes<HTMLDivElement>) => JSX.Element | null;
+    };
 }
 /** Keeps its parts on one line as long as it can: they shrink, then turn compact, then wrap. */
 declare const FitRow: {

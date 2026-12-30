@@ -1,5 +1,4 @@
 import { ComponentProps, useMemo } from "react";
-import { WrapCompactProvider } from "@ui";
 import { DatasetControl } from "@controls/dataset-control";
 import { css } from "@fluentui/react";
 import { ISelectorFrameComponents, SelectorFrameComponents } from "./components";
@@ -22,7 +21,7 @@ export const SelectorFrame = (props: ISelectorFrameProps) => {
     const components = { ...SelectorFrameComponents, ...props.components };
     const styles = useMemo(() => getSelectorFrameStyles(), []);
     const parts = useMemo((): ISelectorFrameParts => ({
-        header: { onRender: headerProps => <WrapCompactProvider {...headerProps} className={css(headerProps.className, styles.header)} /> },
+        header: { onRender: headerProps => <div {...headerProps} className={css(headerProps.className, styles.header)} /> },
         quickFind: { onRender: quickFindProps => <DatasetControl.Ui.QuickFind.Box {...quickFindProps} className={css(quickFindProps.className, styles.quickFind)} /> },
     }), [styles]);
 

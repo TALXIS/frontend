@@ -1,9 +1,9 @@
-/** What the box of a fit row is handed; without its `ref` the row never turns compact. */
+/** What the box of a fit row is handed. */
 export interface IFitRowRenderProps extends React.HTMLAttributes<HTMLDivElement>, React.RefAttributes<HTMLDivElement> { }
 
 /** The replaceable pieces of a fit row. */
 export interface IFitRowComponents {
-    /** The box of the row. */
+    /** You MUST spread the props onto the row's box: they carry the `ref` the row measures. */
     onRender: (props: IFitRowRenderProps) => JSX.Element | null;
 }
 
