@@ -4,4 +4,4 @@ export type { IFitRowComponents } from './components';
 export type { IFitRowStartProps, IFitRowStartComponents } from './start';
 export type { IFitRowEndProps, IFitRowEndComponents } from './end';
 export { useOptionalFitRow } from './context';
-export type { IFitRow, IFitRowRegion } from './context';
+export type { IFitRow } from './context';

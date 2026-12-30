@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { getClassNames } from "@core";
-import { RegionContext } from "../context";
+import { RegionContext } from "../../region/context";
 import { FitRowItems } from "../item";
 import { FitRowStartComponents, IFitRowStartComponents } from "./components";
 import { getFitRowStartStyles } from "./styles";

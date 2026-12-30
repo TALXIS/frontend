@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { getClassNames, useEventEmitter, useLatest, useRerender } from "@core";
 import { ErrorMessageBar } from "@ui/error-message-bar";
-import { useOptionalFitRow } from "@ui/layout";
+import { useOptionalFitRow, useOptionalRegion } from "@ui/layout";
 import { IUiCommand } from "@ui/slots";
 import { ILoadingBoundaryComponents } from "@ui/loading-boundary";
 import { IRuntimeHostComponents, IRuntimeMountErrorComponents, RuntimeHost, useRuntime } from "@controls/runtime-host";
@@ -23,7 +23,7 @@ export interface IRibbonComponents extends Partial<Omit<IRuntimeHostComponents, 
 export interface IRibbonProps {
     /** Called on init and on every `reload()`, and may return the commands directly; the ones `hooks.commands` adds follow. */
     onLoad?: (ribbon: IRibbon) => IRibbonCommand[] | Promise<IRibbonCommand[]>;
-    /** Which side the commands are drawn against; defaults to the side of the fit row it is in, or `'start'`. */
+    /** Which side the commands are drawn against; defaults to the side it is in, or `'start'`. */
     align?: 'start' | 'end';
     /** Put on the ribbon's box. */
     className?: string;
@@ -40,8 +40,9 @@ export interface IRibbonProps {
 /** A command bar of the commands `onLoad` returns: actions run when clicked, menus open. */
 export const RibbonRoot = (props: IRibbonProps) => {
     const propsRef = useLatest(props);
-    const row = useOptionalFitRow();
-    const align = props.align ?? row?.region;
+    const isInFitRow = !!useOptionalFitRow();
+    const region = useOptionalRegion();
+    const align = props.align ?? region;
     const styles = useMemo(() => getRibbonStyles(), []);
     const createRuntime = () => new RibbonRuntime({ onLoad: propsRef.current.onLoad && (ribbon => propsRef.current.onLoad!(ribbon)) });
 
@@ -54,7 +55,7 @@ export const RibbonRoot = (props: IRibbonProps) => {
         ...props.components?.mountError,
     };
 
-    return <RuntimeHost.Root<RibbonRuntime> createRuntime={createRuntime} onSetup={ribbon => propsRef.current.onSetup?.(ribbon)} onReady={ribbon => propsRef.current.onReady?.(ribbon)} className={getClassNames([row && styles.fitRowRibbon, props.className])} components={{ container, mountError, placeholder, loadingOverlay, executeError }}>
+    return <RuntimeHost.Root<RibbonRuntime> createRuntime={createRuntime} onSetup={ribbon => propsRef.current.onSetup?.(ribbon)} onReady={ribbon => propsRef.current.onReady?.(ribbon)} className={getClassNames([isInFitRow ? styles.fitRowRibbon : undefined, props.className])} components={{ container, mountError, placeholder, loadingOverlay, executeError }}>
         <RibbonMount {...props} align={align} />
     </RuntimeHost.Root>;
 };
