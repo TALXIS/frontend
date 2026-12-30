@@ -1,13 +1,10 @@
 import React from 'react'
-import { ActionButton, Checkbox, DefaultButton, Dropdown, Icon, IconButton, ITheme, Link, mergeStyleSets, MessageBar, MessageBarButton, MessageBarType, PrimaryButton, Text, TextField } from '@fluentui/react'
-import { Card, Flex, useTheme } from '@talxis/frontend'
+import { ActionButton, Checkbox, DefaultButton, Dropdown, Icon, ITheme, Link, mergeStyleSets, MessageBar, MessageBarButton, MessageBarType, PanelType, PrimaryButton, Text, TextField } from '@fluentui/react'
+import { Card, Flex, Panel, useTheme } from '@talxis/frontend'
 import type { IGridExampleFile } from '../grid/GridLivePreview'
 import { AI_KNOWLEDGE_TOPICS, applyAiFiles, createAiHandoffPrompt, getAiKnowledgeSize, getAiKnowledgeTitle, getDefaultAiKnowledge, getRequestedAiKnowledge, guessFileName, IAiKnowledgeTopic, parseAiReply } from './aiPrompt'
 
 const getStyles = (theme: ITheme) => mergeStyleSets({
-    icon: {
-        color: theme.palette.themePrimary,
-    },
     knowledgeList: {
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))',
@@ -134,7 +131,8 @@ export interface IAiAssistantPanelProps {
     suggestions?: string[]
     /** The reference files of the page, read before the others. */
     knowledge?: IAiKnowledgeTopic[]
-    onClose?: () => void
+    isOpen: boolean
+    onClose: () => void
 }
 
 const renderInline = (text: string) => text.split(/(`[^`]+`)/).map((part, index) => part.startsWith('`') && part.endsWith('`')
@@ -177,15 +175,15 @@ export const AiAssistantPanel = (props: IAiAssistantPanelProps) => {
     const [isKnowledgeOpen, setIsKnowledgeOpen] = React.useState(false)
     const filesRef = React.useRef(props.files)
     filesRef.current = props.files
-    const conversationRef = React.useRef<HTMLDivElement>(null)
+    const conversationEndRef = React.useRef<HTMLDivElement>(null)
     const lastTurn = turns[turns.length - 1]
     //the reader's chat has the rules and knowledge once it has answered
     const isNewChat = !turns.some(turn => turn.status === 'done' && turn.prompt)
     const showsFixOffer = !!props.previewError && !!lastTurn?.filesBefore && !lastTurn.isUndone
 
-    React.useEffect(() => {
-        conversationRef.current?.scrollTo({ top: conversationRef.current.scrollHeight })
-    }, [turns])
+    const showLastTurn = () => conversationEndRef.current?.scrollIntoView({ block: 'nearest' })
+
+    React.useEffect(showLastTurn, [turns])
 
     const updateLastTurn = (changes: Partial<ITurn>) => setTurns(current => current.map((turn, index) => index === current.length - 1 ? { ...turn, ...changes } : turn))
 
@@ -370,7 +368,7 @@ export const AiAssistantPanel = (props: IAiAssistantPanelProps) => {
 
     const renderKnowledge = () => {
         const size = knowledge.reduce((total, topic) => total + getAiKnowledgeSize(topic), 0)
-        return <Card.Ui.Footer>
+        return <Flex.Column>
             <Flex.Row align='center' justify='space-between' gap={8}>
                 <Text>Teaches {knowledge.length} of {AI_KNOWLEDGE_TOPICS.length} parts, {describeSize(size)}</Text>
                 <ActionButton
@@ -391,7 +389,7 @@ export const AiAssistantPanel = (props: IAiAssistantPanelProps) => {
                     <ActionButton text='For this request' onClick={() => setPickedKnowledge(undefined)} />
                 </Flex.Row>
             </>}
-        </Card.Ui.Footer>
+        </Flex.Column>
     }
 
     const renderTurn = (turn: ITurn, index: number) => {
@@ -414,50 +412,55 @@ export const AiAssistantPanel = (props: IAiAssistantPanelProps) => {
         </React.Fragment>
     }
 
-    return <Card.Root height='100%'>
-        <Card.Header>
-            <Card.Header.Start>
-                <Icon iconName='Lightbulb' className={styles.icon} />
-                <Card.Title>Ask AI</Card.Title>
-            </Card.Header.Start>
-            <Card.Header.End>
-                {turns.length > 0 && <IconButton iconProps={{ iconName: 'Broom' }} title='Start a new conversation' onClick={() => setTurns([])} />}
-                {props.onClose && <IconButton iconProps={{ iconName: 'ChromeClose' }} title='Close' onClick={props.onClose} />}
-            </Card.Header.End>
-        </Card.Header>
-        <Card.Body components={{ onRender: bodyProps => <div {...bodyProps} ref={conversationRef} /> }}>
-            <Flex.Column gap={12}>
-                {turns.length === 0 && <>
-                    <Text>Say what you want. You get a prompt for any AI chat; paste its reply here and it runs.</Text>
-                    {(props.suggestions?.length ?? 0) > 0 && <Flex.Column gap={4} align='start'>
-                        {props.suggestions!.map(suggestion => <ActionButton key={suggestion} className={styles.suggestion} iconProps={{ iconName: 'Lightbulb' }} text={suggestion} onClick={() => send(suggestion)} />)}
-                    </Flex.Column>}
-                </>}
-                {turns.map(renderTurn)}
-                {pending && renderPending(pending)}
-                {showsFixOffer && <MessageBar messageBarType={MessageBarType.warning} isMultiline actions={<MessageBarButton onClick={() => send('The preview fails. Fix it.')}>Fix it</MessageBarButton>}>
-                    The preview fails: {props.previewError}
-                </MessageBar>}
-            </Flex.Column>
-        </Card.Body>
+    const renderFooter = () => <Flex.Column gap={8} className={styles.composer}>
         {renderKnowledge()}
-        <Card.Ui.Footer>
-            <Flex.Column gap={8} className={styles.composer}>
-                <TextField
-                    multiline
-                    autoAdjustHeight
-                    rows={3}
-                    resizable={false}
-                    value={draft}
-                    placeholder='Describe what you want, or paste an AI reply'
-                    onChange={(_event, value) => setDraft(value ?? '')}
-                    onPaste={onComposerPaste}
-                    onKeyDown={onKeyDown} />
-                <Flex.Row align='center' justify='space-between' gap={8}>
-                    <Flex.Shrink><Text variant='small'>Enter sends, Shift+Enter adds a line</Text></Flex.Shrink>
-                    <PrimaryButton iconProps={{ iconName: 'Copy' }} text='Get prompt' disabled={!draft.trim()} onClick={() => send(draft)} />
-                </Flex.Row>
-            </Flex.Column>
-        </Card.Ui.Footer>
-    </Card.Root>
+        <TextField
+            multiline
+            autoAdjustHeight
+            rows={3}
+            resizable={false}
+            value={draft}
+            placeholder='Describe what you want, or paste an AI reply'
+            onChange={(_event, value) => setDraft(value ?? '')}
+            onPaste={onComposerPaste}
+            onKeyDown={onKeyDown} />
+        <Flex.Row align='center' justify='space-between' gap={8}>
+            <Flex.Shrink><Text variant='small'>Enter sends, Shift+Enter adds a line</Text></Flex.Shrink>
+            <PrimaryButton iconProps={{ iconName: 'Copy' }} text='Get prompt' disabled={!draft.trim()} onClick={() => send(draft)} />
+        </Flex.Row>
+    </Flex.Column>
+
+    return <Panel
+        isOpen={props.isOpen}
+        isBlocking={false}
+        isFooterAtBottom
+        type={PanelType.custom}
+        customWidth='min(420px, 100vw)'
+        headerText='Ask AI'
+        closeButtonAriaLabel='Close'
+        focusTrapZoneProps={{ disableFirstFocus: true }}
+        popupProps={{ enableAriaHiddenSiblings: false }}
+        //without a handler, a click on the example closes the panel
+        onOuterClick={() => undefined}
+        onOpened={showLastTurn}
+        onDismiss={props.onClose}
+        onRenderFooterContent={renderFooter}>
+        <Flex.Column gap={12}>
+            {turns.length > 0 && <Flex.Row justify='end'>
+                <ActionButton iconProps={{ iconName: 'Broom' }} text='Start a new conversation' onClick={() => setTurns([])} />
+            </Flex.Row>}
+            {turns.length === 0 && <>
+                <Text>Say what you want. You get a prompt for any AI chat; paste its reply here and it runs.</Text>
+                {(props.suggestions?.length ?? 0) > 0 && <Flex.Column gap={4} align='start'>
+                    {props.suggestions!.map(suggestion => <ActionButton key={suggestion} className={styles.suggestion} iconProps={{ iconName: 'Lightbulb' }} text={suggestion} onClick={() => send(suggestion)} />)}
+                </Flex.Column>}
+            </>}
+            {turns.map(renderTurn)}
+            {pending && renderPending(pending)}
+            {showsFixOffer && <MessageBar messageBarType={MessageBarType.warning} isMultiline actions={<MessageBarButton onClick={() => send('The preview fails. Fix it.')}>Fix it</MessageBarButton>}>
+                The preview fails: {props.previewError}
+            </MessageBar>}
+            <div ref={conversationEndRef} />
+        </Flex.Column>
+    </Panel>
 }

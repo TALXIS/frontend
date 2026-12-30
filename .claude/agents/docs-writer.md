@@ -96,8 +96,8 @@ The Storybook is the library's first consumer: its pages, panels and examples ar
 | Need | Use |
 |---|---|
 | A page | `Page` (`width`: `narrow`, `wide` or `full`), `PageHeader`, then a `PageSection` per part |
-| A card, tile, panel or framed box | `Card`: `Root`, `Header`, `Title`, `Body`, `Footer` |
-| A bar inside a panel, beside the card's own | `Card.Ui.Header`, `Card.Ui.Footer` with a `Flex` inside |
+| A card, tile or framed box | `Card`: `Root`, `Header`, `Title`, `Body`, `Footer` |
+| Anything that opens at the side of the window | `Panel`, never a `Card` or a fixed `div`; `isBlocking={false}` when the page stays in use |
 | Parts side by side or stacked | `Flex`, as "Layout" in `CLAUDE.md` says |
 | A toolbar whose buttons lose their labels | `FitRow`, with `useCompact()` in the button |
 | A box Fluent or another library draws | `getFlexStyles`, `getFlexFillStyles` |

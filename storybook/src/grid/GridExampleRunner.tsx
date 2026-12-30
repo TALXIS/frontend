@@ -15,6 +15,12 @@ const getStyles = (theme: ITheme) => mergeStyleSets({
     root: {
         scrollMarginTop: 8,
     },
+    besideAssistant: {
+        '@media (min-width: 1100px)': {
+            //the width of the assistant's panel
+            marginRight: 420,
+        },
+    },
     toolbar: {
         borderBottom: `1px solid ${theme.semanticColors.bodyDivider}`,
         marginBottom: 12,
@@ -24,30 +30,6 @@ const getStyles = (theme: ITheme) => mergeStyleSets({
     },
     play: {
         borderRadius: 16,
-    },
-    drawer: {
-        position: 'fixed',
-        top: 0,
-        right: 0,
-        bottom: 0,
-        zIndex: 1000,
-        width: 'min(440px, 100vw)',
-        padding: 8,
-        boxSizing: 'border-box',
-        boxShadow: theme.effects.elevation64,
-        background: theme.semanticColors.bodyBackground,
-    },
-    dock: {
-        '@media (min-width: 1100px)': {
-            position: 'sticky',
-            top: 16,
-            zIndex: 'auto',
-            width: 400,
-            flexShrink: 0,
-            height: 'min(760px, calc(100vh - 32px))',
-            padding: 0,
-            boxShadow: 'none',
-        },
     },
     error: {
         display: 'block',
@@ -86,7 +68,7 @@ export interface IExampleAssistant {
     suggestions?: string[]
     /** The reference files of the page, read before the others. */
     knowledge?: IAiKnowledgeTopic[]
-    /** Keeps the panel open beside the example where there is room, instead of over it. */
+    /** Opens the panel with the page and makes room for it, where there is any. */
     isDocked?: boolean
 }
 
@@ -252,44 +234,42 @@ export const GridExampleRunner = (props: IGridExampleRunnerProps) => {
         }
     }
 
-    return <Flex.Row ref={rootRef} gap={20} className={styles.root}>
-        <Flex.Column fill>
-            <FitRow.Root className={styles.toolbar}>
-                <FitRow.Start>
-                    <Pivot headersOnly selectedKey={tab} onLinkClick={item => selectTab(item?.props.itemKey as IRunnerTab)}>
-                        {tabs.includes('preview') && <PivotItem itemKey='preview' headerText='Preview' itemIcon='View' />}
-                        {tabs.includes('code') && <PivotItem itemKey='code' headerText='Code' itemIcon='Code' />}
-                        {tabs.includes('data') && <PivotItem itemKey='data' headerText='Data' itemIcon='Database' />}
-                    </Pivot>
-                </FitRow.Start>
-                <FitRow.End>
-                    {demoSteps.length > 0 && <PrimaryButton
-                        className={styles.play}
-                        iconProps={{ iconName: isPlaying ? 'Stop' : 'Play' }}
-                        text={isPlaying ? 'Stop' : hasPlayed ? 'Play again' : 'Play demo'}
-                        title={isEdited ? 'Puts the example back as it was, then plays it' : 'Watch the example being used'}
-                        onClick={() => isPlaying ? stopDemo() : play()} />}
-                    {props.assistant && <ToolbarButton iconProps={{ iconName: 'Lightbulb' }} text='Ask AI' title='Describe a change and let an AI chat write it' checked={isAssistantOpen} onClick={() => setIsAssistantOpen(open => !open)} />}
-                    {isEdited && <Text variant='small'>Edited</Text>}
-                    <ToolbarButton iconProps={{ iconName: 'Undo' }} text='Reset' title="Restore the example's code and data" onClick={reset} />
-                    <ToolbarButton iconProps={{ iconName: isCopied ? 'CheckMark' : 'Copy' }} text={isCopied ? 'Copied' : files.length > 1 ? 'Copy file' : 'Copy code'} onClick={copy} />
-                </FitRow.End>
-            </FitRow.Root>
-            {renderTab()}
-            {isPlaying && demoFrame && <DemoCursor frame={demoFrame} />}
-            {tab === 'preview' && props.demo?.highlights && <DemoHighlights root={previewElement} highlights={props.demo.highlights} hidden={!isPlaying} />}
-            {tab !== 'preview' && syntaxError && <Text variant='small' className={styles.error}>{syntaxError}</Text>}
-            {tab !== 'preview' && !syntaxError && previewError && <Text variant='small' className={styles.error}>The last preview failed: {previewError}</Text>}
-        </Flex.Column>
-        {/* hidden rather than unmounted, so closing keeps the conversation */}
-        {props.assistant && <div className={`${styles.drawer} ${props.assistant.isDocked ? styles.dock : ''}`} hidden={!isAssistantOpen} role='complementary' aria-label='AI assistant'>
-            <AiAssistantPanel
-                files={files}
-                onFilesChange={replaceFiles}
-                previewError={previewError}
-                suggestions={props.assistant.suggestions}
-                knowledge={props.assistant.knowledge}
-                onClose={() => setIsAssistantOpen(false)} />
-        </div>}
-    </Flex.Row>
+    const isBesideAssistant = !!props.assistant?.isDocked && isAssistantOpen
+
+    return <Flex.Column ref={rootRef} className={`${styles.root} ${isBesideAssistant ? styles.besideAssistant : ''}`}>
+        <FitRow.Root className={styles.toolbar}>
+            <FitRow.Start>
+                <Pivot headersOnly selectedKey={tab} onLinkClick={item => selectTab(item?.props.itemKey as IRunnerTab)}>
+                    {tabs.includes('preview') && <PivotItem itemKey='preview' headerText='Preview' itemIcon='View' />}
+                    {tabs.includes('code') && <PivotItem itemKey='code' headerText='Code' itemIcon='Code' />}
+                    {tabs.includes('data') && <PivotItem itemKey='data' headerText='Data' itemIcon='Database' />}
+                </Pivot>
+            </FitRow.Start>
+            <FitRow.End>
+                {demoSteps.length > 0 && <PrimaryButton
+                    className={styles.play}
+                    iconProps={{ iconName: isPlaying ? 'Stop' : 'Play' }}
+                    text={isPlaying ? 'Stop' : hasPlayed ? 'Play again' : 'Play demo'}
+                    title={isEdited ? 'Puts the example back as it was, then plays it' : 'Watch the example being used'}
+                    onClick={() => isPlaying ? stopDemo() : play()} />}
+                {props.assistant && <ToolbarButton iconProps={{ iconName: 'Lightbulb' }} text='Ask AI' title='Describe a change and let an AI chat write it' checked={isAssistantOpen} onClick={() => setIsAssistantOpen(open => !open)} />}
+                {isEdited && <Text variant='small'>Edited</Text>}
+                <ToolbarButton iconProps={{ iconName: 'Undo' }} text='Reset' title="Restore the example's code and data" onClick={reset} />
+                <ToolbarButton iconProps={{ iconName: isCopied ? 'CheckMark' : 'Copy' }} text={isCopied ? 'Copied' : files.length > 1 ? 'Copy file' : 'Copy code'} onClick={copy} />
+            </FitRow.End>
+        </FitRow.Root>
+        {renderTab()}
+        {isPlaying && demoFrame && <DemoCursor frame={demoFrame} />}
+        {tab === 'preview' && props.demo?.highlights && <DemoHighlights root={previewElement} highlights={props.demo.highlights} hidden={!isPlaying} />}
+        {tab !== 'preview' && syntaxError && <Text variant='small' className={styles.error}>{syntaxError}</Text>}
+        {tab !== 'preview' && !syntaxError && previewError && <Text variant='small' className={styles.error}>The last preview failed: {previewError}</Text>}
+        {props.assistant && <AiAssistantPanel
+            files={files}
+            onFilesChange={replaceFiles}
+            previewError={previewError}
+            suggestions={props.assistant.suggestions}
+            knowledge={props.assistant.knowledge}
+            isOpen={isAssistantOpen}
+            onClose={() => setIsAssistantOpen(false)} />}
+    </Flex.Column>
 }
