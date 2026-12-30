@@ -2,6 +2,7 @@ import React from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ConfigurableCard, type IConfigurableCardProps } from '../../../card/dev/ConfigurableCard'
 import { CardExamples } from '../../../card/dev/CardExamples'
+import { CardImages } from '../../../card/dev/CardImages'
 import { CardSizes } from '../../../card/dev/CardSizes'
 
 const meta = {
@@ -63,4 +64,12 @@ export const Sizes: Story = {
         controls: { disable: true },
     },
     render: () => <CardSizes />,
+}
+
+/** A picture in the body, and edge to edge. */
+export const Images: Story = {
+    parameters: {
+        controls: { disable: true },
+    },
+    render: () => <CardImages />,
 }

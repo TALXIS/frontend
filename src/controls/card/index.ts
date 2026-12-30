@@ -10,5 +10,6 @@ export type { ICardHeaderProps } from './adapters/header';
 export type { ICardHeaderComponents, ICardHeaderPartsComponents } from './ui/header';
 export type { ICardTitleProps, ICardTitleComponents } from './ui/title';
 export type { ICardBodyProps, ICardBodyComponents } from './ui/body';
+export type { ICardImageProps, ICardImageComponents } from './ui/image';
 export type { ICardFooterProps } from './adapters/footer';
 export type { ICardFooterComponents } from './ui/footer';
