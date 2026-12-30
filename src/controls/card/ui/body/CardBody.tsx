@@ -1,7 +1,9 @@
-import { ReactNode } from "react";
+import { ReactNode, useMemo } from "react";
+import { getClassNames } from "@core";
 import { Flex } from "@ui";
 import { useOptionalCardContext } from "../context";
 import { ICardBodyComponents, CardBodyComponents } from "./components";
+import { getCardBodyStyles } from "./styles";
 
 export interface ICardBodyProps {
     children?: ReactNode;
@@ -14,5 +16,6 @@ export interface ICardBodyProps {
 export const CardBody = (props: ICardBodyProps) => {
     const components = { ...CardBodyComponents, ...props.components };
     const card = useOptionalCardContext();
-    return <Flex.Fill padding={16} overflow='auto' onScroll={event => card?.onBodyScrolledChanged(event.currentTarget.scrollTop > 0)} className={props.className} components={{ onRender: components.onRender }}>{props.children}</Flex.Fill>;
+    const styles = useMemo(() => getCardBodyStyles(), []);
+    return <Flex.Fill padding={16} overflow='auto' onScroll={event => card?.onBodyScrolledChanged(event.currentTarget.scrollTop > 0)} className={getClassNames([styles.cardBody, props.className])} components={{ onRender: components.onRender }}>{props.children}</Flex.Fill>;
 };
