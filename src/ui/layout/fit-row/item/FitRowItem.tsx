@@ -4,7 +4,7 @@ import { useCompactItem } from "../../WrapCompactContext";
 import { IsolatedItemContext, ItemContext } from "../context";
 import { getFitRowItemStyles } from "./styles";
 
-/** The box around one child of a region, which hides while another part has the row to itself. */
+/** One part of a `FitRow`, hidden while another part has the row to itself. */
 export const FitRowItem = (props: { children?: React.ReactNode }) => {
     const styles = useMemo(() => getFitRowItemStyles(), []);
     const ref = useRef<HTMLDivElement>(null);

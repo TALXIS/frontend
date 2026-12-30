@@ -1,2 +1,2 @@
-export * from './FitRowEnd';
+export * from './RegionEnd';
 export * from './components';

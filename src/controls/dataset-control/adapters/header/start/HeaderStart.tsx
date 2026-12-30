@@ -1,5 +1,5 @@
-import { IFitRowStartComponents } from "@ui";
 import { DatasetControlUi } from "../../../ui";
+import { IRegionStartComponents } from "../../../ui/region";
 
 /** Props for `DatasetControl.Header.Start`. */
 export interface IHeaderStartProps {
@@ -8,7 +8,7 @@ export interface IHeaderStartProps {
     /** Added to the region's box. */
     className?: string;
     /** Replacements for the region's slots. */
-    components?: Partial<IFitRowStartComponents>;
+    components?: Partial<IRegionStartComponents>;
 }
 
 /** The header's left region, such as for the view switcher. */

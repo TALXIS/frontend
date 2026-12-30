@@ -4024,6 +4024,29 @@ declare const useCompactItem: () => void;
 declare const CompactContext: React.Context<boolean>;
 /** A box that draws everything inside it compact once its content wraps past one line. */
 declare const WrapCompactProvider: (props: React.HTMLAttributes<HTMLDivElement>) => JSX.Element;
+/** What a part inside a \`FitRow\` can ask of it. */
+interface IFitRow {
+    /** Hides everything in the row except the part calling it. */
+    showOnly: () => void;
+    /** Shows everything \`showOnly\` hid. */
+    showAll: () => void;
+}
+/** The fit row the component is inside of, or \`undefined\` outside one. */
+declare const useOptionalFitRow: () => IFitRow | undefined;
+interface IFitRowProps {
+    /** Only \`FitRow.Item\`s; anything else throws. */
+    children?: React.ReactNode;
+    /** Added to the row's box. */
+    className?: string;
+    /** Replacements for the row's slots. */
+    components?: { onRender?: (props: React.HTMLAttributes<HTMLDivElement> & React.RefAttributes<HTMLDivElement>) => JSX.Element | null };
+}
+/** Keeps its parts on one line as long as it can: they shrink, then turn compact, then wrap. */
+declare const FitRow: {
+    Root: (props: IFitRowProps) => JSX.Element;
+    /** One part of a \`FitRow\`, hidden while another part has the row to itself. */
+    Item: (props: { children?: React.ReactNode }) => JSX.Element;
+};
 /** A box that draws everything inside it compact while it is at most maxCompactWidth pixels wide (479 by default). */
 declare const BreakpointCompactProvider: (props: React.HTMLAttributes<HTMLDivElement> & { maxCompactWidth?: number }) => JSX.Element;
 /** The header the component is inside of, or undefined outside one. */
@@ -12214,14 +12237,6 @@ interface ICardHeaderParts {
     End: (props: ICardHeaderEndProps) => JSX.Element | null;
 }
 
-/** A card header fitted to its width: its parts shrink, then turn compact, then wrap. */
-interface ICardResponsiveHeaderParts {
-    /** The parts drawn against the left, such as the title. */
-    Start: (props: ICardHeaderStartProps) => JSX.Element | null;
-    /** The parts drawn against the right, such as a ribbon or buttons. */
-    End: (props: ICardHeaderEndProps) => JSX.Element | null;
-}
-
 /** The row at the bottom; \`Footer.Start\` and \`Footer.End\` are its two sides. */
 interface ICardFooterParts {
     /** The start, such as a status or a hint. */
@@ -12230,28 +12245,16 @@ interface ICardFooterParts {
     End: (props: ITaskGanttTaskTooltipUiFooterEndProps) => JSX.Element | null;
 }
 
-/** A card footer fitted to its width: its parts shrink, then turn compact, then wrap. */
-interface ICardResponsiveFooterParts {
-    /** The parts drawn against the left, such as a status or a hint. */
-    Start: (props: ITaskGanttTaskTooltipUiFooterStartProps) => JSX.Element | null;
-    /** The parts drawn against the right, such as a ribbon or buttons. */
-    End: (props: ITaskGanttTaskTooltipUiFooterEndProps) => JSX.Element | null;
-}
-
 /** A box with the look of a form section, composed of \`Card.Header\`, \`Card.Body\` and \`Card.Footer\`. */
 interface ICardParts {
     /** The row at the top; \`Header.Start\` and \`Header.End\` are its two sides. */
     Header: ((props: ICardHeaderProps) => JSX.Element | null) & ICardHeaderParts;
-    /** A card header fitted to its width: its parts shrink, then turn compact, then wrap. */
-    ResponsiveHeader: ((props: ICardHeaderProps) => JSX.Element | null) & ICardResponsiveHeaderParts;
     /** The card's title. */
     Title: (props: ICardTitleProps) => JSX.Element | null;
     /** The card's content. */
     Body: (props: ICardBodyProps) => JSX.Element | null;
     /** The row at the bottom; \`Footer.Start\` and \`Footer.End\` are its two sides. */
     Footer: ((props: ICardFooterProps) => JSX.Element | null) & ICardFooterParts;
-    /** A card footer fitted to its width: its parts shrink, then turn compact, then wrap. */
-    ResponsiveFooter: ((props: ICardFooterProps) => JSX.Element | null) & ICardResponsiveFooterParts;
 }
 
 /** An error on one line with optional details and retry commands. */

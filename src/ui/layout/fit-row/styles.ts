@@ -13,8 +13,4 @@ export const getFitRowStyles = () => mergeStyleSets({
         alignItems: 'center',
         gap: 8,
     },
-    //draws no box of its own, so its parent is the box a slot drew
-    content: {
-        display: 'contents',
-    },
 });

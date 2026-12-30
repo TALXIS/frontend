@@ -1,7 +1,6 @@
 import { ReactNode, useMemo } from "react";
 import { getClassNames } from "@core";
 import { useTheme } from "@theme";
-import { useOptionalFitRow } from "../../../../layout";
 import { ICardTitleComponents, CardTitleComponents } from "./components";
 import { getCardTitleStyles } from "./styles";
 
@@ -19,8 +18,7 @@ export interface ICardTitleProps {
 export const CardTitle = (props: ICardTitleProps) => {
     const components = { ...CardTitleComponents, ...props.components };
     const theme = useTheme();
-    const isInFitRow = !!useOptionalFitRow();
-    const styles = useMemo(() => getCardTitleStyles(theme, !!props.nowrap, isInFitRow), [theme, props.nowrap, isInFitRow]);
+    const styles = useMemo(() => getCardTitleStyles(theme, !!props.nowrap), [theme, props.nowrap]);
     return components.onRender({
         className: getClassNames([styles.cardTitle, props.className]),
         title: typeof props.children === 'string' ? props.children : undefined,
