@@ -13,6 +13,9 @@ const EXAMPLES = [
     { title: 'A recipe', name: 'Recipe', hint: 'The picture, the title and the tabs stay, only the list scrolls.' },
     { title: 'A parcel', name: 'Parcel', hint: 'A ribbon in the header, which folds into a menu when it gets narrow.' },
     { title: 'A boarding pass', name: 'BoardingPass', hint: 'A part of its own instead of a footer, with a line to tear along.' },
+    { title: 'Orders', name: 'Orders', hint: 'A grid in a card with a height: only its rows scroll, the search and the footer stay.' },
+    { title: 'Shops', name: 'Shops', hint: 'A map edge to edge, directly in the card. Click a pin.' },
+    { title: 'A trip', name: 'Trips', hint: 'A grid and a map with the same records. Click a city and the map goes there.' },
     { title: 'A project', name: 'Project', hint: 'Tick the tasks: the progress and the tag follow.' },
 ].map(example => ({ ...example, code: SOURCES[`./examples/${example.name}.tsx`] }))
 
