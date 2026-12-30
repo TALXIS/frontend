@@ -1,5 +1,5 @@
 import { FitRow } from "@ui";
-import { toFitRowItems } from "@ui/layout/fit-row/toFitRowItems";
+import { toFitRowParts } from "@ui/layout/fit-row/toFitRowParts";
 import { CardUi } from "../../ui";
 import type { ICardHeaderProps as ICardHeaderUiProps } from "../../ui/header";
 
@@ -10,7 +10,7 @@ export interface ICardHeaderProps extends ICardHeaderUiProps {
 }
 
 const CardHeaderRoot = (props: ICardHeaderProps) => <CardUi.Header {...props}>
-    <FitRow.Root>{toFitRowItems(props.children)}</FitRow.Root>
+    <FitRow.Root>{toFitRowParts(props.children)}</FitRow.Root>
 </CardUi.Header>;
 
 /** The row at the top of the card, its start and end apart. */

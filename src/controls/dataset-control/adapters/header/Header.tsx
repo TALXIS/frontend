@@ -1,5 +1,5 @@
 import { FitRow } from "@ui";
-import { toFitRowItems } from "@ui/layout/fit-row/toFitRowItems";
+import { toFitRowParts } from "@ui/layout/fit-row/toFitRowParts";
 import { useDatasetControl } from "../root/context";
 import { DatasetControlUi } from "../../ui";
 import type { IHeaderComponents } from "../../ui/header";
@@ -17,7 +17,7 @@ export interface IHeaderProps {
 const HeaderRoot = (props: IHeaderProps) => {
     const runtime = useDatasetControl();
     return <DatasetControlUi.Header isPadded={runtime.getHeight() === '100%'} {...props}>
-        <FitRow.Root>{toFitRowItems(props.children)}</FitRow.Root>
+        <FitRow.Root>{toFitRowParts(props.children)}</FitRow.Root>
     </DatasetControlUi.Header>;
 };
 

@@ -1,5 +1,5 @@
 import { FitRow } from "@ui";
-import { toFitRowItems } from "@ui/layout/fit-row/toFitRowItems";
+import { toFitRowParts } from "@ui/layout/fit-row/toFitRowParts";
 import { DatasetControlUi } from "../../ui";
 import type { IFooterComponents } from "../../ui/footer";
 
@@ -14,7 +14,7 @@ export interface IFooterProps {
 }
 
 const FooterRoot = (props: IFooterProps) => <DatasetControlUi.Footer {...props}>
-    <FitRow.Root>{toFitRowItems(props.children)}</FitRow.Root>
+    <FitRow.Root>{toFitRowParts(props.children)}</FitRow.Root>
 </DatasetControlUi.Footer>;
 
 /** The row below the records, with `Start` and `End` regions for its parts. */
