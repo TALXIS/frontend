@@ -4090,6 +4090,8 @@ interface IFlexBoxBaseProps extends IFlexProps {
 interface IFlexRootProps extends IFlexBoxBaseProps {
     /** Stacks its children or puts them side by side; \`column\` when left out. */
     direction?: 'row' | 'column';
+    /** Such as \`300px\` or \`50%\`; left out, it takes its parent's space. */
+    width?: string;
     /** Such as \`400px\`, or \`auto\` for as tall as its content; left out, it takes its parent's space. */
     height?: string;
 }
@@ -10424,6 +10426,10 @@ interface IRuntimeHostUiContainerProps {
 interface ICardProps {
     /** A \`Card.Header\`, a \`Card.Body\` and a \`Card.Footer\`, in any combination. */
     children?: React.ReactNode;
+    /** Such as \`300px\` or \`50%\`; left out, a row makes it as wide as its content. */
+    width?: string;
+    /** Such as \`400px\` or \`100%\`, in which the body scrolls; left out, it grows with its children. */
+    height?: string;
     className?: string;
     /** Replacements for its slots. */
     components?: Partial<ICardComponents>;

@@ -9,9 +9,8 @@ export interface ICardBodyProps {
     components?: Partial<ICardBodyComponents>;
 }
 
-/** The card's content. */
+/** The card's content, which scrolls when the card is lower. */
 export const CardBody = (props: ICardBodyProps) => {
     const components = { ...CardBodyComponents, ...props.components };
-    //never lower than its content, which would run over the footer
-    return <Flex.Fill padding={16} minHeight='auto' className={props.className} components={{ onRender: components.onRender }}>{props.children}</Flex.Fill>;
+    return <Flex.Fill padding={16} overflow='auto' className={props.className} components={{ onRender: components.onRender }}>{props.children}</Flex.Fill>;
 };

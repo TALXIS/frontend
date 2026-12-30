@@ -1,5 +1,5 @@
 import { IRawStyle, mergeStyles } from "@fluentui/react";
-import { FLEX_FILL_BOX_CLASS, FLEX_FILL_CLASS, FLEX_KEEP_HEIGHT_CLASS, FLEX_SHRINK_CLASS } from "./constants";
+import { FLEX_FILL_BOX_CLASS, FLEX_FILL_CLASS, FLEX_KEEP_HEIGHT_CLASS, FLEX_KEEP_WIDTH_CLASS, FLEX_OWN_WIDTH_CLASS, FLEX_SHRINK_CLASS } from "./constants";
 import type { FlexAlign, FlexJustify, FlexOverflow } from "./interfaces";
 
 type Length = number | string;
@@ -36,13 +36,15 @@ export interface IFlexStylesParameters {
     justify?: FlexJustify;
     wrap?: boolean;
     fill?: boolean;
+    width?: string;
     height?: string;
     minWidth?: Length;
     minHeight?: Length;
     overflow?: FlexOverflow;
 }
 
-const getSizeStyles = ({ fill, height, minWidth, minHeight }: IFlexStylesParameters): IRawStyle => fill ? {
+const getSizeStyles = ({ fill, width, height, minWidth, minHeight }: IFlexStylesParameters): IRawStyle => fill ? {
+    width,
     //the percentage follows the content in a parent without a height, where 0 would collapse
     flex: '1 1 0%',
     //for a parent that is no flex box
@@ -50,9 +52,10 @@ const getSizeStyles = ({ fill, height, minWidth, minHeight }: IFlexStylesParamet
     minWidth: minWidth === undefined ? 0 : getMinWidth(minWidth),
     minHeight: minHeight ?? 0,
 } : {
+    width,
     height,
-    minWidth: minWidth === undefined ? undefined : getMinWidth(minWidth),
-    //lets a box with a percentage height shrink beside others
+    //lets a box with a percentage width or height shrink beside others
+    minWidth: minWidth === undefined ? (width && width !== 'auto' ? 0 : undefined) : getMinWidth(minWidth),
     minHeight: minHeight ?? (height && height !== 'auto' ? 0 : undefined),
 };
 
@@ -83,6 +86,12 @@ export const getFlexStyles = (parameters: IFlexStylesParameters): IRawStyle => {
             //in a row without a height, the percentage would keep it from stretching
             [`& > .${FLEX_FILL_BOX_CLASS}`]: {
                 height: 'auto',
+            },
+            [`& > .${FLEX_OWN_WIDTH_CLASS}`]: {
+                flex: '0 1 auto',
+            },
+            [`& > .${FLEX_KEEP_WIDTH_CLASS}`]: {
+                flexShrink: 0,
             },
         }),
         //otherwise its content would run over the parts after it

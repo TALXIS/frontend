@@ -2,6 +2,7 @@ import React from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ConfigurableCard, type IConfigurableCardProps } from '../../../card/dev/ConfigurableCard'
 import { CardExamples } from '../../../card/dev/CardExamples'
+import { CardSizes } from '../../../card/dev/CardSizes'
 
 const meta = {
     title: 'Dev/Card',
@@ -54,4 +55,12 @@ export const Examples: Story = {
         controls: { disable: true },
     },
     render: () => <CardExamples />,
+}
+
+/** What each `height` and `width` does, in a box of the same height. */
+export const Sizes: Story = {
+    parameters: {
+        controls: { disable: true },
+    },
+    render: () => <CardSizes />,
 }
