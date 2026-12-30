@@ -10,9 +10,11 @@ const getStyles = (theme: ITheme) => mergeStyleSets({
     },
     knowledgeList: {
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fill, minmax(190px, 1fr))',
+        gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))',
         gap: 8,
         padding: '6px 0',
+        maxHeight: 240,
+        overflowY: 'auto',
     },
     suggestion: {
         height: 'auto',
