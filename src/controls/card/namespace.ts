@@ -1,6 +1,6 @@
 export { CardRoot as Root } from './Card';
 export { CardHeader as Header } from './adapters/header';
-export { CardTitle as Title } from './adapters/title';
+export { CardTitle as Title } from './ui/title';
 export { CardBody as Body } from './ui/body';
 export { CardImage as Image } from './ui/image';
 export { CardFooter as Footer } from './adapters/footer';
