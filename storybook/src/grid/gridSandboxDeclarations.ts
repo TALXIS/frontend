@@ -4044,11 +4044,20 @@ interface IFitRowProps {
         onRender?: (props: React.HTMLAttributes<HTMLDivElement> & React.RefAttributes<HTMLDivElement>) => JSX.Element | null;
     };
 }
+interface IFitRowItemProps {
+    /** One part of the row. */
+    children?: React.ReactNode;
+    /** Replacements for the item's slots. */
+    components?: {
+        /** You MUST spread the props onto the item's box: they carry the \`ref\` that finds the part. */
+        onRender?: (props: React.HTMLAttributes<HTMLDivElement> & React.RefAttributes<HTMLDivElement>) => JSX.Element | null;
+    };
+}
 /** Keeps its parts on one line as long as it can: they shrink, then turn compact, then wrap. */
 declare const FitRow: {
     Root: (props: IFitRowProps) => JSX.Element;
     /** One part of a \`FitRow\`, hidden while another part has the row to itself. */
-    Item: (props: { children?: React.ReactNode }) => JSX.Element;
+    Item: (props: IFitRowItemProps) => JSX.Element;
 };
 /** A box that draws everything inside it compact while it is at most maxCompactWidth pixels wide (479 by default). */
 declare const BreakpointCompactProvider: (props: React.HTMLAttributes<HTMLDivElement> & { maxCompactWidth?: number }) => JSX.Element;
