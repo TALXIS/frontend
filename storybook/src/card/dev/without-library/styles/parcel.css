@@ -1,0 +1,92 @@
+.wl-parcel__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px calc(var(--pad) - 8px) 12px var(--pad);
+}
+
+.wl-parcel__header .wl-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wl-parcel__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 16px;
+}
+
+.wl-parcel__stops {
+  padding: 6px var(--pad) 4px;
+  transition: opacity 0.2s;
+}
+
+.wl-parcel__stops--refreshing {
+  opacity: 0.5;
+}
+
+.wl-parcel__stops li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  gap: 12px;
+  padding-bottom: 18px;
+}
+
+.wl-parcel__stops li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 24px;
+  bottom: 0;
+  left: 11px;
+  width: 2px;
+  background: var(--line);
+}
+
+.wl-parcel__stops li.wl-parcel__stop--done:has(+ .wl-parcel__stop--done)::before {
+  background: var(--accent);
+}
+
+.wl-parcel__marker {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  font-size: 11px;
+}
+
+.wl-parcel__stop--next .wl-parcel__marker {
+  border-color: var(--accent);
+}
+
+.wl-parcel__stop--done .wl-parcel__marker {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.wl-parcel__stops strong {
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.wl-parcel__stops li:not(.wl-parcel__stop--done) strong {
+  color: var(--muted);
+}
+
+.wl-parcel__time {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 24px;
+  white-space: nowrap;
+}

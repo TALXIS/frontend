@@ -1,0 +1,66 @@
+.wl-cabin__picture {
+  position: relative;
+}
+
+.wl-cabin__picture img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+
+.wl-cabin__heart {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #1b2430;
+  font-size: 17px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 22%);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.wl-cabin__heart:hover {
+  transform: scale(1.07);
+}
+
+.wl-cabin__heart[aria-pressed='true'] {
+  color: #d1344b;
+}
+
+.wl-cabin__rating {
+  flex: none;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.wl-cabin__rating i {
+  color: #d98a00;
+  font-size: 13px;
+}
+
+.wl-cabin__rating .wl-muted {
+  font-weight: 400;
+}
+
+.wl-cabin__place {
+  margin-bottom: 10px;
+  color: var(--muted);
+}
+
+.wl-cabin .wl-tags {
+  margin-top: 14px;
+}
+
+.wl-cabin__price {
+  font-size: 18px;
+  white-space: nowrap;
+}

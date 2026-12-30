@@ -1,0 +1,47 @@
+.wl-project .wl-header {
+  padding-bottom: 10px;
+}
+
+.wl-project__progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 var(--pad) 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.wl-project__progress .wl-progress {
+  flex: 1;
+}
+
+.wl-project__progress > span {
+  min-width: 38px;
+  text-align: right;
+}
+
+.wl-project__tasks {
+  padding-bottom: 8px;
+}
+
+.wl-project__people {
+  display: flex;
+}
+
+.wl-project__people .wl-avatar {
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--surface);
+}
+
+.wl-project__people li + li {
+  margin-left: -10px;
+}
+
+.wl-project__due {
+  white-space: nowrap;
+}
+
+.wl-project__due i {
+  margin-right: 4px;
+}

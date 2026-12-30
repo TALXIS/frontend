@@ -1,0 +1,85 @@
+.wl-recipe__picture {
+  flex: none;
+  width: 100%;
+  height: 112px;
+  object-fit: cover;
+}
+
+.wl-recipe__header {
+  flex: none;
+  padding: 14px var(--pad) 6px;
+}
+
+.wl-recipe__tabs {
+  display: flex;
+  flex: none;
+  gap: 20px;
+  padding: 0 var(--pad);
+  border-bottom: 1px solid var(--line);
+}
+
+.wl-recipe__tabs button {
+  height: 36px;
+  margin-bottom: -1px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wl-recipe__tabs [aria-selected='true'] {
+  border-bottom-color: var(--accent);
+  color: var(--text);
+}
+
+.wl-recipe__list {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+
+.wl-recipe__list:focus-visible {
+  outline-offset: -2px;
+}
+
+.wl-recipe__steps {
+  display: grid;
+  gap: 12px;
+  padding: 10px var(--pad);
+  counter-reset: step;
+}
+
+.wl-recipe__steps li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 12px;
+  counter-increment: step;
+}
+
+.wl-recipe__steps li::before {
+  content: counter(step);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+}
+
+.wl-recipe__footer {
+  display: grid;
+  flex: none;
+  gap: 6px;
+  padding: 10px var(--pad) 14px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 600;
+}

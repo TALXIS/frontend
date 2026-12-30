@@ -1,0 +1,188 @@
+.wl-pass {
+  --pad: 22px;
+  --notch: 11px;
+  filter: drop-shadow(0 1px 1px rgb(20 30 45 / 16%)) drop-shadow(0 6px 12px rgb(20 30 45 / 12%));
+}
+
+.wl-pass__main,
+.wl-pass__stub {
+  background: var(--surface);
+}
+
+.wl-pass__main {
+  overflow: hidden;
+  border-radius: 16px 16px 0 0;
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 100%, transparent 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 100%, transparent 97%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at 0 100%, transparent 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 100%, transparent 97%, #000) right / 51% 100% no-repeat;
+}
+
+.wl-pass__stub {
+  position: relative;
+  padding: 20px var(--pad);
+  border-radius: 0 0 16px 16px;
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 0, transparent 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 0, transparent 97%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at 0 0, transparent 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 0, transparent 97%, #000) right / 51% 100% no-repeat;
+}
+
+.wl-pass__stub::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  right: 18px;
+  left: 18px;
+  border-top: 2px dashed var(--line);
+}
+
+.wl-pass__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px var(--pad);
+  background: #17375e;
+  color: #fff;
+}
+
+.wl-pass__header strong {
+  font-size: 15px;
+}
+
+.wl-pass__header i {
+  margin-right: 6px;
+  color: #ffa27d;
+}
+
+.wl-pass__route {
+  display: grid;
+  grid-template-columns: auto minmax(40px, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 20px var(--pad) 18px;
+}
+
+.wl-pass__route > div:not(.wl-pass__flight) {
+  display: grid;
+}
+
+.wl-pass__route > div:last-child {
+  text-align: right;
+}
+
+.wl-pass__route > div > span:first-child {
+  color: var(--muted);
+}
+
+.wl-pass__route strong {
+  font-size: 36px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.wl-pass__route > div > span:last-child {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wl-pass__route .wl-pass__flight {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  color: var(--muted);
+}
+
+.wl-pass__route .wl-pass__flight::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  right: 0;
+  left: 0;
+  border-top: 2px dotted var(--muted);
+}
+
+.wl-pass__flight i {
+  position: relative;
+  padding: 0 7px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 19px;
+  line-height: 26px;
+}
+
+.wl-pass__route .wl-pass__flight > span:last-child {
+  font-size: 12px;
+  text-align: center;
+}
+
+.wl-pass__details {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 14px 16px;
+  padding: 0 var(--pad) 24px;
+}
+
+.wl-pass__passenger {
+  grid-column: 1 / -1;
+}
+
+.wl-pass__details dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.wl-pass__details dd {
+  font-size: 16px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.wl-pass__barcode {
+  padding: 10px 12px 6px;
+  border-radius: 8px;
+  background: #fff;
+  color: #1b2430;
+  text-align: center;
+}
+
+.wl-pass__barcode svg {
+  width: 100%;
+  height: 54px;
+}
+
+.wl-pass__barcode span {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+@container wl-card (max-width: 340px) {
+  .wl-pass {
+    --pad: 18px;
+  }
+
+  .wl-pass__route {
+    gap: 8px;
+  }
+
+  .wl-pass__route strong {
+    font-size: 30px;
+  }
+}
+
+@container wl-card (min-width: 480px) {
+  .wl-pass__details {
+    grid-template-columns: repeat(6, auto);
+  }
+
+  .wl-pass__passenger {
+    grid-column: auto;
+  }
+}

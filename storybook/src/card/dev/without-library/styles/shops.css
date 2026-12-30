@@ -1,0 +1,49 @@
+.wl-shops .wl-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.wl-shops__legend {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 500;
+  display: flex;
+  gap: 12px;
+  padding: 5px 10px;
+  border-radius: 9px;
+  background: var(--surface);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 25%);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.wl-shops__legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wl-shops__legend li::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #1f6f5c;
+}
+
+.wl-shops__legend .wl-shops__soon::before {
+  background: #b26a00;
+}
+
+.wl-shops__popup {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+
+.wl-shops__popup strong {
+  padding-right: 16px;
+  font-size: 15px;
+}

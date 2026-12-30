@@ -1,0 +1,95 @@
+.wl-card.wl-weather {
+  gap: 14px;
+  padding: 18px var(--pad);
+  border-color: #2a3a63;
+  background:
+    radial-gradient(circle at 12% 34%, #fff 0 1px, transparent 1.500px),
+    radial-gradient(circle at 34% 12%, rgb(255 255 255 / 70%) 0 1px, transparent 1.500px),
+    radial-gradient(circle at 47% 41%, rgb(255 255 255 / 60%) 0 1px, transparent 1.500px),
+    radial-gradient(circle at 58% 20%, #fff 0 1px, transparent 1.500px),
+    radial-gradient(circle at 69% 52%, rgb(255 255 255 / 55%) 0 1px, transparent 1.500px),
+    radial-gradient(circle at 92% 47%, #fff 0 1px, transparent 1.500px),
+    linear-gradient(170deg, #0f1836, #263a70 78%, #3d4f86);
+}
+
+.wl-weather__time,
+.wl-weather__low {
+  color: #b6c3e6;
+}
+
+.wl-weather__units {
+  display: flex;
+  flex: none;
+  padding: 2px;
+  border-radius: 9px;
+  background: rgb(255 255 255 / 12%);
+}
+
+.wl-weather__units button {
+  width: 32px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wl-weather__units [aria-pressed='true'] {
+  background: #fff;
+  color: #17224a;
+}
+
+.wl-weather__now {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wl-weather__now svg {
+  flex: none;
+  width: 84px;
+  height: 84px;
+}
+
+.wl-weather__temperature {
+  font-size: 68px;
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.wl-weather__days {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 12px 4px;
+  border-radius: 12px;
+  background: rgb(10 16 40 / 38%);
+}
+
+.wl-weather__days li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.wl-weather__days svg {
+  width: 30px;
+  height: 30px;
+  margin: 5px 0;
+}
+
+@container wl-card (max-width: 340px) {
+  .wl-weather__now svg {
+    width: 64px;
+    height: 64px;
+  }
+
+  .wl-weather__temperature {
+    font-size: 58px;
+  }
+}

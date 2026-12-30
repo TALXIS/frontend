@@ -1,0 +1,81 @@
+.wl-trips__content {
+  border-top: 1px solid var(--line);
+}
+
+.wl-trips table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.wl-trips th {
+  padding: 8px 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.wl-trips tr > :first-child {
+  padding-left: var(--pad);
+}
+
+.wl-trips tr > :last-child:not(:first-child) {
+  width: calc(var(--pad) + 52px);
+  padding-right: var(--pad);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.wl-trips td {
+  height: 40px;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.wl-trips td button {
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wl-trips tbody tr {
+  cursor: pointer;
+}
+
+.wl-trips tbody tr:hover {
+  background: var(--sunken);
+}
+
+.wl-trips tbody tr.wl-trips__row--selected {
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 var(--accent);
+}
+
+.wl-trips__skeleton {
+  width: 80%;
+  height: 12px;
+  border-radius: 6px;
+}
+
+.wl-trips .wl-map {
+  height: 230px;
+}
+
+.wl-trips .wl-trips__footer {
+  min-height: 66px;
+}
+
+@container wl-card (min-width: 460px) {
+  .wl-trips__content {
+    display: grid;
+    grid-template-columns: 188px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .wl-trips .wl-map {
+    height: 300px;
+    border-left: 1px solid var(--line);
+  }
+}

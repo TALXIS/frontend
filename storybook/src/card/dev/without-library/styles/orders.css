@@ -1,0 +1,190 @@
+.wl-orders__header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 14px var(--pad) 12px;
+}
+
+.wl-orders__search {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  max-width: 260px;
+  margin-left: auto;
+}
+
+.wl-orders__search > i {
+  position: absolute;
+  top: 0;
+  left: 11px;
+  color: var(--muted);
+  line-height: 36px;
+  pointer-events: none;
+}
+
+.wl-orders__search .wl-input {
+  padding: 0 32px 0 34px;
+}
+
+.wl-orders__search .wl-button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.wl-orders__scroll {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  border-top: 1px solid var(--line);
+}
+
+.wl-orders table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.wl-orders th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 36px;
+  padding: 0 8px 0 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--sunken);
+  text-align: left;
+}
+
+.wl-orders th button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wl-orders th button:hover,
+.wl-orders th:not([aria-sort='none']) button {
+  color: var(--text);
+}
+
+.wl-orders th i {
+  font-size: 10px;
+}
+
+.wl-orders td {
+  height: 42px;
+  padding: 4px 8px 4px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: break-word;
+}
+
+.wl-orders tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.wl-orders .wl-orders__tick {
+  width: calc(var(--pad) + 30px);
+  padding-left: var(--pad);
+}
+
+.wl-orders .wl-orders__tick .wl-tick {
+  display: block;
+}
+
+.wl-orders__status {
+  width: 116px;
+}
+
+.wl-orders .wl-orders__pieces {
+  width: calc(var(--pad) + 60px);
+  padding-right: var(--pad);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.wl-orders tbody tr:hover {
+  background: var(--sunken);
+}
+
+.wl-orders tbody tr.wl-orders__row--selected {
+  background: var(--accent-soft);
+}
+
+.wl-orders__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--tone);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.wl-orders__state::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.wl-orders__skeleton {
+  height: 12px;
+  margin-left: var(--pad);
+  border-radius: 6px;
+}
+
+.wl-orders__empty {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 44px var(--pad);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.wl-orders__empty > i {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 26px;
+}
+
+.wl-orders__empty .wl-button {
+  margin-top: 10px;
+}
+
+@container wl-card (max-width: 340px) {
+  .wl-card.wl-orders {
+    --pad: 12px;
+  }
+
+  .wl-orders__status {
+    width: 78px;
+  }
+
+  .wl-orders .wl-orders__tick {
+    width: calc(var(--pad) + 24px);
+  }
+
+  .wl-orders .wl-orders__pieces {
+    width: calc(var(--pad) + 50px);
+  }
+
+  .wl-orders__state {
+    font-size: 12px;
+  }
+}
