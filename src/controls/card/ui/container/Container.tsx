@@ -1,7 +1,8 @@
-import { ReactNode, useMemo } from "react";
+import { ReactNode, useMemo, useState } from "react";
 import { getClassNames } from "@core";
 import { useTheme } from "@theme";
 import { Flex } from "@ui";
+import { CardContext } from "../context";
 import { ICardComponents, CardComponents } from "./components";
 import { getCardStyles } from "./styles";
 
@@ -23,5 +24,9 @@ export const Container = (props: ICardProps) => {
     const components = { ...CardComponents, ...props.components };
     const theme = useTheme();
     const styles = useMemo(() => getCardStyles(theme), [theme]);
-    return <Flex.Root width={props.width} height={props.height ?? 'auto'} className={getClassNames([styles.card, props.className])} components={{ onRender: components.onRender }}>{props.children}</Flex.Root>;
+    const [isBodyScrolled, setIsBodyScrolled] = useState(false);
+    const context = useMemo(() => ({ isBodyScrolled, onBodyScrolledChanged: setIsBodyScrolled }), [isBodyScrolled]);
+    return <CardContext.Provider value={context}>
+        <Flex.Root width={props.width} height={props.height ?? 'auto'} className={getClassNames([styles.card, props.className])} components={{ onRender: components.onRender }}>{props.children}</Flex.Root>
+    </CardContext.Provider>;
 };
