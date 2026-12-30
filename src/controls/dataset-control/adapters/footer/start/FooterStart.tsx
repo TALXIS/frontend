@@ -1,5 +1,5 @@
+import { IFitRowGroupComponents } from "@ui";
 import { DatasetControlUi } from "../../../ui";
-import { IRegionStartComponents } from "../../../ui/region";
 
 /** Props for `DatasetControl.Footer.Start`. */
 export interface IFooterStartProps {
@@ -8,7 +8,7 @@ export interface IFooterStartProps {
     /** Added to the region's box. */
     className?: string;
     /** Replacements for the region's slots. */
-    components?: Partial<IRegionStartComponents>;
+    components?: Partial<IFitRowGroupComponents>;
 }
 
 /** The footer's left region, such as for the record count. */

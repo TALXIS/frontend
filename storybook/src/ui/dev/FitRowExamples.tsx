@@ -6,6 +6,7 @@ const SOURCES = import.meta.glob('./examples/fit-row/*.tsx', { query: '?raw', im
 const EXAMPLES = [
     { title: 'Compact, then a second line', name: 'Compact', hint: 'Once the buttons no longer fit, all of them become icons. They wrap only when the icons do not fit either.' },
     { title: 'Shrinking first', name: 'Shrinking', hint: 'The text shortens down to 80 px before the buttons become icons.' },
+    { title: 'Two groups', name: 'Groups', hint: 'One group on the left, one on the right. They still share one line.' },
     { title: 'Taking the whole row', name: 'TakeOver', hint: 'Open the search: it hides every other part until you close it.' },
     { title: 'A part that goes away', name: 'RemovedPart', hint: 'Make it narrow enough for icons, then remove Export: the labels come back when the rest fits.' },
     { title: 'All of it together', name: 'Together', hint: 'A title that shrinks, buttons on the right that become icons, and a search that takes the row.' },

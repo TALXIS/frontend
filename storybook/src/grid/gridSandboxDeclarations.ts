@@ -4034,7 +4034,7 @@ interface IFitRow {
 /** The fit row the component is inside of, or \`undefined\` outside one. */
 declare const useOptionalFitRow: () => IFitRow | undefined;
 interface IFitRowProps {
-    /** Only \`FitRow.Item\`s; anything else throws. */
+    /** Only \`FitRow.Item\`s and \`FitRow.Group\`s; anything else throws. */
     children?: React.ReactNode;
     /** Added to the row's box. */
     className?: string;
@@ -4043,6 +4043,16 @@ interface IFitRowProps {
         /** You MUST spread the props onto the row's box: they carry the \`ref\` the row measures. */
         onRender?: (props: React.HTMLAttributes<HTMLDivElement> & React.RefAttributes<HTMLDivElement>) => JSX.Element | null;
     };
+}
+interface IFitRowGroupProps {
+    /** The side the items are drawn against. */
+    region: 'start' | 'end';
+    /** Only \`FitRow.Item\`s; anything else throws. */
+    children?: React.ReactNode;
+    /** Added to the group, which draws no box of its own. */
+    className?: string;
+    /** Replacements for the group's slots. */
+    components?: { onRender?: (props: React.HTMLAttributes<HTMLDivElement>) => JSX.Element | null };
 }
 interface IFitRowItemProps {
     /** One part of the row. */
@@ -4058,6 +4068,8 @@ declare const FitRow: {
     Root: (props: IFitRowProps) => JSX.Element;
     /** One part of a \`FitRow\`, hidden while another part has the row to itself. */
     Item: (props: IFitRowItemProps) => JSX.Element;
+    /** The items on one side of a \`FitRow\`; it draws no box of its own. */
+    Group: (props: IFitRowGroupProps) => JSX.Element;
 };
 /** A box that draws everything inside it compact while it is at most maxCompactWidth pixels wide (479 by default). */
 declare const BreakpointCompactProvider: (props: React.HTMLAttributes<HTMLDivElement> & { maxCompactWidth?: number }) => JSX.Element;

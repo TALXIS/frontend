@@ -32,8 +32,12 @@ const Search = () => {
 const TITLE: React.CSSProperties = { flex: '1 1 0', minWidth: 80, maxWidth: 'max-content', fontWeight: 600 }
 
 const GridExample = () => <FitRow.Root>
-    <FitRow.Item><Text nowrap style={TITLE}>Purchase orders waiting for approval</Text></FitRow.Item>
-    <FitRow.Item><div style={{ marginLeft: 'auto' }}><Command icon='Add' text='New' /></div></FitRow.Item>
-    <FitRow.Item><Command icon='Share' text='Share' /></FitRow.Item>
-    <FitRow.Item><Search /></FitRow.Item>
+    <FitRow.Group region='start'>
+        <FitRow.Item><Text nowrap style={TITLE}>Purchase orders waiting for approval</Text></FitRow.Item>
+    </FitRow.Group>
+    <FitRow.Group region='end'>
+        <FitRow.Item><Command icon='Add' text='New' /></FitRow.Item>
+        <FitRow.Item><Command icon='Share' text='Share' /></FitRow.Item>
+        <FitRow.Item><Search /></FitRow.Item>
+    </FitRow.Group>
 </FitRow.Root>

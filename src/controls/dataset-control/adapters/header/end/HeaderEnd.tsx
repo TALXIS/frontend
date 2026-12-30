@@ -1,5 +1,5 @@
+import { IFitRowGroupComponents } from "@ui";
 import { DatasetControlUi } from "../../../ui";
-import { IRegionEndComponents } from "../../../ui/region";
 
 /** Props for `DatasetControl.Header.End`. */
 export interface IHeaderEndProps {
@@ -8,7 +8,7 @@ export interface IHeaderEndProps {
     /** Added to the region's box. */
     className?: string;
     /** Replacements for the region's slots. */
-    components?: Partial<IRegionEndComponents>;
+    components?: Partial<IFitRowGroupComponents>;
 }
 
 /** The header's right region, such as for the ribbon, Edit columns and the quick find. */

@@ -1,5 +1,5 @@
+import { IFitRowGroupComponents } from "@ui";
 import { DatasetControlUi } from "../../../ui";
-import { IRegionEndComponents } from "../../../ui/region";
 
 /** Props for `DatasetControl.Footer.End`. */
 export interface IFooterEndProps {
@@ -8,7 +8,7 @@ export interface IFooterEndProps {
     /** Added to the region's box. */
     className?: string;
     /** Replacements for the region's slots. */
-    components?: Partial<IRegionEndComponents>;
+    components?: Partial<IFitRowGroupComponents>;
 }
 
 /** The footer's right region, such as for the paging. */
