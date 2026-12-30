@@ -130,7 +130,7 @@ A strict content security policy must allow the tile host as an image source. A 
 ## Set the height
 
 - `height='480px'` works anywhere.
-- To fill the page, leave `height` out of the map and give `DatasetControl.Root` `height='100%'` inside a parent that has a height (`talxis-frontend-design.md`, "Fill the window").
+- To fill the page, leave `height` out of the map and give `DatasetControl.Root` `height='100%'` (`talxis-frontend-design.md`, "Fill the window").
 - Without either the map is 200 px high.
 
 While records load for the first time, `DatasetControl` shows a grid-shaped skeleton. For one shaped like a map: `components={{ skeleton: { onRender: props => <Map.Ui.Skeleton {...props} /> } }}` on `DatasetControl.Root`.
@@ -144,8 +144,8 @@ It shows all pins after every load, search, filter and refresh; one pin is shown
 Move it yourself through the library's own map:
 
 ```tsx
-import { DefaultButton, Stack } from '@fluentui/react'
-import { useMap, useMapModule, useMapRecords } from '@talxis/frontend'
+import { DefaultButton } from '@fluentui/react'
+import { Flex, useMap, useMapModule, useMapRecords } from '@talxis/frontend'
 import type { ILeaflet } from '@talxis/frontend'
 
 //drawn inside Map.Leaflet.Root
@@ -153,13 +153,13 @@ export const OfficeButtons = () => {
   const map = useMap()
   const leaflet = useMapModule('library') as ILeaflet
   const flyTo = (latitude: number, longitude: number) => leaflet.getInstance()?.flyTo([latitude, longitude], 12)
-  return <Stack horizontal wrap tokens={{ childrenGap: 8, padding: '8px 0 0' }}>
+  return <Flex.Row wrap gap={8} padding='8px 0 0'>
     {useMapRecords().map(record => {
       const { latitude, longitude } = map.getPoint(record)!
       return <DefaultButton key={record.getRecordId()} text={record.getFormattedValue('name') ?? ''} onClick={() => flyTo(latitude, longitude)} />
     })}
     <DefaultButton text='Show all' onClick={() => map.viewport.fit()} />
-  </Stack>
+  </Flex.Row>
 }
 ```
 
@@ -214,11 +214,8 @@ export const SelectablePopup = () => {
 
 ```tsx
 import React from 'react'
-import { Stack } from '@fluentui/react'
-import { DatasetControl, Grid, Map } from '@talxis/frontend'
+import { DatasetControl, Flex, Grid, Map } from '@talxis/frontend'
 import type { IGrid, ILeaflet, IMap } from '@talxis/frontend'
-
-const FLEX_HALF = { root: { flexBasis: 340 } }
 
 export const OfficeMapAndList = () => {
   const mapRef = React.useRef<IMap>()
@@ -233,12 +230,12 @@ export const OfficeMapAndList = () => {
   }
   return <DatasetControl.Root onLoad={loadOffices}>
     <DatasetControl.Body>
-      <Stack horizontal wrap tokens={{ childrenGap: 12 }}>
-        <Stack.Item grow styles={FLEX_HALF}><Grid.ClientSide onSetup={onGridSetup} /></Stack.Item>
-        <Stack.Item grow styles={FLEX_HALF}>
+      <Flex.Row wrap gap={12}>
+        <Flex.Fill minWidth={340}><Grid.ClientSide onSetup={onGridSetup} /></Flex.Fill>
+        <Flex.Fill minWidth={340}>
           <Map.Leaflet.Root fieldMapping={FIELD_MAPPING} height='360px' onReady={map => { mapRef.current = map }} />
-        </Stack.Item>
-      </Stack>
+        </Flex.Fill>
+      </Flex.Row>
     </DatasetControl.Body>
   </DatasetControl.Root>
 }

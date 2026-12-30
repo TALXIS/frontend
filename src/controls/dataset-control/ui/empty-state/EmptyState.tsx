@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { getClassNames } from "@core";
+import { Flex } from "@ui/layout";
 import { EmptyStateComponents, IEmptyStateComponents } from './components';
 import { getEmptyStateStyles } from './styles';
 import { StateIcon } from "./icon";
@@ -19,13 +19,10 @@ const EmptyStateRoot = (props: IEmptyStateProps) => {
     const components = { ...EmptyStateComponents, ...props.components };
     const styles = useMemo(() => getEmptyStateStyles(), []);
 
-    return components.onRender({
-        className: getClassNames([styles.datasetControlEmptyState, props.className]),
-        children: <>
-            {components.onRenderIcon({ className: styles.icon })}
-            {components.onRenderText({ className: styles.text, text: props.message })}
-        </>,
-    });
+    return <Flex.Column fill gap={10} align='center' justify='center' className={props.className} components={{ onRender: components.onRender }}>
+        {components.onRenderIcon({ className: styles.icon })}
+        {components.onRenderText({ className: styles.text, text: props.message })}
+    </Flex.Column>;
 };
 
 /** An icon with a message saying there are no records to show. */

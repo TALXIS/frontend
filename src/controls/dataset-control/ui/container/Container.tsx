@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { getClassNames } from "@core";
+import { Flex } from "@ui/layout";
 import { ContainerComponents, IContainerComponents } from "./components";
 import { getContainerStyles } from "./styles";
 
@@ -18,6 +19,8 @@ export interface IContainerProps {
 /** The control's box, stacking the header, body and footer. */
 export const Container = (props: IContainerProps) => {
     const components = { ...ContainerComponents, ...props.components };
-    const styles = useMemo(() => getContainerStyles(props.height), [props.height]);
-    return components.onRender({ className: getClassNames([styles.datasetControlContainer, props.className]), children: props.children });
+    const styles = useMemo(() => getContainerStyles(), []);
+    return <Flex.Root height={props.height || 'auto'} className={getClassNames([styles.datasetControlContainer, props.className])} components={{ onRender: components.onRender }}>
+        {props.children}
+    </Flex.Root>;
 };

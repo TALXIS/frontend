@@ -1,6 +1,6 @@
 import React from 'react'
 import { DefaultButton, IconButton, SearchBox, Text } from '@fluentui/react'
-import { FitRow, useCompact, useOptionalFitRow } from '@talxis/frontend'
+import { Flex, FitRow, useCompact, useOptionalFitRow } from '@talxis/frontend'
 
 const Command = (props: { icon: string; text: string; onClick?: () => void }) => {
     const isCompact = useCompact()
@@ -31,7 +31,7 @@ const Search = () => {
 
 const GridExample = () => <FitRow.Root>
     <FitRow.Group region='start'>
-        <FitRow.Item minWidth={80}><Text nowrap style={{ fontWeight: 600 }}>Purchase orders waiting for approval</Text></FitRow.Item>
+        <FitRow.Item><Flex.Shrink minWidth={80}><Text nowrap style={{ fontWeight: 600 }}>Purchase orders waiting for approval</Text></Flex.Shrink></FitRow.Item>
     </FitRow.Group>
     <FitRow.Group region='end'>
         <FitRow.Item><Command icon='Add' text='New' /></FitRow.Item>

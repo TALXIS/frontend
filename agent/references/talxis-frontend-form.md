@@ -140,8 +140,8 @@ The library's `Panel` (Fluent's props, the app's theme) gives the form its heigh
 
 ```tsx
 import React from 'react'
-import { DefaultButton, PanelType, PrimaryButton, Stack } from '@fluentui/react'
-import { Panel, useForm, usePcfContext } from '@talxis/frontend'
+import { DefaultButton, PanelType, PrimaryButton } from '@fluentui/react'
+import { Flex, Panel, useForm, usePcfContext } from '@talxis/frontend'
 
 type SaveForm = () => Promise<boolean>
 
@@ -200,10 +200,10 @@ export const AccountPanel = (props: { accountId?: string; onClose: () => void; o
     closeButtonAriaLabel='Close'
     onDismiss={close}
     isFooterAtBottom
-    onRenderFooterContent={() => <Stack horizontal tokens={{ childrenGap: 8 }}>
+    onRenderFooterContent={() => <Flex.Row gap={8}>
       <PrimaryButton text='Save' disabled={isSaving} onClick={save} />
       <DefaultButton text='Cancel' onClick={() => close()} />
-    </Stack>}
+    </Flex.Row>}
   >
     <AccountForm accountId={props.accountId} onDirtyStateChanged={(value: boolean) => { isDirty.current = value }}>
       <SaveHandle saveRef={saveRef} />
@@ -286,7 +286,7 @@ In a medium panel (about 600 px) `{ lg: 2 }` still gives two narrow columns; `{ 
 | `Form.Section` | `id`, `label`, `layout`, `showLabel` and `showBar` (`false` hides the header), `visible`, `labelWidth` (115 px), `cellLabelPosition: 'Left' \| 'Top'` (`Left`; a section narrower than `cellLabelCollapseBreakpoint`, 371 px, puts labels on top by itself) |
 | `Form.Cell` | `id`, `label` (else the column's `displayName`; `''` hides it), `colspan`, `rowspan`, `requiredLevel` (only the mark). A cell outside a `Form.Field` holds anything: `<Form.Cell label='Last contact'><Text>2 November</Text></Form.Cell>` |
 
-The form grows with its content and has no scrollbar: give its parent `overflow: 'auto'`.
+The form grows with its content and has no scrollbar: put it in a `<Flex.Fill overflow='auto'>`. What must stay in place while it scrolls, such as a title or the buttons, stands outside `Form.Root`, in a `Flex.Row` above or below that box (`talxis-frontend-design.md`, "Lay out with `Flex`"). The buttons get the form's save as in "Put the form in a panel".
 
 ## Validate
 
@@ -446,10 +446,10 @@ const AccountRibbon = (props: React.ComponentProps<typeof Form.Ui.Ribbon.Command
       //Form.Notifications shows it
     }
   }
-  return <Stack horizontal verticalAlign='center'>
+  return <Flex.Row align='center'>
     <Form.Ui.Ribbon.CommandBar {...props} />
     <ActionButton text='Deactivate' iconProps={{ iconName: 'Blocked' }} onClick={deactivate} />
-  </Stack>
+  </Flex.Row>
 }
 const RIBBON_COMPONENTS = { onRender: (props: React.ComponentProps<typeof AccountRibbon>) => <AccountRibbon {...props} /> }
 // <Form.Ribbon components={RIBBON_COMPONENTS} />

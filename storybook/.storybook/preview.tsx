@@ -32,7 +32,7 @@ const useColorScheme = (setting: unknown) => {
 const StoryProviders = (props: { themeSetting: unknown; children: React.ReactNode }) => {
   const scheme = useColorScheme(props.themeSetting);
   //keyed: the controls read the theme as they mount
-  return <App key={scheme} appTheme={APPLICATION_THEMES[scheme]}>{props.children}</App>;
+  return <App key={scheme} height='auto' appTheme={APPLICATION_THEMES[scheme]}>{props.children}</App>;
 };
 
 interface IDocsContextWithStore {

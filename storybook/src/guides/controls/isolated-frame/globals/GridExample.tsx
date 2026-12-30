@@ -22,7 +22,7 @@ const MyDeals = () => {
     </DatasetControl.Root>
 }
 
-const FramedMyDeals = (props: { theme: ITheme }) => <App appTheme={props.theme}><MyDeals /></App>
+const FramedMyDeals = (props: { theme: ITheme }) => <App height='auto' appTheme={props.theme}><MyDeals /></App>
 
 const IsolatedMyDeals = createIsolatedComponent<{ theme: ITheme }>('my-deals', FramedMyDeals, {
     scripts: FRAME_SCRIPTS,

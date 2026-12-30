@@ -16,7 +16,7 @@ const Deals = () => <DatasetControl.Root onLoad={loadDeals}>
     </DatasetControl.Body>
 </DatasetControl.Root>
 
-const FramedDeals = (props: { theme: ITheme }) => <App appTheme={props.theme}><Deals /></App>
+const FramedDeals = (props: { theme: ITheme }) => <App height='auto' appTheme={props.theme}><Deals /></App>
 
 const IsolatedDeals = createIsolatedComponent<{ theme: ITheme }>('portal-deals', FramedDeals, { scripts: FRAME_SCRIPTS })
 

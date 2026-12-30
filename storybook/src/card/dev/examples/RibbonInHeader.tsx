@@ -1,6 +1,6 @@
 import React from 'react'
 import { Text } from '@fluentui/react'
-import { Card, FitRow, IRibbonCommand, Ribbon } from '@talxis/frontend'
+import { Card, Flex, IRibbonCommand, Ribbon } from '@talxis/frontend'
 
 const GridExample = () => {
     const [lastCommand, setLastCommand] = React.useState('None yet')
@@ -18,9 +18,9 @@ const GridExample = () => {
                 <Card.Title>Contoso Ltd.</Card.Title>
             </Card.Header.Start>
             <Card.Header.End>
-                <FitRow.Item fill minWidth={44}>
+                <Flex.Fill minWidth={44}>
                     <Ribbon.Root onLoad={loadCommands} />
-                </FitRow.Item>
+                </Flex.Fill>
             </Card.Header.End>
         </Card.Header>
         <Card.Body>

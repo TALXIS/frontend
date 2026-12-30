@@ -9,10 +9,11 @@ import { BaseControls, usePcfContext } from "@pcf";
 import { getClassNames, useControlStateStore, useLatest, useProvideService } from "@core";
 import { useLabelsService } from "@labels";
 import { defineBaseControl } from "@fields";
+import { Flex } from "@ui/layout";
 import { IGridProps } from "./interfaces";
 import { GridRuntime } from "./runtime/grid";
 import { getGridHeight } from "./runtime/settings";
-import { getGridRootStyles, getGridStyles } from "./styles";
+import { getGridStyles } from "./styles";
 import { GridComponentsContext, GridContext } from "./context";
 import { IGridComponents } from "./components";
 import { SurfacesAdapter } from "./adapters/surfaces";
@@ -34,7 +35,6 @@ export const GridRoot = (props: IGridProps) => {
     const labelsServiceRef = useLatest(useLabelsService());
     const propsRef = useLatest(props);
     const height = getGridHeight(props.height ?? undefined, datasetControl);
-    const styles = useMemo(() => getGridRootStyles(height), [height]);
 
     const createRuntime = () => new GridRuntime({
         getProps: () => propsRef.current,
@@ -45,7 +45,7 @@ export const GridRoot = (props: IGridProps) => {
         getLabelsService: () => labelsServiceRef.current,
     });
 
-    return <RuntimeHost.Root<GridRuntime> createRuntime={createRuntime} onSetup={grid => propsRef.current.onSetup?.(grid)} onReady={grid => propsRef.current.onReady?.(grid)} className={styles.runtime}>
+    return <RuntimeHost.Root<GridRuntime> createRuntime={createRuntime} onSetup={grid => propsRef.current.onSetup?.(grid)} onReady={grid => propsRef.current.onReady?.(grid)} components={{ container: { onRender: containerProps => <Flex.Root {...containerProps} height={height || 'auto'} /> } }}>
         <GridMount {...props} />
     </RuntimeHost.Root>;
 };
@@ -59,7 +59,8 @@ const GridMount = (props: IGridProps) => {
     const rowHeight = settings.getDefaultRowHeight();
     const maxVisibleRows = settings.getMaxVisibleRows();
     const height = settings.getHeight();
-    const styles = useMemo(() => getGridStyles(runtime.theme.getStyles(), height, rowHeight, maxVisibleRows), [height, rowHeight, maxVisibleRows]);
+    const isFilled = !!height;
+    const styles = useMemo(() => getGridStyles(runtime.theme.getStyles(), isFilled, rowHeight, maxVisibleRows), [isFilled, rowHeight, maxVisibleRows]);
 
     const components = props.components ?? NO_COMPONENTS;
 
@@ -76,10 +77,10 @@ const GridMount = (props: IGridProps) => {
     //the runtime holds everything a component needs
     return <GridContext.Provider value={runtime}>
         <GridComponentsContext.Provider value={components}>
-            <div ref={onGridRootRef} className={getClassNames([GRID_CLASS, props.className, styles.gridRoot])}>
+            <Flex.Column ref={onGridRootRef} fill={isFilled} className={getClassNames([GRID_CLASS, props.className, styles.gridRoot])}>
                 <AgGridReact<IRecord> theme={runtime.theme.getAgTheme()} {...runtime.getAgGridProps()} />
                 <SurfacesAdapter />
-            </div>
+            </Flex.Column>
         </GridComponentsContext.Provider>
     </GridContext.Provider>;
 };

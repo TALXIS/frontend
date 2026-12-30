@@ -69,7 +69,7 @@ Four things the chart cannot do without:
 - A drawn `TaskGrid.Root` in the same `TaskGrid.DatasetControl`. The chart takes its rows, order, open branches, filter and row heights from the grid, and stays a skeleton without it.
 - `height` on `TaskGrid.DatasetControl`: a CSS length, or `'100%'` inside a parent that has a height. The split fills what the header leaves.
 
-`TaskGantt.Split` takes exactly two children, the grid first. `defaultGanttSize` is the chart's share in percent (60 when left out). It is read once, as the split mounts. The user can drag the divider. Both sides scroll together. On a phone give the chart less, or the task names disappear: `defaultGanttSize={useCompact() ? 30 : 55}` in a component inside `<BreakpointCompactProvider>` (both from `@talxis/frontend`).
+`TaskGantt.Split` takes exactly two children, the grid first. `defaultGanttSize` is the chart's share in percent (60 when left out). It is read once, as the split mounts. The user can drag the divider. Both sides scroll together. On a phone give the chart less, or the task names disappear: `defaultGanttSize={useCompact() ? 30 : 55}` in a component inside a `BreakpointCompactProvider` that fills (`talxis-frontend-design.md`, "Narrow screens and phones").
 
 The three `stateKey`s keep the divider, the scroll position and the zoom. Without them a Refresh or a view switch, which build the parts anew, puts them back to the start. Each is kept for each view, and past the control's own life when `TaskGrid.DatasetControl` has a `stateKey` too (`talxis-frontend-state.md`).
 
@@ -359,7 +359,7 @@ Every hook is added with `.hooks.<name>.add(hook, priority?)` and returns its re
 
 - **The chart stays a skeleton**: there is no `TaskGrid.Root` in the same control.
 - **"TaskGantt needs a library module"** or **"needs startDate and endDate in the task field mapping"**: see the list under the first example.
-- **The chart has no height**: `height` is missing on `TaskGrid.DatasetControl`, or it is `'100%'` in a parent without a height.
+- **The chart has no height**: `height` is missing on `TaskGrid.DatasetControl`, or it is `'100%'` in a box with neither `fill` nor a height (`talxis-frontend-design.md`, "Fill the window").
 - **Bars do not drag**: `createTaskEditingModule()` is missing in `TaskGrid.Root.modules`, or the task is inactive or being saved.
 - **A bar starts a day early**: the date column has no `DateOnly` behaviour (`talxis-frontend-task-grid.md`, "Dates and durations").
 - **An empty field in the tooltip**: the view does not load its column.

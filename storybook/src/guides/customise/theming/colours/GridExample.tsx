@@ -45,7 +45,7 @@ const GridExample = () => {
                     onChange={(_, id) => setPaper(PAPERS.find(cell => cell.id === id) ?? paper)} />
             </Stack>
         </Stack>
-        <App appTheme={theme} className={APP_CLASS}>
+        <App height='auto' appTheme={theme} className={APP_CLASS}>
             <Stack tokens={{ childrenGap: 20 }}>
                 <div className={styles.code} style={{ background: theme.palette.neutralLighter }}>
                     {`createThemeBuilder({ colors: { primary: '${colors.primary}', background: '${colors.background}', text: '${colors.text}' } })`}

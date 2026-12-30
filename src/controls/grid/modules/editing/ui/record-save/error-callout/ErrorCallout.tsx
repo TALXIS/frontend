@@ -1,4 +1,5 @@
 import { RefObject, useMemo } from "react";
+import { Flex } from "@ui/layout";
 import { IErrorCalloutComponents, ErrorCalloutComponents } from "./components";
 import { getErrorCalloutStyles } from "./styles";
 import { CalloutHeader } from "./header";
@@ -35,10 +36,9 @@ const ErrorCalloutRoot = (props: IErrorCalloutProps) => {
         className: styles.errorCallout,
         children: <>
             <CalloutHeader title={props.title} components={components.header} />
-            {components.onRenderErrors({
-                className: styles.errors,
-                children: props.errors.map((error, index) => <CalloutError key={index} fieldName={error.fieldName} message={error.message} components={components.error} />),
-            })}
+            <Flex.Column overflow='auto' className={styles.errors} components={{ onRender: components.onRenderErrors }}>
+                {props.errors.map((error, index) => <CalloutError key={index} fieldName={error.fieldName} message={error.message} components={components.error} />)}
+            </Flex.Column>
             <CalloutFooter dismissText={props.dismissText} onClear={props.onClear} components={components.footer} />
         </>,
     });

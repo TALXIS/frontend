@@ -105,7 +105,7 @@ Import records, columns and providers from `@talxis/frontend/data`. Do not insta
 | One or more views you define as JSON | `PcfVirtualDatasetEntry` | `talxis-frontend-pcf-dataset.md` |
 | A form described by FormXml | your own class with the helper `PcfXrmFormEntry` | `talxis-frontend-formxml.md`, "Host it in a PCF" |
 
-`PcfReactEntry` does what a PCF class has to: draws your content on every `updateView`, keeps the last outputs for `getOutputs`, hands the state back to the host in `destroy`, and wraps the content in `PcfApp`. Do not add an `App` of your own.
+`PcfReactEntry` does what a PCF class has to: draws your content on every `updateView`, keeps the last outputs for `getOutputs`, hands the state back to the host in `destroy`, and wraps the content in `PcfApp`. Do not add an `App` of your own: it would cover the whole form.
 
 `PcfApp` is `App` for a PCF. Your content gets from it:
 
@@ -164,7 +164,24 @@ Declare the property in the manifest and the maker decides:
 | `500px` | That height |
 | `100%` | Fills the section. A normal section has no height of its own, so this needs a tab with *Expand to full tab* |
 
-Your content gets the value as `props.height`; pass it to the list or form in it (`height={props.height}`). To decide it in code, pass `getHeight: context => '400px'` to the entry.
+The box your content is drawn in already has this height, so a layout starts with a `<Flex.Root>` and passes no height on. Only a list has to be told whether it fills a height or grows with its rows.
+
+```tsx
+import { PrimaryButton } from '@fluentui/react'
+import { DatasetControl, Flex, Grid, type IDatasetControlStore } from '@talxis/frontend'
+
+//without other parts, the list takes height={props.height}
+export const OrdersPage = (props: { height?: string; onLoad: () => Promise<IDatasetControlStore>; onAdd: () => void }) => <Flex.Root gap={8}>
+    <Flex.Row justify='end'><PrimaryButton text='New order' onClick={props.onAdd} /></Flex.Row>
+    <Flex.Fill>
+        <DatasetControl.Root onLoad={props.onLoad} height={props.height && '100%'}>
+            <DatasetControl.Body><Grid.ClientSide /></DatasetControl.Body>
+        </DatasetControl.Root>
+    </Flex.Fill>
+</Flex.Root>
+```
+
+To decide the height in code, pass `getHeight: context => '400px'` to the entry. The layout blocks: `talxis-frontend-design.md`, "Lay out with `Flex`".
 
 ## Wait until the record is saved
 
@@ -227,12 +244,12 @@ The mock acts only on a page without `Xrm`, so it may stay in the shipped contro
 
 ## Write the class yourself
 
-Only when `PcfReactEntry` is in the way, such as in an existing control. Wrap the content in `PcfApp` and keep the order in `destroy`:
+Only when `PcfReactEntry` is in the way, such as in an existing control. Wrap the content in `PcfApp`, give its height to a `Flex.Root`, since `PcfApp` draws no element, and keep the order in `destroy`:
 
 ```tsx
 import * as React from 'react'
 import * as ReactDOM from 'react-dom'
-import { PcfApp } from '@talxis/frontend'
+import { Flex, getPcfHeight, PcfApp } from '@talxis/frontend'
 import type { IInputs, IOutputs } from './generated/ManifestTypes'
 import { DealsPage } from './DealsPage'
 
@@ -248,7 +265,9 @@ export class Deals implements ComponentFramework.StandardControl<IInputs, IOutpu
 
     public updateView(context: ComponentFramework.Context<IInputs>): void {
         this._context = context
-        ReactDOM.render(<PcfApp context={context} state={this._state}><DealsPage /></PcfApp>, this._container)
+        ReactDOM.render(<PcfApp context={context} state={this._state}>
+            <Flex.Root height={getPcfHeight(context) ?? 'auto'}><DealsPage /></Flex.Root>
+        </PcfApp>, this._container)
     }
 
     public getOutputs(): IOutputs {

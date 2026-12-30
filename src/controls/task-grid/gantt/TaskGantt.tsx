@@ -4,6 +4,7 @@ import { Fragment, useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import type { Dayjs } from "dayjs";
 import { useControlStateStore, useEventEmitter, useLatest, useRerender } from "@core";
 import { useLabelsService } from "@labels";
+import { Flex } from "@ui/layout";
 import { useDatasetControl } from "@controls/dataset-control/adapters/root";
 import { RuntimeHost, useRuntime } from "@controls/runtime-host";
 import { useTaskRuntime } from "../adapters/dataset-control/context";
@@ -16,7 +17,6 @@ import { SkeletonLayer } from "./adapters/skeleton-layer";
 import { IChartComponents } from "./ui/chart";
 import type { IOverlayComponents } from "./ui/overlay";
 import { ISkeletonComponents } from "./ui/skeleton";
-import { getTaskGanttStyles } from "./styles";
 import { TaskGanttUi } from "./ui";
 
 export interface ITaskGanttProps {
@@ -49,12 +49,11 @@ export const TaskGanttRoot = (props: ITaskGanttProps) => {
     const state = useControlStateStore(props.stateKey);
     const propsRef = useLatest(props);
     const labelsServiceRef = useLatest(useLabelsService());
-    const styles = useMemo(() => getTaskGanttStyles(), []);
 
     const createRuntime = () => new GanttRuntime({ taskRuntime, state, getLabelsService: () => labelsServiceRef.current, getProps: () => propsRef.current });
     const placeholder = { onRender: () => <TaskGanttUi.Skeleton components={props.components?.skeleton} /> };
 
-    return <RuntimeHost.Root<GanttRuntime> createRuntime={createRuntime} onSetup={gantt => propsRef.current.onSetup?.(gantt)} onReady={gantt => propsRef.current.onReady?.(gantt)} className={styles.runtime} components={{ placeholder }}>
+    return <RuntimeHost.Root<GanttRuntime> createRuntime={createRuntime} onSetup={gantt => propsRef.current.onSetup?.(gantt)} onReady={gantt => propsRef.current.onReady?.(gantt)} components={{ container: { onRender: containerProps => <Flex.Column {...containerProps} fill /> }, placeholder }}>
         <GanttMount {...props} />
     </RuntimeHost.Root>;
 };

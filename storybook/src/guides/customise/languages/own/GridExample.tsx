@@ -12,7 +12,7 @@ const GridExample = () => {
         <Pivot headersOnly selectedKey={key} onLinkClick={item => setKey(item!.props.itemKey!)} styles={{ root: { marginBottom: 12 } }}>
             {LANGUAGES.map(({ key, name }) => <PivotItem key={key} itemKey={key} headerText={name} />)}
         </Pivot>
-        <App userSettings={{ lcid: language.lcid, formatInfoCultureName: language.culture }} labels={language}>
+        <App height='auto' userSettings={{ lcid: language.lcid, formatInfoCultureName: language.culture }} labels={language}>
             <Basket />
         </App>
     </>

@@ -1,9 +1,9 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import { createIsolatedComponent, IIsolatedComponentProps } from '@controls/isolated-frame';
 import { ThemeProvider } from '@theme';
+import { Flex } from '@ui/layout';
 import type { IPcfReactEntryProps } from './PcfReactEntry';
 import { IPcfAppProps, PcfApp } from './PcfApp';
-import { getPcfReactEntryStyles } from './styles';
 
 interface IHostWindow extends Window {
     /** Set by the Portal. */
@@ -37,10 +37,9 @@ export const createPcfFrame = <TProps extends IPcfReactEntryProps<any, any> = IP
 
 const PcfFrame = <TProps extends IPcfReactEntryProps<any, any>,>(props: TProps & IPcfFrameComponentsProps & { content: React.ComponentType<TProps> }) => {
     const { content: Content, components, ...contentProps } = props;
-    const styles = useMemo(() => getPcfReactEntryStyles(), []);
     return <PcfApp context={props.context} state={props.state} components={components}>
-        <ThemeProvider className={styles.frameRoot}>
+        <Flex.Column fill components={{ onRender: boxProps => <ThemeProvider {...boxProps} /> }}>
             <Content {...contentProps as unknown as TProps} />
-        </ThemeProvider>
+        </Flex.Column>
     </PcfApp>;
 };

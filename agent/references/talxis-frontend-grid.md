@@ -431,7 +431,7 @@ Keep `grid` from `onReady` in a ref. Inside the grid's own cells and headers `us
 ## Pitfalls
 
 - **"This component must be rendered inside a DatasetControl":** a grid never stands alone; a `DatasetControl.Root` with only a `DatasetControl.Body` is enough.
-- **The grid is only 220 px high:** `height='100%'` needs a parent that has a height.
+- **The grid is only 220 px high:** the box around a `height='100%'` has neither `fill` nor a height (`talxis-frontend-design.md`, "Fill the window").
 - **A module or a prop does not react to state:** it is read at mount. New `key`, or a hook that reads a ref plus a redraw (`talxis-frontend-grid-customize.md`, "Redraw").
 - **`useGrid()` is `undefined`, `useGridModule()` throws:** these work only in what the grid draws. Next to the grid use `onSetup` or `onReady`.
 - **`grid.modules.get()` throws in `onSetup`:** modules load after it. Use `grid.modules.observe('editing', editing => …)`.

@@ -1,10 +1,6 @@
 import { ITheme, mergeStyleSets } from "@fluentui/react";
 
 export const getSplitStyles = (theme: ITheme) => mergeStyleSets({
-    root: {
-        flexGrow: 1,
-        minHeight: 0,
-    },
     //the Gantt's scrollbar, at the right edge, scrolls both
     grid: {
         '.ag-body-vertical-scroll': {

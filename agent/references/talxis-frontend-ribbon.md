@@ -240,6 +240,6 @@ const ViewSettings = (props: { isList: boolean; onChange: (isList: boolean) => v
 
 ## Pitfalls
 
-- **The bar takes all the width it gets.** Beside other content in a flex row give the ribbon's `className` `flex: 1, minWidth: 0`, or it folds everything into "..." or pushes its neighbours out.
+- **The bar takes all the width it gets.** Beside other content put `Ribbon.Root` in a `<Flex.Fill minWidth={44}>`, or it folds everything into "..." or pushes its neighbours out. 44 px is its "..." button. `DatasetControl.Ribbon` does this by itself.
 - **Labels that grow on each reload:** a hook changed command objects kept outside `onLoad`. Build them inside `onLoad`.
 - **A command reads old state:** its `onExecute` was built by the last `onLoad`. Read changing values when it runs, from the provider or a ref, or reload the ribbon.

@@ -1,6 +1,6 @@
 import * as React from "react";
+import { Flex } from "@ui/layout";
 import { ColumnComponents, IColumnComponents } from "./components";
-import { getColumnStyles } from "./styles";
 import { Layout } from "../../layout";
 import { useFormV2UiTabContext } from "../tab";
 
@@ -16,11 +16,8 @@ export interface IColumnProps {
 export const Column = (props: IColumnProps) => {
     const components = { ...ColumnComponents, ...props.components };
     const { columnsPerRow = 1 } = { ...useFormV2UiTabContext() };
-    const styles = React.useMemo(() => getColumnStyles(), []);
 
-    return components.onRender({
-        className: styles.column,
-        style: Layout.getColumnStyles(props.colspan, columnsPerRow),
-        children: props.children,
-    });
+    return <Flex.Column gap={12} style={Layout.getColumnStyles(props.colspan, columnsPerRow)} components={{ onRender: components.onRender }}>
+        {props.children}
+    </Flex.Column>;
 };

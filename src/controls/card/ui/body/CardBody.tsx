@@ -1,7 +1,6 @@
-import { ReactNode, useMemo } from "react";
-import { getClassNames } from "@core";
+import { ReactNode } from "react";
+import { Flex } from "@ui";
 import { ICardBodyComponents, CardBodyComponents } from "./components";
-import { getCardBodyStyles } from "./styles";
 
 export interface ICardBodyProps {
     children?: ReactNode;
@@ -13,6 +12,6 @@ export interface ICardBodyProps {
 /** The card's content. */
 export const CardBody = (props: ICardBodyProps) => {
     const components = { ...CardBodyComponents, ...props.components };
-    const styles = useMemo(() => getCardBodyStyles(), []);
-    return components.onRender({ className: getClassNames([styles.cardBody, props.className]), children: props.children });
+    //never lower than its content, which would run over the footer
+    return <Flex.Fill padding={16} minHeight='auto' className={props.className} components={{ onRender: components.onRender }}>{props.children}</Flex.Fill>;
 };

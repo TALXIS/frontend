@@ -26,7 +26,7 @@ const GridExample = () => {
 
     return <>
         <BrandPicker brand={brand} isDark={isDark} onBrandChange={setBrand} onDarkChange={setIsDark} />
-        <App appTheme={theme} className={APP_CLASS}>
+        <App height='auto' appTheme={theme} className={APP_CLASS}>
             {/* a control keeps the theme it was mounted in */}
             <ProjectsApp key={theme.id} brand={brand} />
         </App>

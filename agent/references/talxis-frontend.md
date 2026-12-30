@@ -30,7 +30,9 @@ Use the library's control wherever one fits, also inside panels and dialogs of y
 | Buttons that act on records | `DatasetControl.Ribbon`, `Form.Ribbon`, `Ribbon` | `talxis-frontend-ribbon.md` |
 | Sums, counts and averages of a list | the grid's totals row and groups, which follow the search and filters; not tiles computed beside the list | `talxis-frontend-grid.md` |
 | Something the library does not have: a board, a day planner, a chart over records | your own component inside a `DatasetControl`, or your own runtime | `talxis-frontend-own-control.md` |
-| Navigation, header, page layout, empty pages | Fluent UI, by the library's design rules | `talxis-frontend-design.md` |
+| Page layout: headers, columns, what scrolls, a row of buttons | `Flex`, `FitRow` | `talxis-frontend-design.md` |
+| Navigation, empty pages, text, buttons | Fluent UI, by the library's design rules | `talxis-frontend-design.md` |
+| A card, a labelled value, a status | `Card`, `Field` | `talxis-frontend-own-control.md`, "Building blocks" |
 
 Every one of these gets its records from a **provider**. Read `talxis-frontend-data.md` before the first list or form: most mistakes are made in loading and saving.
 
@@ -64,7 +66,7 @@ const loadOrders = async () => ({
 
 const GRID_MODULES = [createEditingModule()]
 
-const Orders = () => <DatasetControl.Root onLoad={loadOrders} height='400px'>
+const Orders = () => <DatasetControl.Root onLoad={loadOrders} height='100%'>
     <DatasetControl.Header>
         <DatasetControl.Header.End>
             <DatasetControl.Ribbon />
@@ -82,7 +84,8 @@ ReactDOM.render(<App><Orders /></App>, document.getElementById('root'))
 
 | Piece | What it is |
 |---|---|
-| `App` | The root, once. Gives every control its culture, theme, wording and state store |
+| `App` | The root, once. Covers the browser window and gives every control its culture, theme, wording and state store |
+| `Flex` | The boxes between `App` and the controls: what is side by side, what fills and what scrolls |
 | Provider | Holds the records and columns, and loads, filters and saves them. From `@talxis/frontend/data` |
 | `DatasetControl` | Loads the provider, and shows loading, errors and the parts around the records |
 | `Grid`, `Map`, `Checklist`, your own component | Draws the same provider in the body |
@@ -100,7 +103,8 @@ ReactDOM.render(<App><Orders /></App>, document.getElementById('root'))
 - A choice's value comes back as text: compare `Number(record.getValue('status')) === 3`.
 - `modules`, `onSetup` and most other props are read once, at mount. Keep them outside the component or in `useMemo`, and remount with a new `key` to change them.
 - Set `isPrimary` on a column only when a click on it opens something; it draws the value as a link.
-- A control with `height='100%'` needs a height on every box above it (`talxis-frontend-design.md`, "Fill the window").
+- Lay out with `Flex`, not with CSS. Above a control with `height='100%'` every box has `fill` or a height (`talxis-frontend-design.md`, "Fill the window").
+- In a PCF never draw `App`: it covers the form (`talxis-frontend-pcf.md`).
 - Colours come from `useTheme()`, styles from `mergeStyleSets`. No hex colours (an option's `Color` is data and takes one), no CSS files, no second UI kit.
 - Report a refused save from the provider; never catch it and carry on (`talxis-frontend-data.md`).
 
@@ -120,7 +124,7 @@ How each works, with an example: `talxis-frontend-extending.md`. For the grid's 
 | File | Holds |
 |---|---|
 | `talxis-frontend-app.md` | Packages, React version, `App`, code apps, the context: culture, dialogs |
-| `talxis-frontend-design.md` | App shell, page layout, filling the window, Fluent UI rules, narrow screens |
+| `talxis-frontend-design.md` | Page layout with `Flex` and `FitRow`, filling the window, app shell, Fluent UI rules, narrow screens |
 | `talxis-frontend-data.md` | Providers: memory, your own API, FetchXML; saving and refused saves |
 | `talxis-frontend-records.md` | Columns, data types and their values, records, validation, events, formatting |
 | `talxis-frontend-dataset-control.md` | The list around a grid or map |

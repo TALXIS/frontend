@@ -42,7 +42,8 @@ txc workspace control attach --help                # a packaged PCF control on a
 - A piece of UI the library has a control for is built with that control.
 - Only the props, slots, hooks and modules the references show. What they do not cover is built
   from Fluent UI, or asked about; `node_modules/@talxis` is the last resort.
-- One `App` at the root; in a PCF its entry renders it.
+- One `App` at the root; it covers the window. A PCF has none: its entry stands in for it.
+- Layout is `Flex` and `FitRow`, not CSS: every box down to the one that scrolls has `fill` or a height.
 - Dates, amounts and numbers go through the context's formatting.
 - A save the server refused is reported by the provider, never swallowed.
 

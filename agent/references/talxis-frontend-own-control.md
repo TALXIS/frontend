@@ -12,9 +12,9 @@ A plain React component inside `DatasetControl.Body` is enough. The `DatasetCont
 ```tsx
 import React from 'react'
 import ReactDOM from 'react-dom'
-import { IconButton, Link, mergeStyles, mergeStyleSets, PanelType, type IButton } from '@fluentui/react'
+import { IconButton, Link, mergeStyleSets, PanelType, type IButton } from '@fluentui/react'
 import {
-    App, Card, DatasetControl, defineLabels, Field, Form, getSelectedOptions, LoadingOverlay, Panel, useDataProviderEvents,
+    App, Card, DatasetControl, defineLabels, Field, Flex, Form, getSelectedOptions, LoadingOverlay, Panel, useDataProviderEvents,
     useDatasetControl, useLabels, useSurfaceMenuProps, useTheme, type ITheme,
 } from '@talxis/frontend'
 import { DataTypes, DateTimeBehavior, MemoryDataProvider, type IRecord } from '@talxis/frontend/data'
@@ -26,13 +26,10 @@ const BOARD_LABELS = defineLabels({
 })
 
 const getBoardStyles = (theme: ITheme) => mergeStyleSets({
-    board: { position: 'relative', display: 'flex', flexGrow: 1, minHeight: 0 },
-    lanes: { display: 'flex', flexGrow: 1, gap: 12, overflowX: 'auto' },
-    lane: { flex: '1 0 240px', display: 'flex', flexDirection: 'column', minHeight: 0, borderRadius: 8, backgroundColor: theme.palette.neutralLighterAlt },
+    //what the loading overlay covers
+    board: { position: 'relative' },
+    lane: { borderRadius: 8, backgroundColor: theme.palette.neutralLighterAlt },
     dropLane: { outline: `2px solid ${theme.palette.themePrimary}`, outlineOffset: -2 },
-    laneHeader: { display: 'flex', alignItems: 'center', gap: 8, padding: '12px 12px 4px' },
-    cards: { display: 'flex', flexDirection: 'column', gap: 8, flexGrow: 1, padding: 8, overflowY: 'auto' },
-    card: { flexShrink: 0 },
 })
 
 //a message's text is HTML
@@ -49,7 +46,6 @@ interface IBoardCardProps {
     lanes: ILane[]
     laneColumn: string
     cardColumns: string[]
-    className: string
     hasFocus: boolean
     onOpen: () => void
     onMove: (value: number | null) => void
@@ -71,7 +67,7 @@ const BoardCard = (props: IBoardCardProps) => {
         }
     }, [])
 
-    return <Card.Root className={props.className} components={{
+    return <Card.Root components={{
         onRender: rootProps => <div {...rootProps} draggable={canMove} onDragStart={event => event.dataTransfer.setData('text/plain', record.getRecordId())} />,
     }}>
         <Card.Header>
@@ -147,28 +143,26 @@ export const Board = (props: IBoardProps) => {
         }
     }
 
-    return <div className={styles.board}>
-        <div className={styles.lanes}>
+    return <Flex.Row fill className={styles.board}>
+        <Flex.Row fill gap={12} overflow='auto'>
             {lanes.map(lane => {
                 const laneRecords = records.filter(record => getLaneValue(record) === lane.value)
-                return <section key={`${lane.value}`} aria-label={lane.label} className={dropValue === lane.value ? `${styles.lane} ${styles.dropLane}` : styles.lane}
+                return <Flex.Column key={`${lane.value}`} fill minWidth={240} role='region' aria-label={lane.label} className={dropValue === lane.value ? `${styles.lane} ${styles.dropLane}` : styles.lane}
                     onDragOver={event => { event.preventDefault(); setDropValue(lane.value) }}
                     onDragLeave={() => setDropValue(undefined)}
                     onDrop={event => onDrop(event, lane.value)}>
-                    <div className={styles.laneHeader}><Field.OptionSet label={lane.label} color={lane.color} /> {laneRecords.length}</div>
-                    <div className={styles.cards}>
+                    <Flex.Row align='center' gap={8} padding='12px 12px 4px'><Field.OptionSet label={lane.label} color={lane.color} /> {laneRecords.length}</Flex.Row>
+                    <Flex.Column fill gap={8} padding={8} overflow='auto'>
                         {laneRecords.map(record => <BoardCard key={record.getRecordId()} record={record} lanes={lanes} laneColumn={laneColumn}
-                            cardColumns={props.cardColumns} className={styles.card} hasFocus={record.getRecordId() === movedId}
+                            cardColumns={props.cardColumns} hasFocus={record.getRecordId() === movedId}
                             onOpen={() => props.onOpen(record)} onMove={value => { move(record, value) }} />)}
-                    </div>
-                </section>
+                    </Flex.Column>
+                </Flex.Column>
             })}
-        </div>
+        </Flex.Row>
         <LoadingOverlay.Root isLoading={provider.isLoading()} />
-    </div>
+    </Flex.Row>
 }
-
-const PAGE_CLASS = mergeStyles({ height: '100vh' })
 
 const Deals = () => {
     const [opened, setOpened] = React.useState<IRecord>()
@@ -220,7 +214,7 @@ const Deals = () => {
     </>
 }
 
-ReactDOM.render(<App className={PAGE_CLASS}><Deals /></App>, document.getElementById('root'))
+ReactDOM.render(<App><Deals /></App>, document.getElementById('root'))
 ```
 
 What to keep in one of your own:
@@ -235,11 +229,11 @@ What to keep in one of your own:
 - **Open a record** in a `Form` over the same `IRecord`: the board follows its edits and saves. `provider.openDatasetItem(record.getNamedReference())` opens the host's own form in a PCF; over a `MemoryDataProvider` it opens nothing.
 - **Keyboard.** Whatever dragging does needs a second way: here a menu. The title is a `Link`, so Tab and Enter work. Focus the moved card; its old element is gone.
 - **Dragging** with the browser's own events needs no package, but does not work by touch. `dataTransfer.getData` is empty until the drop: keep the dragged record in state when a lane must refuse it on hover.
-- **Colours** come from `useTheme()` and `Field.OptionSet` (`talxis-frontend-theming.md`), **texts** from `defineLabels` (`talxis-frontend-localization.md`), **heights** from flex: `flexGrow: 1; minHeight: 0` on every box down to the one that scrolls.
+- **Colours** come from `useTheme()` and `Field.OptionSet` (`talxis-frontend-theming.md`), **texts** from `defineLabels` (`talxis-frontend-localization.md`), **layout** from `Flex`: `fill` on every box down to the one with `overflow='auto'` (`talxis-frontend-design.md`, "Lay out with `Flex`").
 
 ## Place records by time: a day planner
 
-The same component with another layout: a box per hour, and each record placed by its start and end. A date value is a `Date`, and is set as one. This draws one column; draw one per day, person or room.
+The same component with another layout: a box per hour, and each record placed by its start and end. A date value is a `Date`, and is set as one. This draws one column; draw one per day, person or room, in a `<Flex.Row fill gap={12} overflow='auto'>`.
 
 ```tsx
 const FIRST_HOUR = 7
@@ -247,7 +241,7 @@ const LAST_HOUR = 19
 const HOUR_HEIGHT = 48
 
 const getDayStyles = (theme: ITheme) => mergeStyleSets({
-    day: { position: 'relative', flex: '1 0 200px' },
+    day: { position: 'relative' },
     hour: { height: HOUR_HEIGHT, boxSizing: 'border-box', borderTop: `1px solid ${theme.semanticColors.bodyDivider}` },
     visit: { position: 'absolute', left: 64, right: 8, boxSizing: 'border-box', overflow: 'hidden', padding: 4, borderRadius: 4, cursor: 'grab' },
 })
@@ -276,7 +270,7 @@ const Day = (props: { date: Date; onMove: (record: IRecord, start: Date, end: Da
     const onDragStart = (event: React.DragEvent, record: IRecord) => event.dataTransfer.setData('text/plain',
         JSON.stringify({ id: record.getRecordId(), offset: event.clientY - event.currentTarget.getBoundingClientRect().top }))
 
-    return <div className={styles.day} onDragOver={event => event.preventDefault()} onDrop={onDrop}>
+    return <Flex.Fill minWidth={200} className={styles.day} onDragOver={event => event.preventDefault()} onDrop={onDrop}>
         {Array.from({ length: LAST_HOUR - FIRST_HOUR }, (_, index) => <div key={index} className={styles.hour}>{getHourText(FIRST_HOUR + index)}</div>)}
         {provider.getRecords().filter(record => record.getValue('start')?.toDateString() === props.date.toDateString()).map(record => {
             const top = getTop(record.getValue('start'))
@@ -285,7 +279,7 @@ const Day = (props: { date: Date; onMove: (record: IRecord, start: Date, end: Da
                 {record.getNamedReference().name}
             </div>
         })}
-    </div>
+    </Flex.Fill>
 }
 ```
 
@@ -296,9 +290,8 @@ const Day = (props: { date: Date; onMove: (record: IRecord, start: Date, end: Da
 When the control needs more than the provider's records, or code outside must reach it, give it a **runtime**: a class with the state and the logic, drawn in a `RuntimeHost`. The host shows a spinner while `onInit` runs, the error with **Try again** when it throws, an overlay while `execute` runs and a dialog when that fails. Here the board also loads how many cards a lane takes. `BoardLanes` stands for the board above, with `move` handed in as a prop.
 
 ```tsx
-import { mergeStyles } from '@fluentui/react'
 import {
-    HookRegistry, Runtime, RuntimeHost, useDatasetControl, useEventEmitter, useLatest, useProvideService, useRerender, useRuntime,
+    Flex, HookRegistry, Runtime, RuntimeHost, useDatasetControl, useEventEmitter, useLatest, useProvideService, useRerender, useRuntime,
     type IEventSubscriber, type IHookPoint, type IRuntime,
 } from '@talxis/frontend'
 import { EventEmitter, type IRecord } from '@talxis/frontend/data'
@@ -379,11 +372,11 @@ class BoardRuntime extends Runtime implements IBoard {
     }
 }
 
-const FILL_CLASS = mergeStyles({ display: 'flex', flexDirection: 'column', flexGrow: 1, minHeight: 0 })
+const HOST_COMPONENTS = { container: { onRender: (props: React.HTMLAttributes<HTMLDivElement>) => <Flex.Column {...props} fill /> } }
 
 export const Board = (props: IBoardProps) => {
     const propsRef = useLatest(props)
-    return <RuntimeHost.Root createRuntime={() => new BoardRuntime({ getProps: () => propsRef.current })} className={FILL_CLASS}
+    return <RuntimeHost.Root createRuntime={() => new BoardRuntime({ getProps: () => propsRef.current })} components={HOST_COMPONENTS}
         onSetup={board => propsRef.current.onSetup?.(board)}>
         <BoardMount {...props} />
     </RuntimeHost.Root>
@@ -403,7 +396,7 @@ const BoardMount = (props: IBoardProps) => {
 - `createRuntime` is called once per mount. Read props through a getter, as above; what must change what is loaded calls `board.reload()`, or remounts with a `key`.
 - A new runtime starts empty. Keep what the user picked in the store of `useControlStateStore(stateKey)`, read above the host and handed to the constructor (`talxis-frontend-state.md`).
 - `useProvideService(control.controls, 'board', board)` lets a module reach the board: `control.controls.observe('board', board => ...)`. The page reaches it through `onSetup`.
-- The host's box has `position: relative` and no height: give it a `className` that fills.
+- The host's box is as tall as its content: draw it as a `Flex.Column` with `fill`, as above.
 
 | `RuntimeHost.Root` prop | Does |
 |---|---|
@@ -454,11 +447,14 @@ All come from `@talxis/frontend` and draw in the theme. Where there is a `.Root`
 |---|---|
 | `Card.Root`, `Card.Header` (`.Start`, `.End`), `Card.Body`, `Card.Footer` (`.Start`, `.End`) | `children`, `className`, `components: { onRender(divProps) }` and nothing else: `onClick`, `style`, `role` or `draggable` go on the element in `onRender`, as above |
 | `Card.Title` | The same and `nowrap` (one line with an ellipsis) |
+| `Card.Ui.Container`, `.Header`, `.Title`, `.Body`, `.Footer` | The same looks without the rows, for a header or footer you lay out yourself |
 | `Field.List` | `children`: the rows below, one under another |
 | `Field.Value` | `label`, `iconName?`, `children`: a label and its value, read-only |
 | `Field.OptionSet` | `label`, `color?`, `className?`: the tag the grid draws options as |
 | `Field.DateRange` | `range`, `duration?`, both texts you format |
 | `Field.Progress` | `percent` (0 to 100), `text`, `color?` |
+
+A card is as tall as its content. `Card.Header` and `Card.Footer` are `FitRow`s (`talxis-frontend-design.md`, "Keep a row on one line"); a header with only a title needs no `.Start`. `Card.Body` is a plain padded box: put more than one thing in a `Flex.Column` with a `gap`.
 
 | Loading, empty, failed | Props |
 |---|---|

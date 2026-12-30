@@ -1,7 +1,7 @@
-import { useMemo, useRef } from "react";
+import { useRef } from "react";
+import { Flex, IFlexRenderProps } from "@ui/layout";
 import type { IUiCommand } from "@ui";
 import { ColumnsPanelComponents, IColumnsPanelComponents } from "./components";
-import { getColumnsPanelStyles } from "./styles";
 import { PanelFooter } from "./footer";
 import { PanelDrawer } from "./drawer";
 import { PanelCommands } from "./commands";
@@ -30,8 +30,9 @@ export interface IColumnsPanelProps {
 
 const ColumnsPanelRoot = (props: IColumnsPanelProps) => {
     const components = { ...ColumnsPanelComponents, ...props.components };
-    const styles = useMemo(() => getColumnsPanelStyles(), []);
     const contentRef = useRef<HTMLDivElement>(null);
+    const onRenderContent = ({ className, children }: IFlexRenderProps) => components.onRenderContent({ className: className!, contentRef, children });
+
     return components.onRender({
         title: props.title,
         contentRef,
@@ -43,14 +44,10 @@ const ColumnsPanelRoot = (props: IColumnsPanelProps) => {
             onSave={props.onSave}
             onCancel={props.onDismiss}
             components={components.footer} />,
-        children: components.onRenderContent({
-            className: styles.content,
-            contentRef,
-            children: <>
-                {components.onRenderCommands({ className: styles.commands, commands: props.commands ?? [] })}
-                {props.children}
-            </>,
-        }),
+        children: <Flex.Column gap={12} components={{ onRender: onRenderContent }}>
+            {components.onRenderCommands({ className: '', commands: props.commands ?? [] })}
+            {props.children}
+        </Flex.Column>,
     });
 };
 

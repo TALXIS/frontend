@@ -1,4 +1,5 @@
 import { Fragment, useMemo } from "react";
+import { Flex } from "../../layout";
 import { INotificationCardComponents, NotificationCardComponents } from "./components";
 import { getNotificationCardStyles } from "./styles";
 
@@ -35,12 +36,11 @@ export const NotificationCardRoot = (props: INotificationCardProps) => {
         })}
     </Fragment>;
 
-    return components.onRender({
-        className: styles.root,
-        children: <>
-            {title && components.onRenderTitle({ className: styles.title, text: title, hasMessage: !!message })}
-            {message && components.onRenderMessage({ text: message })}
-            {actions.length > 0 && components.onRenderActions({ className: asLinks ? styles.links : styles.buttons, children: actions.map(renderAction) })}
-        </>,
-    });
+    const actionsLayout = asLinks ? { wrap: true, gap: '4px 12px' } : { justify: 'end' as const, gap: 8 };
+
+    return <Flex.Column gap={8} components={{ onRender: components.onRender }}>
+        {title && components.onRenderTitle({ className: styles.title, text: title, hasMessage: !!message })}
+        {message && components.onRenderMessage({ text: message })}
+        {actions.length > 0 && <Flex.Row {...actionsLayout} className={styles.actions} components={{ onRender: components.onRenderActions }}>{actions.map(renderAction)}</Flex.Row>}
+    </Flex.Column>;
 };

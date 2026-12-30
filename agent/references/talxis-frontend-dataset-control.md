@@ -9,7 +9,6 @@
 
 ```tsx
 import ReactDOM from 'react-dom'
-import { mergeStyles } from '@fluentui/react'
 import { App, createFilteringModule, createRowSelectionModule, createSortingModule, DatasetControl, Grid } from '@talxis/frontend'
 import type { IDatasetControlView, IDatasetControlViewDefinition, IDatasetControlViewsStore } from '@talxis/frontend'
 import { DataTypes, DateTimeBehavior, MemoryDataProvider, Operators, Type } from '@talxis/frontend/data'
@@ -92,12 +91,10 @@ const Deals = () => <DatasetControl.Root onLoad={loadDeals} height='100%'>
     </DatasetControl.Footer>
 </DatasetControl.Root>
 
-const APP_CLASS = mergeStyles({ height: '100%', display: 'flex', flexDirection: 'column' })
-
-ReactDOM.render(<App className={APP_CLASS}><Deals /></App>, document.getElementById('root'))
+ReactDOM.render(<App><Deals /></App>, document.getElementById('root'))
 ```
 
-`height='100%'` fills the parent, which needs a height of its own (`talxis-frontend-design.md`, "Fill the window"). A fixed `height='480px'` works anywhere. Without `height` the list is as tall as its records.
+`height='100%'` fills `App`, or a `Flex.Fill` beside other parts (`talxis-frontend-design.md`, "Fill the window"). A fixed `'480px'` works anywhere. Without one the list is as tall as its records.
 
 ## Which parts to place
 
@@ -117,7 +114,7 @@ Only the parts you write are drawn. Each reads the control by itself; none takes
 
 - `Header` and `Footer` have `Start` and `End` sides. Any part, or your own component, works on any side, in the order written.
 - Quick find searches on Enter or the magnifier, not while typing, and goes to page 1. It says "Search records..."; name the records with the metadata `DisplayCollectionName: 'deals' as never` (a string at run time, whatever its type says).
-- When the header gets too narrow, the ribbon and Edit columns show icons only and quick find becomes a button. You do nothing for it. Your own button does the same as `<DatasetControl.Ui.Header.Button text='Export' iconName='Download' onClick={onExport} />`.
+- When the header gets too narrow, the ribbon and Edit columns show icons only and quick find becomes a button. Your own button does the same as `<DatasetControl.Ui.Header.Button text='Export' iconName='Download' onClick={onExport} />`.
 - While a load runs a skeleton replaces **all** children, and an error replaces them when it fails. Put a page title or a button that must stay visible outside `DatasetControl.Root`.
 
 ## Load: what `onLoad` returns
@@ -165,12 +162,14 @@ Every load builds a new `IDatasetControl`, so keep the latest one from `onSetup`
 ```tsx
 const DealsPage = () => {
     const controlRef = useRef<IDatasetControl>()
-    return <>
-        <DefaultButton text='Reload' onClick={() => controlRef.current?.reload()} />
-        <DatasetControl.Root onLoad={loadDeals} height='480px' onSetup={control => { controlRef.current = control }}>
-            <DatasetControl.Body><Grid.ClientSide /></DatasetControl.Body>
-        </DatasetControl.Root>
-    </>
+    return <Flex.Root>
+        <Flex.Row padding={8}><DefaultButton text='Reload' onClick={() => controlRef.current?.reload()} /></Flex.Row>
+        <Flex.Fill>
+            <DatasetControl.Root onLoad={loadDeals} height='100%' onSetup={control => { controlRef.current = control }}>
+                <DatasetControl.Body><Grid.ClientSide /></DatasetControl.Body>
+            </DatasetControl.Root>
+        </Flex.Fill>
+    </Flex.Root>
 }
 ```
 
@@ -402,15 +401,17 @@ Anything that reads the provider can be the body. Paging, quick find, views and 
 
 ```tsx
 import { Text } from '@fluentui/react'
-import { Card, DatasetControl, useDataProviderEvents } from '@talxis/frontend'
+import { Card, DatasetControl, Flex, useDataProviderEvents } from '@talxis/frontend'
 
 const DealCards = () => {
     const provider = useDataProviderEvents(['onNewDataLoaded', 'onRecordColumnValueChanged'])
     return <DatasetControl.EmptyState>
-        {provider.getRecords().map(deal => <Card.Root key={deal.getRecordId()}>
-            <Text>{deal.getFormattedValue('name')}</Text>
-            <Text>{deal.getFormattedValue('value')}</Text>
-        </Card.Root>)}
+        <Flex.Column fill gap={8} padding={8} overflow='auto'>
+            {provider.getRecords().map(deal => <Card.Root key={deal.getRecordId()}>
+                <Card.Header><Card.Title>{deal.getFormattedValue('name')}</Card.Title></Card.Header>
+                <Card.Body><Text>{deal.getFormattedValue('value')}</Text></Card.Body>
+            </Card.Root>)}
+        </Flex.Column>
     </DatasetControl.EmptyState>
 }
 ```
@@ -461,7 +462,7 @@ const DealsPagination = () => <DatasetControl.Pagination components={{
 | Part | Slots |
 |---|---|
 | `Root` | `container.onRender`; `skeleton.onRender`; `mountError.onRender({ title, details?, onOpenDetails?, onRetry? })`; `loadingOverlay`; `executeError.onRender({ failures, onDismiss })` |
-| `Header`, `Header.Start`, `Header.End`, `Body`, `Footer`, `Footer.Start`, `Footer.End` | `onRender(div props)`. A replaced `Header` must still draw `<WrapCompactProvider {...props} />`, or it never turns compact |
+| `Header`, `Header.Start`, `Header.End`, `Body`, `Footer`, `Footer.Start`, `Footer.End` | `onRender(div props)`: spread them onto your box |
 | `ViewSwitcher` | `onRender`, a menu button |
 | `Ribbon` | `commandBar`, `shimmer`, `mountError`, `executeError`, `container` (`talxis-frontend-ribbon.md`) |
 | `QuickFind` | `onRender`, `onRenderTextField({ text, placeholder, disabled, onTextChange, onSearch, onClear? })`, `compact.onRender`, `callout.onRender`, `callout.columnList`, `callout.likeWarning` |

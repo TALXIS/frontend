@@ -91,7 +91,7 @@ const Page = () => {
 ReactDOM.render(<App labels={{ labels: LABELS }}><Page /></App>, document.getElementById('root'))
 ```
 
-`App` replaces `PcfContextProvider`, `useControlTheme` with its `ThemeProvider`, and `initializeIcons()`. In a PCF the root is `PcfApp` (`talxis-frontend-upgrade-core.md`, "The root of a PCF").
+`App` replaces `PcfContextProvider`, `useControlTheme` with its `ThemeProvider`, and `initializeIcons()`. It also lays the page out: it covers the browser window and stacks its children, so the page's own CSS for a full height goes, and a button directly in it is as wide as the window. An app that is only a part of a page needs a `height`, such as `'auto'` for as tall as its content (`talxis-frontend-design.md`, "Fill the window"). In a PCF the root is `PcfApp` (`talxis-frontend-upgrade-core.md`, "The root of a PCF").
 
 ## Where the usual imports went
 
@@ -99,7 +99,7 @@ Everything comes from `@talxis/frontend`, except the data types and providers, w
 
 | 1.x | 2.x | How |
 |---|---|---|
-| `PcfContextProvider` | `App` | In a PCF `PcfApp`. `usePcfContext()` keeps its name |
+| `PcfContextProvider` | `App` | In a PCF `PcfApp`. On a part of a page `App` with a `height`. `usePcfContext()` keeps its name |
 | `useControlTheme` | `useTheme` | No argument: it reads the theme above. From `@talxis/frontend`, not Fluent |
 | `TextField`, `Decimal`, `DateTime`, `OptionSet`, `MultiSelectOptionSet`, `TwoOptions`, `Duration`, `Lookup`, `NestedControlRenderer` | same names | Same parameters and outputs; `translations` props are gone |
 | `Form` | `Form` | `strategy` becomes `onLoad`, which returns `{ record }` |

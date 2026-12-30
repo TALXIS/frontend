@@ -1,6 +1,7 @@
 import { ReactNode, useMemo } from "react";
 import { getClassNames } from "@core";
 import { useTheme } from "@theme";
+import { Flex } from "@ui";
 import { ICardComponents, CardComponents } from "./components";
 import { getCardStyles } from "./styles";
 
@@ -18,5 +19,5 @@ export const Container = (props: ICardProps) => {
     const components = { ...CardComponents, ...props.components };
     const theme = useTheme();
     const styles = useMemo(() => getCardStyles(theme), [theme]);
-    return components.onRender({ className: getClassNames([styles.card, props.className]), children: props.children });
+    return <Flex.Root direction="column" className={getClassNames([styles.card, props.className])} components={{ onRender: components.onRender }}>{props.children}</Flex.Root>;
 };

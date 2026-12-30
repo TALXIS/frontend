@@ -1,6 +1,6 @@
 import React from 'react'
 import { DefaultButton, Text } from '@fluentui/react'
-import { FitRow, useCompact } from '@talxis/frontend'
+import { Flex, FitRow, useCompact } from '@talxis/frontend'
 
 const Command = (props: { icon: string; text: string; onClick?: () => void }) => {
     const isCompact = useCompact()
@@ -8,7 +8,7 @@ const Command = (props: { icon: string; text: string; onClick?: () => void }) =>
 }
 
 const GridExample = () => <FitRow.Root>
-    <FitRow.Item minWidth={80}><Text nowrap>Contoso Ltd., purchase order for the Brno office</Text></FitRow.Item>
+    <FitRow.Item><Flex.Shrink minWidth={80}><Text nowrap>Contoso Ltd., purchase order for the Brno office</Text></Flex.Shrink></FitRow.Item>
     <FitRow.Item><Command icon='Edit' text='Edit' /></FitRow.Item>
     <FitRow.Item><Command icon='Share' text='Share' /></FitRow.Item>
 </FitRow.Root>

@@ -1,6 +1,7 @@
-import { css } from "@fluentui/react";
 import { ReactNode, useMemo } from 'react';
+import { getClassNames } from "@core";
 import { useTheme } from '@theme';
+import { Flex, IFlexRenderProps } from "@ui/layout";
 import type { ICoordinates } from '../../../../interfaces';
 import { GoogleMapComponents, IGoogleMapComponents } from './components';
 import { getGoogleMapStyles } from './styles';
@@ -26,16 +27,17 @@ const GoogleMapRoot = (props: IGoogleMapProps) => {
     const components = { ...GoogleMapComponents, ...props.components };
     const theme = useTheme();
     const styles = useMemo(() => getGoogleMapStyles(), []);
-    return components.onRender({
-        className: css(styles.map, props.className),
+    const onRender = ({ className, children }: IFlexRenderProps) => components.onRender({
+        className: className!,
         center: props.defaultCenter,
         zoom: props.defaultZoom,
         minZoom: props.minZoom,
         maxZoom: props.maxZoom,
         mapId: props.mapId,
         colorScheme: theme.isInverted ? 'dark' : 'light',
-        children: props.children,
+        children,
     });
+    return <Flex.Fill className={getClassNames([styles.map, props.className])} components={{ onRender }}>{props.children}</Flex.Fill>;
 };
 
 /** A Google map without its default controls, dark on a theme with a dark background. */

@@ -1,5 +1,6 @@
-import { css } from "@fluentui/react";
 import { ReactNode, useMemo } from 'react';
+import { getClassNames } from "@core";
+import { Flex, IFlexRenderProps } from "@ui/layout";
 import type { ICoordinates } from '../../../../interfaces';
 import { ILeafletMapComponents, LeafletMapComponents } from './components';
 import { getLeafletMapStyles } from './styles';
@@ -29,17 +30,18 @@ const DEFAULT_MAX_ZOOM = 18;
 const LeafletMapRoot = (props: ILeafletMapProps) => {
     const components = { ...LeafletMapComponents, ...props.components };
     const styles = useMemo(() => getLeafletMapStyles(), []);
-    return components.onRender({
-        className: css(styles.map, props.className),
+    const onRender = ({ className, children }: IFlexRenderProps) => components.onRender({
+        className: className!,
         center: props.defaultCenter,
         zoom: props.defaultZoom,
         minZoom: props.minZoom,
         maxZoom: props.maxZoom,
-        children: <>
-            {components.onRenderTileLayer({ url: props.tileUrl, attribution: props.attribution, maxZoom: props.maxZoom ?? DEFAULT_MAX_ZOOM })}
-            {props.children}
-        </>,
+        children,
     });
+    return <Flex.Fill className={getClassNames([styles.map, props.className])} components={{ onRender }}>
+        {components.onRenderTileLayer({ url: props.tileUrl, attribution: props.attribution, maxZoom: props.maxZoom ?? DEFAULT_MAX_ZOOM })}
+        {props.children}
+    </Flex.Fill>;
 };
 
 /** A Leaflet map over a tile layer; it needs the module, or Leaflet's CSS imported by the app. */

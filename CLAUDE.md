@@ -116,8 +116,8 @@ If not, delete it.
 | `labels` | The labels framework: `defineLabels`, `LabelsProvider`, `useLabels`, `LabelsService` |
 | `pcf` | The PCF contract: `context/`, `interfaces/`, `control/` (`useControl`…), `xrm/` shims |
 | `theme` | Themes, colours, theme builder |
-| `app` | `App`: the providers every host wraps its tree in |
 | `ui` | UI that takes only props, shared by more than one widget |
+| `app` | `App`: the providers every host wraps its tree in |
 | `fields` | Field controls and the nested control renderer |
 | `data` | Data provider context |
 | `controls` | Widgets: `runtime-host` → `ribbon` → `dataset-control` → `grid` → `checklist`/`task-grid`; `card` → `form-v2`/`map`/`task-grid`; `form`, `isolated-frame` |
@@ -312,6 +312,27 @@ export * from './ComponentName';
 - Build styles with `mergeStyleSets` from `@fluentui/react`.
 - Name the style factory `get<ComponentName>Styles`.
 - Call the style factory inside `useMemo`.
+
+### Layout
+
+Every flex layout is built from `Flex` (`@ui/layout`), in the library and in Storybook examples. Never write
+`display: 'flex'`, `flex`, `flexGrow`, `alignItems` or `gap` in a `styles.ts` for it.
+
+| Need | Use |
+|---|---|
+| Start a layout: a control's outer box, a page, a dialog's or panel's content | `Flex.Root`, with the control's `height` |
+| Parts side by side, or stacked | `Flex.Row`, `Flex.Column`; `fill` takes the space left |
+| One part that takes the space left | `Flex.Fill`, `grow` for a bigger share |
+| One part that gives way first, such as a title | `Flex.Shrink` |
+| A row that turns compact, then wraps | `FitRow`, only in an adapter |
+| A box another library or the host draws | `getFlexStyles`, `getFlexFillStyles` in `styles.ts` |
+
+- Every level above the part that scrolls has `fill` or a height; only that part gets `overflow='auto'`.
+- `Fill` and `Shrink` go directly in a Root, Row, Column or `FitRow` item; a plain `div` between breaks the chain.
+- A component that fills its place starts with `Flex.Root`; its parent makes the place with `Flex.Fill`.
+- Draw a slot's box through the block: `<Flex.Column components={{ onRender: components.onRender }}>`, no extra `div`.
+- `styles.ts` keeps what is not layout: colours, borders, `position`, fixed sizes. Without any, there is no file.
+- Exception: inside grid cells and field controls write the CSS by hand; there are hundreds on the screen.
 
 ### Overridable UI
 

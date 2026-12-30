@@ -12,7 +12,7 @@ npm install @talxis/frontend @fluentui/react@8.121.5 react@17 react-dom@17
 npm install --save-dev typescript vite @vitejs/plugin-react @types/react@17 @types/react-dom@17
 ```
 
-`index.html` gives the page its height; every control that fills the window needs it:
+`index.html`:
 
 ```html
 <!doctype html>
@@ -21,7 +21,6 @@ npm install --save-dev typescript vite @vitejs/plugin-react @types/react@17 @typ
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Orders</title>
-    <style>html, body, #root { height: 100%; margin: 0; }</style>
   </head>
   <body>
     <div id="root"></div>
@@ -34,22 +33,20 @@ npm install --save-dev typescript vite @vitejs/plugin-react @types/react@17 @typ
 
 ```tsx
 import ReactDOM from 'react-dom'
-import { mergeStyles } from '@fluentui/react'
 import { App } from '@talxis/frontend'
 import { Orders } from './Orders'
 
-const APP_CLASS = mergeStyles({ height: '100%', display: 'flex', flexDirection: 'column' })
 //dates, numbers and money in the user's culture; the wording stays English
 const USER_SETTINGS = { formatInfoCultureName: navigator.language }
 
-ReactDOM.render(<App className={APP_CLASS} userSettings={USER_SETTINGS}><Orders /></App>, document.getElementById('root'))
+ReactDOM.render(<App userSettings={USER_SETTINGS}><Orders /></App>, document.getElementById('root'))
 ```
 
-`Orders` is the list in `talxis-frontend.md`, "3. How the pieces fit", with `height='100%'`.
+`Orders` is the list in `talxis-frontend.md`, "3. How the pieces fit". `App` covers the browser window, and the list fills it.
 
 `tsconfig.json`: `"strict": true`, `"jsx": "react-jsx"`, `"moduleResolution": "bundler"`, `"skipLibCheck": true`. When it sets `types`, add `"powerapps-component-framework"` and `"xrm"` to the list: the package installs them, and column and record types need them.
 
-CSS: none to import, except `import 'leaflet/dist/leaflet.css'` for `Map.Leaflet`. The grid and the Gantt bring their own.
+CSS: none to write or import, except `import 'leaflet/dist/leaflet.css'` for `Map.Leaflet`. The grid and the Gantt bring their own.
 
 ## React version
 
@@ -80,21 +77,19 @@ A code app (`power.config.json`, `@microsoft/power-apps`) is a React app like an
 3. Make `App` the root, with your router and query provider inside it:
 
 ```tsx
-import { mergeStyles } from '@fluentui/react'
 import { App } from '@talxis/frontend'
 import { RouterProvider } from 'react-router-dom'
 import { router } from './router'
 
-const APP_CLASS = mergeStyles({ height: '100%', display: 'flex', flexDirection: 'column' })
 const USER_SETTINGS = { formatInfoCultureName: navigator.language }
 
-export const Root = () => <App className={APP_CLASS} userSettings={USER_SETTINGS}>
+export const Root = () => <App userSettings={USER_SETTINGS}>
     <RouterProvider router={router} />
 </App>
 ```
 
 4. In `src/router.tsx` remove the `setHostNavigate` call. Keep the lines that work out `basename`: the app does not route without them inside Power Apps.
-5. Replace `src/index.css` with `html, body, #root { height: 100%; margin: 0; }`.
+5. Delete `src/index.css` and its import: `App` needs no CSS on the page.
 6. Build before you go on.
 
 The host hands the library nothing about the user, so the culture is yours to set, as above. To follow the user's dark mode, pass `App` a dark `appTheme` (`talxis-frontend-theming.md`).
@@ -114,6 +109,8 @@ window.Xrm = window.parent.Xrm
 ReactDOM.render(<App><Page /></App>, document.getElementById('root'))
 ```
 
+`App` fills the frame the page is shown in. In a frame that is resized to its content give it `height='auto'`.
+
 ## `App`
 
 | Prop | Type | Left out |
@@ -122,9 +119,10 @@ ReactDOM.render(<App><Page /></App>, document.getElementById('root'))
 | `labels` | `{ labels }` or `{ service }` | The controls' English wording (`talxis-frontend-localization.md`) |
 | `appTheme` | `ITheme` | Fluent's default blue on white (`talxis-frontend-theming.md`) |
 | `stateStore` | `IStateStore` | A store in memory, gone on reload (`talxis-frontend-state.md`) |
+| `height` | `string` | It covers the browser window. For an app that is a part of a page: `'400px'`, `'100%'` or `'auto'` (`talxis-frontend-design.md`, "Fill the window") |
 | `className` | `string` | On the `div` that `App` paints |
 
-Render `App` once, around everything. It also loads Fluent's icons, so never call `initializeIcons()`. It is made of `PcfContextProvider`, `StateProvider`, `AppThemeProvider` and `LabelsProvider`; use one of those inside the app only for a part that differs, such as `LabelsProvider` for other wording or `PcfContextProvider` for another culture. A control without them throws, for example *need an AppThemeProvider above them*.
+Render `App` once, around everything. It stacks its children in a column, like a `Flex.Root` (`talxis-frontend-design.md`), and scrolls when they do not fit. It also loads Fluent's icons, so never call `initializeIcons()`. It is made of `PcfContextProvider`, `StateProvider`, `AppThemeProvider` and `LabelsProvider`; use one of those inside the app only for a part that differs, such as `LabelsProvider` for other wording or `PcfContextProvider` for another culture. A control without them throws, for example *need an AppThemeProvider above them*.
 
 A mounted control keeps the theme, culture and labels it started with. After changing one, remount it with a new `key`.
 
@@ -200,4 +198,5 @@ Two boxes stay the browser's, because the library opens them itself: the questio
 - **Squares instead of icons**: something is drawn outside `App`, or in an iframe without its own `App`.
 - **"Hooks can only be called inside the body of a function component"**: two copies of React, usually from linking the library locally.
 - **A watermark and red *AG Grid Enterprise* lines in the console**: a grid feature that needs a licence key (`talxis-frontend-grid.md`, "Licence").
-- **A control that is one row high or empty**: a box above it has no height (`talxis-frontend-design.md`, "Fill the window").
+- **A control that is one row high or empty**: a box above it has neither `fill` nor a height (`talxis-frontend-design.md`, "Fill the window").
+- **The app hides the rest of the page**: it is a part of a page and `App` has no `height`.

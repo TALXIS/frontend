@@ -1,5 +1,6 @@
 import { mergeStyleSets } from "@fluentui/react";
 import { ITheme } from "@theme";
+import { getFlexStyles } from "../../layout";
 
 export const getPanelStyles = (theme: ITheme) => {
     return mergeStyleSets({
@@ -10,18 +11,11 @@ export const getPanelStyles = (theme: ITheme) => {
             padding: '12px 15px'
         },
         scrollableContent: {
-            flexGrow: 1,
-            overflowX: 'hidden',
-            display: 'flex',
-            flexDirection: 'column',
-            flex: 1
+            ...getFlexStyles({ direction: 'column', fill: true }),
+            overflowX: 'hidden'
         },
         content: {
-            flexGrow: 1,
-            display: 'flex',
-            flexDirection: 'column',
-            minHeight: 0,
-            padding: 0
+            ...getFlexStyles({ direction: 'column', fill: true, padding: 0 })
         },
         commands: {
             paddingTop: 16,
@@ -40,9 +34,6 @@ export const getPanelStyles = (theme: ITheme) => {
             whiteSpace: 'normal'
         },
         body: {
-            flex: 1,
-            overflow: 'auto',
-            padding: 15,
             scrollbarWidth: 'thin'
         }
     });

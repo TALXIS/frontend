@@ -158,7 +158,9 @@ const LANGUAGES = {
 const LocalizedApp = (props: { children: React.ReactNode }) => {
     const [language, setLanguage] = React.useState<keyof typeof LANGUAGES>('en')
     return <App userSettings={LANGUAGES[language].userSettings} labels={LANGUAGES[language]}>
-        <DefaultButton text={language === 'en' ? 'Čeština' : 'English'} onClick={() => setLanguage(language === 'en' ? 'cs' : 'en')} />
+        <Flex.Row justify='end' padding={8}>
+            <DefaultButton text={language === 'en' ? 'Čeština' : 'English'} onClick={() => setLanguage(language === 'en' ? 'cs' : 'en')} />
+        </Flex.Row>
         <React.Fragment key={language}>{props.children}</React.Fragment>
     </App>
 }

@@ -1,15 +1,11 @@
 import { mergeStyleSets } from '@fluentui/react';
+import { getFlexStyles } from '@ui/layout';
 
 export const getPcfReactEntryStyles = (height?: string) => mergeStyleSets({
     container: {
-        display: 'flex',
-        flexDirection: 'column',
+        ...getFlexStyles({ direction: 'column', height }),
         flexGrow: 1,
-        height,
         minHeight: 0,
         maxHeight: height,
-    },
-    frameRoot: {
-        height: '100%',
     },
 });

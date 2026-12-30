@@ -2,6 +2,7 @@ import * as React from 'react';
 import { useMemo } from 'react';
 import { concatStyleSetsWithProps, IPanelProps, IPanelStyleProps, IPanelStyles, Panel as PanelBase } from "@fluentui/react";
 import { ThemeContext, ThemeProvider, useAppTheme } from "@theme";
+import { Flex } from '../../layout';
 import { getPanelStyles } from './styles';
 
 /** A panel drawn in the application's theme rather than in the one it was opened from. */
@@ -20,9 +21,9 @@ export const Panel = (props: IPanelProps & { children?: React.ReactNode }) => {
             //Fluent's layer otherwise hides mouse events from document listeners
             layerProps={{ eventBubblingEnabled: true, ...panelProps.layerProps }}
         >
-            <ThemeProvider theme={theme} className={styles.body}>
+            <Flex.Fill overflow='auto' padding={15} className={styles.body} components={{ onRender: boxProps => <ThemeProvider {...boxProps} theme={theme} /> }}>
                 {children}
-            </ThemeProvider>
+            </Flex.Fill>
         </PanelBase>
     </ThemeContext>;
 };

@@ -152,7 +152,10 @@ export const getIntroductionPageStyles = (theme: ITheme) => {
         startPreview: {
             flex: '1 1 0',
             minWidth: 0,
-            padding: 8,
+            minHeight: 240,
+            margin: 8,
+            //the app covers its window, which this box stands in for
+            contain: 'layout',
         },
         section: {
             display: 'flex',

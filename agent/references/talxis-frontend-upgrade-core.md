@@ -74,19 +74,19 @@ export class NoteField implements ComponentFramework.StandardControl<IInputs, IO
 ```
 
 - `PcfApp` brings the context, the host's theme, the labels from the PCF's resx, the state store and Fluent's icons. It shows an error message when something inside throws.
-- It draws no element. The `className` of `ThemeWrapper` goes on a `ThemeProvider` of `@talxis/frontend` inside it.
+- It draws no element. The `className` of `ThemeWrapper` goes on a `ThemeProvider` of `@talxis/frontend` inside it, and a layout in it starts with a `Flex.Root` (`talxis-frontend-pcf.md`, "Set the height").
 - Pass no `context` prop down: read it with `usePcfContext()`. The PCF's own `context` does not fit a field control, because its `formatting` is not the library's.
 - Pass `state`, and hand it back in `destroy` after unmounting, or users lose their columns, sorting and page.
 - `PcfReactEntry` does all of this for you, also in an iframe: `talxis-frontend-pcf.md`.
 
-In a React app, `<PcfContextProvider userSettings>` with everything in it becomes `<App userSettings>`: the example in `talxis-frontend-upgrade.md`.
+In a React app, `<PcfContextProvider userSettings>` with everything in it becomes `<App userSettings>`: the example in `talxis-frontend-upgrade.md`. It covers the browser window; one around a part of a page needs a `height`.
 
 ## Names
 
 | 1.x | 2.x | Do |
 |---|---|---|
 | `PcfContextProvider` with `context` | `PcfApp` | At the root of a PCF. Deeper in the tree, for a changed context, `PcfHostContextProvider context` |
-| `PcfContextProvider` without `context` | `App` | 2.x still has a `PcfContextProvider`, but it takes only `userSettings` and gives no theme or labels |
+| `PcfContextProvider` without `context` | `App` | 2.x still has a `PcfContextProvider`, but it takes only `userSettings` and gives no theme or labels. `App` covers the window unless it has a `height` |
 | `usePcfContext` | `usePcfContext` | Returns `IPcfContext`: the PCF context with the library's `formatting` |
 | `IContext` | `IPcfContext` | |
 | `useControlTheme(fluentDesignLanguage)` | `useTheme()` | "The theme" |

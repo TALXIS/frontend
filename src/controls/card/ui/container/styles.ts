@@ -2,8 +2,6 @@ import { ITheme, mergeStyleSets } from "@fluentui/react";
 
 export const getCardStyles = (theme: ITheme) => mergeStyleSets({
     card: {
-        display: 'flex',
-        flexDirection: 'column',
         borderRadius: 8,
         border: `1px solid ${theme.palette.neutralLight}`,
         backgroundColor: theme.semanticColors.bodyBackground,

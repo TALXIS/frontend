@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import type { IOptionSet } from "@fields/option-set";
 import type { IDataProvider } from "@talxis/client-libraries";
 import { Grid } from "@controls/grid";
+import { Flex } from "@ui/layout";
 import { Select } from "../select";
 import { IFilterComponents, FilterComponents } from "./components";
 import { getFilterStyles } from "./styles";
@@ -47,36 +48,33 @@ const FilterRoot = (props: IFilterProps) => {
     const styles = useMemo(() => getFilterStyles(), []);
 
     return <Grid.Filtering.Ui.Callout anchor={props.target} title={props.title} onDismiss={props.onDismiss} components={components.callout}>
-        {components.onRenderContainer({
-            className: styles.root,
-            children: <>
-                {components.onRenderOperator({ context: props.context, operators: props.operators, operator: props.operator, onChange: props.onOperatorChange })}
-                {components.onRenderValue({
-                    className: styles.value,
-                    children: <>
-                        {props.valueKind === 'records' && <Select
-                            dataProvider={props.dataProvider}
-                            value={props.records}
-                            autoFocus
-                            noRecordsFoundText={props.noRecordsFoundText}
-                            loadingText={props.loadingText}
-                            getRemoveText={props.getRemoveText}
-                            components={components.select}
-                            placeholder='---'
-                            isMenuPopup
-                            onChange={props.onRecordsChange} />}
-                        {props.valueKind === 'text' && components.onRenderText({ context: props.context, text: props.text, onChange: props.onTextChange })}
-                    </>,
-                })}
-                <FilterButtons
-                    applyText={props.applyText}
-                    clearText={props.clearText}
-                    isClearDisabled={props.isClearDisabled}
-                    onApply={props.onApply}
-                    onClear={props.onClear}
-                    components={components.buttons} />
-            </>,
-        })}
+        <Flex.Column gap={10} className={styles.root} components={{ onRender: components.onRenderContainer }}>
+            {components.onRenderOperator({ context: props.context, operators: props.operators, operator: props.operator, onChange: props.onOperatorChange })}
+            {components.onRenderValue({
+                className: styles.value,
+                children: <>
+                    {props.valueKind === 'records' && <Select
+                        dataProvider={props.dataProvider}
+                        value={props.records}
+                        autoFocus
+                        noRecordsFoundText={props.noRecordsFoundText}
+                        loadingText={props.loadingText}
+                        getRemoveText={props.getRemoveText}
+                        components={components.select}
+                        placeholder='---'
+                        isMenuPopup
+                        onChange={props.onRecordsChange} />}
+                    {props.valueKind === 'text' && components.onRenderText({ context: props.context, text: props.text, onChange: props.onTextChange })}
+                </>,
+            })}
+            <FilterButtons
+                applyText={props.applyText}
+                clearText={props.clearText}
+                isClearDisabled={props.isClearDisabled}
+                onApply={props.onApply}
+                onClear={props.onClear}
+                components={components.buttons} />
+        </Flex.Column>
     </Grid.Filtering.Ui.Callout>;
 };
 

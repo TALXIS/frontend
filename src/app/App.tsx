@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { initializeIcons, ITheme } from '@fluentui/react';
-import { IStateStore, StateProvider } from '@core';
+import { getClassNames, IStateStore, StateProvider } from '@core';
 import { ILabelsProviderSource, LabelsProvider } from '@labels';
 import { IPcfContextProviderProps, PcfContextProvider } from '@pcf';
 import { AppThemeProvider } from '@theme';
+import { Flex } from '@ui/layout';
+import { getAppStyles } from './styles';
 
 export interface IAppProps {
     /** The culture of the context, English when left out. */
@@ -14,8 +16,11 @@ export interface IAppProps {
     labels?: ILabelsProviderSource;
     /** The application's theme, which dialogs, menus and other surfaces are drawn in. */
     appTheme?: ITheme;
-    /** Put on the box painted in the application's theme. */
+    /** Added to the box painted in the application's theme. */
     className?: string;
+    /** For an app that is a part of a page, such as `400px`, `100%` or `auto`; left out, it covers the browser window. */
+    height?: string;
+    /** Stacked in a column; what does not fit scrolls. */
     children?: React.ReactNode;
 }
 
@@ -33,11 +38,12 @@ export const initializeAppIcons = (): void => {
 /** Gives a tree the PCF context, state store, theme and strings every control needs. */
 export const App = (props: IAppProps) => {
     initializeAppIcons();
+    const styles = useMemo(() => getAppStyles(props.height), [props.height]);
     return <PcfContextProvider userSettings={props.userSettings}>
         <StateProvider store={props.stateStore}>
-            <AppThemeProvider theme={props.appTheme} className={props.className}>
+            <Flex.Root height={props.height} className={getClassNames([styles.app, props.className])} components={{ onRender: boxProps => <AppThemeProvider {...boxProps} theme={props.appTheme} /> }}>
                 <LabelsProvider {...props.labels ?? NO_LABELS}>{props.children}</LabelsProvider>
-            </AppThemeProvider>
+            </Flex.Root>
         </StateProvider>
     </PcfContextProvider>;
 };

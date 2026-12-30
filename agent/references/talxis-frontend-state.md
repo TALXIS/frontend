@@ -11,7 +11,6 @@ Give each control a `stateKey`, hand `App` a store, and write the store down whe
 
 ```tsx
 import ReactDOM from 'react-dom'
-import { mergeStyles } from '@fluentui/react'
 import { App, createSortingModule, DatasetControl, Grid, StateStore } from '@talxis/frontend'
 import type { IStateDictionary } from '@talxis/frontend'
 import { DataTypes, MemoryDataProvider } from '@talxis/frontend/data'
@@ -43,13 +42,12 @@ const readState = (): IStateDictionary => {
     }
 }
 
-const APP_CLASS = mergeStyles({ height: '100%', display: 'flex', flexDirection: 'column' })
 const root = document.getElementById('root')!
 const state = readState()
 //writes into state in place
 const store = new StateStore({ state })
 
-const render = () => ReactDOM.render(<App className={APP_CLASS} stateStore={store}><Deals /></App>, root)
+const render = () => ReactDOM.render(<App stateStore={store}><Deals /></App>, root)
 
 window.addEventListener('pagehide', () => {
     //a list writes its sorting, filter and page as it unmounts

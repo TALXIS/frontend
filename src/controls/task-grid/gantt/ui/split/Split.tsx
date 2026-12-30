@@ -1,4 +1,5 @@
 import { useTheme } from "@theme";
+import { Flex, IFlexRenderProps } from "@ui/layout";
 import { ReactNode, useMemo } from "react";
 
 import { SplitComponents, ISplitComponents } from "./components";
@@ -21,15 +22,13 @@ const SplitRoot = (props: ISplitProps) => {
     const theme = useTheme();
     const styles = useMemo(() => getSplitStyles(theme), [theme]);
 
-    return components.onRender({
-        className: styles.root,
-        onResize: props.onGanttSizeChanged,
-        children: <>
-            {components.onRenderPane({ className: styles.grid, pane: 'grid', defaultSize: 100 - props.ganttSize, children: props.grid })}
-            {components.onRenderHandle({ className: styles.handle })}
-            {components.onRenderPane({ className: styles.gantt, pane: 'gantt', defaultSize: props.ganttSize, children: props.gantt })}
-        </>,
-    });
+    const onRender = ({ className, children }: IFlexRenderProps) => components.onRender({ className: className!, onResize: props.onGanttSizeChanged, children });
+
+    return <Flex.Row fill components={{ onRender }}>
+        {components.onRenderPane({ className: styles.grid, pane: 'grid', defaultSize: 100 - props.ganttSize, children: props.grid })}
+        {components.onRenderHandle({ className: styles.handle })}
+        {components.onRenderPane({ className: styles.gantt, pane: 'gantt', defaultSize: props.ganttSize, children: props.gantt })}
+    </Flex.Row>;
 };
 
 /** Two panes side by side, the grid's and the Gantt's, resizable between them. */

@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import { useLatest, useProvideService, useRerender } from "@core";
 import { useLabels } from "@labels";
-import { FitRow } from "@ui/layout";
+import { Flex } from "@ui/layout";
 import { IUiCommandGroup } from "@ui/slots";
 import { IDatasetControlView, IDatasetControlViewGroup } from "../../runtime";
 import { useDatasetControl, useDataProviderEvents } from "../root";
@@ -56,7 +56,7 @@ export const ViewSwitcherAdapter = (props: IViewSwitcherAdapterProps) => {
         : []);
 
     return <>
-        <FitRow.Item minWidth={MIN_WIDTH}>
+        <Flex.Shrink minWidth={MIN_WIDTH}>
             <DatasetControlUi.ViewSwitcher
                 text={currentView?.name ?? ''}
                 groups={[...viewGroups, { key: 'commands', commands }]}
@@ -65,7 +65,7 @@ export const ViewSwitcherAdapter = (props: IViewSwitcherAdapterProps) => {
                 onMenuOpen={rerender}
                 disabled={provider.isLoading()}
                 components={props.components} />
-        </FitRow.Item>
+        </Flex.Shrink>
         {props.children}
     </>;
 };

@@ -10,7 +10,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { DatasetColumnFilteringModel, IDatasetColumnFilteringModelEvents } from "./DatasetColumnFilteringModel";
 import { NestedControlRenderer } from "@fields/nested-control-renderer";
 import React from "react";
-import { getDatasetColumnFilteringStyles } from "./styles";
+import { Flex } from "@ui/layout";
 import { useDebouncedCallback } from "use-debounce";
 import { IConditionEvents } from "@talxis/client-libraries";
 
@@ -74,7 +74,6 @@ export const DatasetColumnFiltering = (props: IDatasetColumnFiltering) => {
 
     const conditionValue = model.getConditionValue();
     const validationResult = condition.getValidationResult();
-    const styles = useMemo(() => getDatasetColumnFilteringStyles(), []);
 
     const componentProps = onOverrideComponentProps({
         onRender: (props, defaultRender) => defaultRender(props),
@@ -87,18 +86,14 @@ export const DatasetColumnFiltering = (props: IDatasetColumnFiltering) => {
     }, [shouldRemountValueControl])
 
     return componentProps.onRender({
-        container: {
-            className: styles.datasetColumnFilteringRoot
-        },
-        valueControlsContainer: {
-            className: styles.valueControlsContainer
-        },
+        container: {},
+        valueControlsContainer: {},
         onRenderConditionOperatorControl: (props, defaultRender) => defaultRender(props),
         onRenderConditionValueControl: (props, defaultRender) => defaultRender(props),
         onRenderButtons: (props, defaultRender) => defaultRender(props),
 
     }, (props) => {
-        return <div {...props.container}>
+        return <Flex.Column gap={10} {...props.container}>
             {props.onRenderConditionOperatorControl({
                 context: context,
                 //@ts-ignore - typings
@@ -113,7 +108,7 @@ export const DatasetColumnFiltering = (props: IDatasetColumnFiltering) => {
                     }
                 },
             }, (props) => <OptionSet {...props} />)}
-            <div {...props.valueControlsContainer}>
+            <Flex.Column gap={5} {...props.valueControlsContainer}>
                 {!shouldRemountValueControl &&
                     <>
                         {
@@ -170,15 +165,13 @@ export const DatasetColumnFiltering = (props: IDatasetColumnFiltering) => {
                         }
                     </>
                 }
-            </div>
+            </Flex.Column>
             {props.onRenderButtons({
-                container: {
-                    className: styles.buttons
-                },
+                container: {},
                 onRenderApplyButton: (props, defaultRender) => defaultRender(props),
                 onRenderClearButton: (props, defaultRender) => defaultRender(props)
             }, (props) => {
-                return <div {...props.container}>
+                return <Flex.Row gap={5} {...props.container}>
                     {props.onRenderApplyButton({
                         text: labels.get('gridFiltering.apply'),
                         disabled: condition.isValueLoading(),
@@ -190,8 +183,8 @@ export const DatasetColumnFiltering = (props: IDatasetColumnFiltering) => {
                         onClick: onClear
                     }, (props) => <DefaultButton
                         {...props} />)}
-                </div>
+                </Flex.Row>
             })}
-        </div>
+        </Flex.Column>
     })
 }

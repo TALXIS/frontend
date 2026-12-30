@@ -1,6 +1,6 @@
 import React from 'react'
 import { SearchBox, Stack, Text } from '@fluentui/react'
-import { FitRow } from '@talxis/frontend'
+import { Flex, FitRow } from '@talxis/frontend'
 import { ORDERS } from './orders'
 import { ResizableBox } from './ResizableBox'
 
@@ -10,11 +10,15 @@ const GridExample = () => {
 
     return <ResizableBox min={180} max={600}>
         <FitRow.Root>
-            <FitRow.Item minWidth={80}>
-                <Text nowrap styles={{ root: { fontWeight: 600 } }}>Orders waiting for approval</Text>
+            <FitRow.Item>
+                <Flex.Shrink minWidth={80}>
+                    <Text nowrap styles={{ root: { fontWeight: 600 } }}>Orders waiting for approval</Text>
+                </Flex.Shrink>
             </FitRow.Item>
-            <FitRow.Item fill minWidth={120}>
-                <SearchBox placeholder='Search' value={query} onChange={(_, value) => setQuery(value ?? '')} />
+            <FitRow.Item>
+                <Flex.Fill minWidth={120}>
+                    <SearchBox placeholder='Search' value={query} onChange={(_, value) => setQuery(value ?? '')} />
+                </Flex.Fill>
             </FitRow.Item>
         </FitRow.Root>
         <Stack tokens={{ childrenGap: 8, padding: '12px 0 0' }}>

@@ -4,7 +4,7 @@ import { globSync } from 'glob';
 
 const SRC = path.resolve('src');
 const config = {
-    layers: ['core', 'labels', 'pcf', 'theme', 'app', 'ui', 'fields', 'data', 'controls', 'entries', 'labelSets'],
+    layers: ['core', 'labels', 'pcf', 'theme', 'ui', 'app', 'fields', 'data', 'controls', 'entries', 'labelSets'],
     folders: {
         'core/': 'core',
         'labels/sets/': 'labelSets',

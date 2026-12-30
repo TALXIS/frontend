@@ -1,5 +1,6 @@
 import { Fragment, useMemo } from "react";
 import { IColumn } from "@talxis/client-libraries";
+import { Flex } from "@ui/layout";
 import type { IQuickFindLabels } from "../../components";
 import { ColumnListComponents, IColumnListComponents } from "./components";
 import { getColumnListStyles } from "./styles";
@@ -18,13 +19,10 @@ const ColumnListRoot = (props: IColumnListProps) => {
     const components = { ...ColumnListComponents, ...props.components };
     const styles = useMemo(() => getColumnListStyles(), []);
     const { labels } = props;
-    return components.onRender({
-        className: styles.datasetControlQuickFindColumnList,
-        children: <>
-            {components.onRenderDescription({ className: styles.description, start: labels.columnsHintStart, operator: labels.columnsHintOperator, end: labels.columnsHintEnd })}
-            {props.columns.map(column => <Fragment key={column.name}>{components.onRenderColumn({ className: styles.column, text: column.displayName ?? column.name, columnName: column.name })}</Fragment>)}
-        </>,
-    });
+    return <Flex.Column components={{ onRender: components.onRender }}>
+        {components.onRenderDescription({ className: styles.description, start: labels.columnsHintStart, operator: labels.columnsHintOperator, end: labels.columnsHintEnd })}
+        {props.columns.map(column => <Fragment key={column.name}>{components.onRenderColumn({ className: styles.column, text: column.displayName ?? column.name, columnName: column.name })}</Fragment>)}
+    </Flex.Column>;
 };
 
 /** The sentence and the columns a search matches on. */

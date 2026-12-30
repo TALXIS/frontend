@@ -1,11 +1,8 @@
 import { mergeStyleSets } from "@fluentui/react";
 
-export const getContainerStyles = (height?: string) => mergeStyleSets({
+export const getContainerStyles = () => mergeStyleSets({
     datasetControlContainer: {
         position: 'relative',
-        display: 'flex',
-        flexDirection: 'column',
-        height: height,
         minHeight: 0,
     },
 });

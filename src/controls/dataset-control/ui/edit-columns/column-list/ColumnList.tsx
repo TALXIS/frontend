@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { DndContext, PointerSensor, useSensor } from "@dnd-kit/core";
 import { restrictToVerticalAxis } from "@dnd-kit/modifiers";
 import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
+import { Flex } from "@ui/layout";
 import { ListColumn } from "./column";
 import { ColumnListComponents, IColumnListComponents, IEditColumnsListColumn } from "./components";
-import { getColumnListStyles } from "./styles";
 
 /** Props for the list of chosen columns, as plain UI. */
 export interface IColumnListProps {
@@ -20,7 +20,6 @@ export interface IColumnListProps {
 
 const ColumnListRoot = (props: IColumnListProps) => {
     const components = { ...ColumnListComponents, ...props.components };
-    const styles = useMemo(() => getColumnListStyles(), []);
     const sensor = useSensor(PointerSensor);
     const rootRef = useRef<HTMLDivElement>(null);
 
@@ -32,11 +31,9 @@ const ColumnListRoot = (props: IColumnListProps) => {
 
     return <DndContext sensors={[sensor]} modifiers={[restrictToVerticalAxis]} onDragEnd={event => props.onMove(`${event.active.id}`, `${event.over?.id ?? ''}`)}>
         <SortableContext strategy={verticalListSortingStrategy} items={props.columns.map(item => item.column.name)}>
-            {components.onRender({
-                className: styles.editColumnsColumnList,
-                rootRef,
-                children: props.columns.map(item => <ListColumn key={item.column.name} {...item} components={components.column} />),
-            })}
+            <Flex.Column gap={10} components={{ onRender: ({ className, children }) => components.onRender({ className: className!, rootRef, children }) }}>
+                {props.columns.map(item => <ListColumn key={item.column.name} {...item} components={components.column} />)}
+            </Flex.Column>
         </SortableContext>
     </DndContext>;
 };

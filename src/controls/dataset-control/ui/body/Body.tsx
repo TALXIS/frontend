@@ -1,7 +1,5 @@
-import { useMemo } from "react";
-import { getClassNames } from "@core";
+import { Flex } from "@ui/layout";
 import { BodyComponents, IBodyComponents } from "./components";
-import { getBodyStyles } from "./styles";
 
 /** Props for the body, as plain UI. */
 export interface IBodyProps {
@@ -16,6 +14,5 @@ export interface IBodyProps {
 /** What fills the height the header and footer leave, usually the grid. */
 export const Body = (props: IBodyProps) => {
     const components = { ...BodyComponents, ...props.components };
-    const styles = useMemo(() => getBodyStyles(), []);
-    return components.onRender({ className: getClassNames([styles.datasetControlBody, props.className]), children: props.children });
+    return <Flex.Column fill className={props.className} components={{ onRender: components.onRender }}>{props.children}</Flex.Column>;
 };

@@ -1,6 +1,6 @@
 import React from 'react'
 import { Stack, Text } from '@fluentui/react'
-import { FitRow } from '@talxis/frontend'
+import { Flex, FitRow } from '@talxis/frontend'
 import { Command } from './Command'
 import { getContacts } from './contacts'
 import { ResizableBox } from './ResizableBox'
@@ -14,8 +14,10 @@ const GridExample = () => {
 
     return <ResizableBox min={240} max={600}>
         <FitRow.Root>
-            <FitRow.Item minWidth={80}>
-                <Text nowrap styles={{ root: { fontWeight: 600 } }}>Contacts</Text>
+            <FitRow.Item>
+                <Flex.Shrink minWidth={80}>
+                    <Text nowrap styles={{ root: { fontWeight: 600 } }}>Contacts</Text>
+                </Flex.Shrink>
             </FitRow.Item>
             <FitRow.Item><Command iconName={isFavouritesOnly ? 'FavoriteStarFill' : 'FavoriteStar'} text='Favourites' onClick={() => setIsFavouritesOnly(!isFavouritesOnly)} /></FitRow.Item>
             <FitRow.Item><Command iconName={isDescending ? 'SortDown' : 'SortUp'} text='Sort' onClick={() => setIsDescending(!isDescending)} /></FitRow.Item>

@@ -4054,24 +4054,81 @@ interface IFitRowGroupProps {
     /** Replacements for the group's slots. */
     components?: { onRender?: (props: React.HTMLAttributes<HTMLDivElement>) => JSX.Element | null };
 }
-type IFitRowItemProps = {
-    /** One part of the row. */
+interface IFitRowItemProps {
+    /** One part of the row; a \`Flex.Fill\` or \`Flex.Shrink\` around it says how much of the row it takes. */
     children?: React.ReactNode;
     /** Replacements for the item's slots. */
     components?: {
         /** You MUST spread the props onto the item's box: they carry the \`ref\` that finds the part. */
         onRender?: (props: React.HTMLAttributes<HTMLDivElement> & React.RefAttributes<HTMLDivElement>) => JSX.Element | null;
     };
-} & ({
-    /** Lets the part shrink from the width of its content down to this many pixels. */
-    minWidth?: number;
-    fill?: false;
-} | {
-    /** The width in pixels the part keeps when nothing is left over. */
-    minWidth: number;
-    /** Gives the part all the width the others leave. */
+}
+/** What every \`Flex\` block takes: the props of a \`div\`, put on the one element it draws. */
+interface IFlexProps extends React.HTMLAttributes<HTMLDivElement> {
+    /** Replacements for its slots. */
+    components?: {
+        /** You MUST spread the props onto the box: they carry its layout, its \`ref\` and what the block was given. */
+        onRender?: (props: React.HTMLAttributes<HTMLDivElement> & React.RefAttributes<HTMLDivElement>) => JSX.Element | null;
+    };
+}
+interface IFlexBoxBaseProps extends IFlexProps {
+    /** The space between the children. */
+    gap?: number | string;
+    /** The space around the children, inside the box. */
+    padding?: number | string;
+    /** Where the children sit across the direction; \`stretch\` when left out. */
+    align?: 'start' | 'center' | 'end' | 'stretch' | 'baseline';
+    /** Where the children sit along the direction; \`start\` when left out. */
+    justify?: 'start' | 'center' | 'end' | 'space-between';
+    /** It never gets narrower than this, unless its parent is. */
+    minWidth?: number | string;
+    /** It never gets lower than this. */
+    minHeight?: number | string;
+    /** Scrolls or cuts off what does not fit; left out, it runs over the edge. */
+    overflow?: 'auto' | 'hidden';
+}
+interface IFlexRootProps extends IFlexBoxBaseProps {
+    /** Stacks its children or puts them side by side; \`column\` when left out. */
+    direction?: 'row' | 'column';
+    /** Such as \`400px\`, or \`auto\` for as tall as its content; left out, it takes its parent's space. */
+    height?: string;
+}
+interface IFlexColumnProps extends IFlexBoxBaseProps {
+    /** Takes all the space it is given, in equal parts with others that fill; as big as its content when left out. */
     fill?: boolean;
-});
+}
+interface IFlexRowProps extends IFlexColumnProps {
+    /** Continues on the next line when the children no longer fit; only a child with a \`minWidth\` or a width of its own wraps. */
+    wrap?: boolean;
+}
+interface IFlexFillProps extends IFlexProps {
+    /** Its share beside others that fill: \`2\` takes twice as much as \`1\`, the default. */
+    grow?: number;
+    /** It never gets narrower than this, unless its parent is; \`0\` when left out. */
+    minWidth?: number | string;
+    /** It never gets lower than this; \`0\` when left out. */
+    minHeight?: number | string;
+    /** The space around the content, inside the box. */
+    padding?: number | string;
+    /** Scrolls or cuts off what does not fit; left out, it runs over the edge. */
+    overflow?: 'auto' | 'hidden';
+}
+interface IFlexShrinkProps extends IFlexProps {
+    /** It never gets narrower than this, unless its parent is; \`0\` when left out. */
+    minWidth?: number | string;
+}
+declare const Flex: {
+    /** Starts a layout, as big as its parent or as high as it is told to be. */
+    Root: (props: IFlexRootProps & React.RefAttributes<HTMLDivElement>) => JSX.Element;
+    /** Puts its children side by side. */
+    Row: (props: IFlexRowProps & React.RefAttributes<HTMLDivElement>) => JSX.Element;
+    /** Stacks its children. */
+    Column: (props: IFlexColumnProps & React.RefAttributes<HTMLDivElement>) => JSX.Element;
+    /** A plain box in a \`Flex.Row\` or \`Flex.Column\` that takes the space the others leave. */
+    Fill: (props: IFlexFillProps & React.RefAttributes<HTMLDivElement>) => JSX.Element;
+    /** One part as wide as its content, which gives way before the parts beside it wrap or run over. */
+    Shrink: (props: IFlexShrinkProps & React.RefAttributes<HTMLDivElement>) => JSX.Element;
+};
 /** Keeps its parts on one line as long as it can: they shrink, then turn compact, then wrap. */
 declare const FitRow: {
     Root: (props: IFitRowProps) => JSX.Element;
@@ -4513,7 +4570,7 @@ declare const LabelsProvider: (props: { labels: { [key: string]: string }; child
 /** Provides the PCF context below it; userSettings set the language and formatting outside a hosted PCF control. */
 declare const PcfContextProvider: (props: { userSettings?: { lcid?: number; formatInfoCultureName?: string }; children?: React.ReactNode }) => JSX.Element;
 /** Gives a tree the PCF context, state store, theme and strings every control needs. */
-declare const App: (props: { userSettings?: { lcid?: number; formatInfoCultureName?: string }; stateStore?: IStateStore; labels?: { labels: { [key: string]: string } }; appTheme?: ITheme; className?: string; children?: React.ReactNode }) => JSX.Element;
+declare const App: (props: { userSettings?: { lcid?: number; formatInfoCultureName?: string }; stateStore?: IStateStore; labels?: { labels: { [key: string]: string } }; appTheme?: ITheme; className?: string; height?: string; children?: React.ReactNode }) => JSX.Element;
 /** The Czech translation of every label. */
 declare const CZECH_LABELS: { [key: string]: string };
 

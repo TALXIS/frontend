@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
+import { getClassNames } from "@core";
+import { FLEX_KEEP_HEIGHT_CLASS } from "@ui/layout";
 import { getFrameStyles } from "./styles";
 import { useIframeHeight } from "./useIframeHeight";
 
@@ -15,7 +17,8 @@ export interface IFrameProps {
 
 /** The iframe an isolated component is drawn in. */
 export const Frame = (props: IFrameProps) => {
-    const styles = useMemo(() => getFrameStyles(props.height), [props.height]);
+    const isPercentage = !!props.height?.includes('%');
+    const styles = useMemo(() => getFrameStyles(props.height, isPercentage), [props.height, isPercentage]);
     const [iframe, setIframe] = useState<HTMLIFrameElement | null>(null);
     useIframeHeight(iframe, props.height);
 
@@ -25,5 +28,5 @@ export const Frame = (props: IFrameProps) => {
         }
     }, [iframe]);
 
-    return <iframe ref={setIframe} title={props.title} className={props.className ? `${styles.frame} ${props.className}` : styles.frame} />;
+    return <iframe ref={setIframe} title={props.title} className={getClassNames([styles.frame, isPercentage ? undefined : FLEX_KEEP_HEIGHT_CLASS, props.className])} />;
 };

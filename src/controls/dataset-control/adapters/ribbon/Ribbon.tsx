@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { FitRow } from "@ui";
+import { Flex } from "@ui";
 import { useLatest, useProvideService } from "@core";
 import { IRibbonProps as ISharedRibbonProps, IRibbon, Ribbon as SharedRibbon } from "@controls/ribbon";
 import { useDatasetControl, useDataProviderEvents } from "../root";
@@ -26,7 +26,7 @@ export const Ribbon = (props: IRibbonProps) => {
         removeRef.current = runtime.ribbon.services.provide('ribbon', ribbon);
     };
 
-    return <FitRow.Item fill minWidth={OVERFLOW_BUTTON_WIDTH}>
+    return <Flex.Fill minWidth={OVERFLOW_BUTTON_WIDTH}>
         <SharedRibbon.Root {...ribbonProps} disabled={props.disabled || provider.isLoading()} onSetup={onSetup} />
-    </FitRow.Item>;
+    </Flex.Fill>;
 };

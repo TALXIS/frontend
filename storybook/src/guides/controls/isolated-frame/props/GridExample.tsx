@@ -25,7 +25,7 @@ const OpenDealsFilter = (props: Omit<IFramedDealsProps, 'theme'>) => {
     return null
 }
 
-const FramedDeals = (props: IFramedDealsProps) => <App appTheme={props.theme}>
+const FramedDeals = (props: IFramedDealsProps) => <App height='auto' appTheme={props.theme}>
     <DatasetControl.Root onLoad={loadDeals}>
         <OpenDealsFilter isOpenOnly={props.isOpenOnly} onCountChanged={props.onCountChanged} />
         <DatasetControl.Body>

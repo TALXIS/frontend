@@ -10,8 +10,6 @@ const EMPTY_ROWS_AREA_HEIGHT = 135;
 /** Sizes the grid to its rows, up to `maxVisibleRows`, through the theme's auto height limits. */
 const getAutoHeightStyles = (rowHeight: number, maxVisibleRows: number) => {
     return {
-        //as tall as what is in it
-        height: 'auto',
         '--ag-auto-height-max-body-height': `${rowHeight * maxVisibleRows}px`,
         '--ag-auto-height-min-body-height': `${Math.min(EMPTY_ROWS_AREA_HEIGHT, rowHeight * maxVisibleRows)}px`,
         //AG Grid fills the grid's minimum height, so the horizontal scrollbar sits at the bottom
@@ -26,13 +24,11 @@ const getAutoHeightStyles = (rowHeight: number, maxVisibleRows: number) => {
     };
 };
 
-export const getGridStyles = (moduleStyles: IStyle[], height?: string | null, rowHeight: number = 42, maxVisibleRows: number = 15) => {
+export const getGridStyles = (moduleStyles: IStyle[], isFilled?: boolean, rowHeight: number = 42, maxVisibleRows: number = 15) => {
     return mergeStyleSets({
         gridRoot: [{
             //the "no records" overlay is centred over the whole grid, pinned rows included
             minHeight: 220,
-            display: 'flex',
-            flexDirection: 'column',
             '.ag-root-wrapper': {
                 maxHeight: '100%',
             },
@@ -73,15 +69,7 @@ export const getGridStyles = (moduleStyles: IStyle[], height?: string | null, ro
             '.ag-cell-wrapper:has([data-is-loading="true"])': {
                 height: '100%'
             },
-            //the grid is either as tall as it was told to be, or as tall as its rows
-            ...(height ? { height: height } : getAutoHeightStyles(rowHeight, maxVisibleRows))
+            ...(isFilled ? {} : getAutoHeightStyles(rowHeight, maxVisibleRows))
         }, ...moduleStyles],
     })
 };
-
-export const getGridRootStyles = (height?: string) => mergeStyleSets({
-    //the runtime's box sits between the parent and the grid's own root
-    runtime: {
-        height,
-    },
-});

@@ -12,7 +12,6 @@ The page draws a host; the frame loads a second entry, which registers what the 
 `src/deals-frame.tsx`, which runs inside the frame:
 
 ```tsx
-import { mergeStyles } from '@fluentui/react'
 import { App, DatasetControl, defineIsolatedContent, Grid, type ITheme } from '@talxis/frontend'
 import { DataTypes, MemoryDataProvider } from '@talxis/frontend/data'
 
@@ -24,10 +23,8 @@ const loadDeals = async () => ({
     }),
 })
 
-const APP_CLASS = mergeStyles({ height: '100%' })
-
-//the frame is a window of its own, so it needs an App of its own
-const FramedDeals = (props: { theme: ITheme; onOpen: (dealId: string) => void }) => <App appTheme={props.theme} className={APP_CLASS}>
+//the frame is a window of its own, so it needs an App of its own, which covers it
+const FramedDeals = (props: { theme: ITheme; onOpen: (dealId: string) => void }) => <App appTheme={props.theme}>
     <DatasetControl.Root onLoad={loadDeals} height='100%'>
         <DatasetControl.Body>
             <Grid.ClientSide onSetup={grid => grid.hooks.openRecord.add(request => {
@@ -56,7 +53,7 @@ const Deals = createIsolatedHost<{ theme: ITheme; onOpen: (dealId: string) => vo
     prepareWindow: frameWindow => { Object.assign(frameWindow, { $RefreshReg$: () => undefined, $RefreshSig$: () => (type: unknown) => type }) },
 })
 
-const Page = () => <Deals theme={useTheme()} onOpen={dealId => { window.location.hash = dealId }} frame={{ title: 'Deals', height: '400px' }} />
+const Page = () => <Deals theme={useTheme()} onOpen={dealId => { window.location.hash = dealId }} frame={{ title: 'Deals', height: '100%' }} />
 
 ReactDOM.render(<App><Page /></App>, document.getElementById('root'))
 ```
@@ -86,7 +83,7 @@ The path in a build is relative to the page's address. Write it from the root (`
 When the bundler makes a single script that is not an ES module, both sides fit in one file and no `scripts` are needed: the frame loads the script the page is running.
 
 ```tsx
-const FramedTotals = (props: { theme: ITheme; total: string }) => <App appTheme={props.theme}><h2>{props.total}</h2></App>
+const FramedTotals = (props: { theme: ITheme; total: string }) => <App appTheme={props.theme} height='auto'><h2>{props.total}</h2></App>
 
 export const Totals = createIsolatedComponent<{ theme: ITheme; total: string }>('totals', FramedTotals)
 ```
@@ -102,7 +99,7 @@ Call it at the top of a module, never inside a component. All other top-level co
 | `createIsolatedComponent<TProps>(key, Content, { scripts?, prepareWindow? })` | Both in one |
 | `scripts` | URLs of classic scripts, or `{ src, type: 'module' }`, loaded in order. Default: the classic script the library came in |
 | `prepareWindow(frameWindow)` | Runs once before the scripts, to give the frame's window what its code reads, such as `Xrm` or a configuration |
-| `frame` prop | `{ title?, className?, height? }`. `title` is the accessible name. With a `height` (`'400px'`, `'100%'`) the content's document fills it; without one the frame grows with its content |
+| `frame` prop | `{ title?, className?, height? }`. `title` is the accessible name. With a `height` (`'400px'`, `'100%'`) the content's document fills it; without one the frame grows with its content, and the `App` in it needs `height='auto'` |
 
 If the frame cannot load, an error with **Try again** stands in its place, which starts with a fresh frame. The page needs an `App` for it.
 
@@ -119,5 +116,6 @@ If the frame cannot load, an error with **Try again** stands in its place, which
 
 - **"The frame has no script to load; pass `scripts`."** The library came as an ES module, as in every Vite app.
 - **"The frame's scripts registered no frame as …"** The keys differ, or the script failed before it registered. Look at the console: in development with Vite it is the React plugin, when `prepareWindow` is missing.
-- **The content does not fill the frame's height.** The frame's document does; the `App` in it needs `height: '100%'` and so does the control.
+- **The content does not fill the frame.** The frame needs a `height`, the `App` in it none, and the control in that `height='100%'`.
+- **The frame has no height.** It grows with its content, and the `App` in it has no `height='auto'`: without that it covers the frame and gives it nothing to grow with.
 - **A new `height` or `prepareWindow` does nothing.** Both are read as the frame is drawn. Give the host another `key`.
