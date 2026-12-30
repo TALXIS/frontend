@@ -333,6 +333,7 @@ Every flex layout is built from `Flex` (`@ui/layout`), in the library and in Sto
 - Draw a slot's box through the block: `<Flex.Column components={{ onRender: components.onRender }}>`, no extra `div`.
 - `styles.ts` keeps what is not layout: colours, borders, `position`, fixed sizes. Without any, there is no file.
 - Exception: inside grid cells and field controls write the CSS by hand; there are hundreds on the screen.
+- Older parts still lay themselves out by hand. Move one to `Flex` when you are changing its layout anyway.
 
 ### Overridable UI
 
