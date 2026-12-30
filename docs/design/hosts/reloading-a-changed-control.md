@@ -13,7 +13,7 @@ The control loader registers the
 code components, which re-creates each instance of the changed control ([FRL-1](#frl-1)).
 
 The browser's developer tools show a control's sources through the source map kept with its bundle
-([kernel: BCP-4](https://github.com/TALXIS/metadata/blob/master/docs/platform/local-development/building-code-projects.md#bcp-4)).
+([build SDK: BCP-4](https://github.com/TALXIS/sdk/blob/master/docs/design/building-code-projects.md#bcp-4)).
 
 ## Rules
 
