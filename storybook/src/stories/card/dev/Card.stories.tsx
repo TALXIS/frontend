@@ -57,7 +57,7 @@ export const Examples: Story = {
     render: () => <CardExamples />,
 }
 
-/** What each `height` and `width` does, in a box of the same height. */
+/** What each `height` does, and how the parent decides the width. */
 export const Sizes: Story = {
     parameters: {
         controls: { disable: true },

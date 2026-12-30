@@ -9,10 +9,10 @@ const EXAMPLES = [
     { title: "height='100%'", name: 'FullHeight', hint: 'Fills the box, however little is in it. The body scrolls.' },
     { title: "height='100%' under a line of text", name: 'FullHeightBeside', hint: 'Takes what the line leaves.' },
     { title: 'Stacked, one with 100%', name: 'Stacked', hint: 'The first and the last are as tall as their text, the middle one fills.' },
-    { title: 'In a row, no width', name: 'RowNoWidth', hint: 'Each is as wide as its text, and as tall as its neighbour.' },
-    { title: 'In a row, 140 px and 50%', name: 'RowWidths', hint: 'The narrow one keeps its width, the other one gives way.' },
+    { title: 'In a row', name: 'RowNoWidth', hint: 'Each is as wide as its text, and as tall as its neighbour.' },
+    { title: 'In a row, 140 px and 50%', name: 'RowWidths', hint: 'Each in a Flex.Root with a width. The narrow one keeps it, the other one gives way.' },
     { title: 'In a row, equal', name: 'RowEqual', hint: 'Each in a Flex.Column with fill: equally wide, each as tall as its own text.' },
 ].map(example => ({ ...example, code: SOURCES[`./examples/sizes/${example.name}.tsx`] }))
 
-/** What a card's `height` and `width` do, one option beside another; the dashed line is the box around the card. */
+/** What a card's `height` does, and how its parent decides its width; the dashed line is the box around the card. */
 export const CardSizes = () => <WidthExamples examples={EXAMPLES} />

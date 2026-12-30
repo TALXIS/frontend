@@ -10,8 +10,6 @@ import { getCardStyles } from "./styles";
 export interface ICardProps {
     /** What the card holds, one part under another. */
     children?: ReactNode;
-    /** Such as `300px` or `50%`; left out, a row makes it as wide as its content. */
-    width?: string;
     /** Such as `400px` or `100%`, in which the body scrolls; left out, it grows with its children. */
     height?: string;
     className?: string;
@@ -27,6 +25,6 @@ export const Container = (props: ICardProps) => {
     const [isBodyScrolled, setIsBodyScrolled] = useState(false);
     const context = useMemo(() => ({ isBodyScrolled, onBodyScrolledChanged: setIsBodyScrolled }), [isBodyScrolled]);
     return <CardContext.Provider value={context}>
-        <Flex.Root width={props.width} height={props.height ?? 'auto'} className={getClassNames([styles.card, props.className])} components={{ onRender: components.onRender }}>{props.children}</Flex.Root>
+        <Flex.Root height={props.height ?? 'auto'} className={getClassNames([styles.card, props.className])} components={{ onRender: components.onRender }}>{props.children}</Flex.Root>
     </CardContext.Provider>;
 };

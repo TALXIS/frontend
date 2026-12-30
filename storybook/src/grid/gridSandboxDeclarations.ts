@@ -10426,8 +10426,6 @@ interface IRuntimeHostUiContainerProps {
 interface ICardProps {
     /** A \`Card.Header\`, a \`Card.Body\` and a \`Card.Footer\`, in any combination. */
     children?: React.ReactNode;
-    /** Such as \`300px\` or \`50%\`; left out, a row makes it as wide as its content. */
-    width?: string;
     /** Such as \`400px\` or \`100%\`, in which the body scrolls; left out, it grows with its children. */
     height?: string;
     className?: string;
