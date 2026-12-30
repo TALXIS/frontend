@@ -1,5 +1,5 @@
 import React from 'react'
-import { Stack, Text } from '@fluentui/react'
+import { Text } from '@fluentui/react'
 import { Flex, FitRow } from '@talxis/frontend'
 import { Command } from './Command'
 import { getContacts } from './contacts'
@@ -23,9 +23,9 @@ const GridExample = () => {
             <FitRow.Item><Command iconName={isDescending ? 'SortDown' : 'SortUp'} text='Sort' onClick={() => setIsDescending(!isDescending)} /></FitRow.Item>
             <FitRow.Item><Search query={query} onQueryChange={setQuery} /></FitRow.Item>
         </FitRow.Root>
-        <Stack tokens={{ childrenGap: 8, padding: '12px 0 0' }}>
+        <Flex.Column gap={8} padding='12px 0 0'>
             {contacts.map(contact => <Text key={contact.name}>{contact.name}, {contact.company}</Text>)}
             {!contacts.length && <Text>No contact matches.</Text>}
-        </Stack>
+        </Flex.Column>
     </ResizableBox>
 }

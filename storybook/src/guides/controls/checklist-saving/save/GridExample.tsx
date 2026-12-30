@@ -1,6 +1,6 @@
 import React from 'react'
-import { MessageBar, Stack } from '@fluentui/react'
-import { Checklist, createEditingModule, DatasetControl, IChecklistFieldMapping, sortChecklistProvider } from '@talxis/frontend'
+import { MessageBar } from '@fluentui/react'
+import { Checklist, createEditingModule, DatasetControl, Flex, IChecklistFieldMapping, sortChecklistProvider } from '@talxis/frontend'
 import { createItemsProvider } from './items'
 
 const FIELD_MAPPING: IChecklistFieldMapping = { name: 'name', stackRank: 'stackrank', completed: 'completed' }
@@ -18,7 +18,7 @@ const GridExample = () => {
         setSaved(names => [...names, name])
     }), [])
 
-    return <Stack tokens={{ childrenGap: 8 }}>
+    return <Flex.Column gap={8}>
         <DatasetControl.Root onLoad={async () => ({ provider: sortChecklistProvider(provider, FIELD_MAPPING) })}>
             <DatasetControl.Header>
                 <DatasetControl.Header.End>
@@ -30,5 +30,5 @@ const GridExample = () => {
             </DatasetControl.Body>
         </DatasetControl.Root>
         <MessageBar>Saved: {saved.length ? saved.join(', ') : 'nothing yet'}</MessageBar>
-    </Stack>
+    </Flex.Column>
 }

@@ -1,9 +1,9 @@
 import React from 'react'
-import { CommandBarButton, mergeStyleSets, Stack } from '@fluentui/react'
+import { Flex } from '@talxis/frontend'
+import { CommandBarButton, mergeStyleSets } from '@fluentui/react'
 import { ITask } from './tasks'
 
 const styles = mergeStyleSets({
-    list: { paddingTop: 12 },
     done: { textDecoration: 'line-through' },
 })
 
@@ -13,7 +13,7 @@ interface ITaskListProps {
     onSelect: (task: ITask) => void
 }
 
-export const TaskList = (props: ITaskListProps) => <Stack className={styles.list}>
+export const TaskList = (props: ITaskListProps) => <Flex.Column padding='12px 0 0'>
     {props.tasks.map(task => <CommandBarButton
         key={task.id}
         toggle
@@ -23,4 +23,4 @@ export const TaskList = (props: ITaskListProps) => <Stack className={styles.list
         onClick={() => props.onSelect(task)}>
         <span className={task.isDone ? styles.done : undefined}>{task.title}</span>
     </CommandBarButton>)}
-</Stack>
+</Flex.Column>

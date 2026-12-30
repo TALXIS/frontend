@@ -2,10 +2,6 @@ import { ITheme, mergeStyleSets } from '@fluentui/react'
 
 export const getPageHeaderStyles = (theme: ITheme) => mergeStyleSets({
     root: {
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'flex-start',
-        gap: 16,
         color: theme.semanticColors.bodyText,
     },
     title: {
@@ -31,10 +27,6 @@ export const getPageHeaderStyles = (theme: ITheme) => mergeStyleSets({
         },
     },
     extra: {
-        display: 'flex',
-        flexWrap: 'wrap',
-        alignItems: 'flex-end',
-        gap: 12,
         marginTop: 4,
         alignSelf: 'stretch',
     },

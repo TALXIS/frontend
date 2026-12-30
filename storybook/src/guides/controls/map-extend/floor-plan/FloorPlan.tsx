@@ -1,6 +1,6 @@
 import React from 'react'
 import { ITheme, mergeStyleSets, Text } from '@fluentui/react'
-import { Map, useDataProviderEvents, useTheme } from '@talxis/frontend'
+import { Flex, Map, useDataProviderEvents, useTheme } from '@talxis/frontend'
 import { FREE } from './rooms'
 import { Room } from './Room'
 
@@ -19,9 +19,6 @@ const getStyles = (theme: ITheme) => mergeStyleSets({
         top: '38%',
         height: '24%',
         width: '100%',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
     },
 })
 
@@ -34,7 +31,7 @@ export const FloorPlan = () => {
     return <div className={styles.floor}>
         <div className={styles.rooms}>
             <Map.Points>{point => <Room point={point} />}</Map.Points>
-            <div className={styles.corridor}><Text>Second floor: {free} of {rooms.length} rooms free</Text></div>
+            <Flex.Row align='center' justify='center' className={styles.corridor}><Text>Second floor: {free} of {rooms.length} rooms free</Text></Flex.Row>
         </div>
     </div>
 }

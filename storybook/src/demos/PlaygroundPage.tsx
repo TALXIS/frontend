@@ -1,22 +1,10 @@
 import React from 'react'
-import { Dropdown, ITheme, mergeStyleSets, Text, useTheme } from '@fluentui/react'
+import { Dropdown } from '@fluentui/react'
 import { GridExampleRunner } from '../grid/GridExampleRunner'
 import type { IGridExampleFile } from '../grid/GridLivePreview'
 import type { IDemo } from './demo'
+import { Page } from '../guides/page'
 import { PageHeader } from '../guides/page-header'
-
-const getStyles = (theme: ITheme) => mergeStyleSets({
-    root: {
-        padding: '24px 24px 48px',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 24,
-        color: theme.semanticColors.bodyText,
-    },
-    starter: {
-        minWidth: 280,
-    },
-})
 
 const BLANK_CODE = `import { createAggregationModule, createEditingModule, createFilteringModule, createSortingModule, DatasetControl, Grid } from '@talxis/frontend'
 import { DataTypes, IColumn, MemoryDataProvider } from '@talxis/frontend/data'
@@ -84,15 +72,13 @@ export interface IPlaygroundPageProps {
 
 /** A free sandbox: start from scratch or from a demo, edit the code, or ask the assistant. */
 export const PlaygroundPage = (props: IPlaygroundPageProps) => {
-    const theme = useTheme()
-    const styles = React.useMemo(() => getStyles(theme), [theme])
     const [starterId, setStarterId] = React.useState('blank')
     const starter = props.demos.find(demo => demo.id === starterId)
 
-    return <div className={styles.root}>
+    return <Page width='full' gap={24}>
         <PageHeader title='Playground' lead='Describe an app to your AI chat, paste its answer and it runs. Or write the code yourself.'>
             <Dropdown
-                className={styles.starter}
+                styles={{ root: { minWidth: 280 } }}
                 label='Start from'
                 selectedKey={starterId}
                 options={[{ key: 'blank', text: 'A list of contacts' }, ...props.demos.map(demo => ({ key: demo.id, text: demo.title }))]}
@@ -100,7 +86,7 @@ export const PlaygroundPage = (props: IPlaygroundPageProps) => {
         </PageHeader>
         {/* keyed: each starter brings its own runner hooks */}
         <StarterRunner key={starterId} starter={starter} />
-    </div>
+    </Page>
 }
 
 const NO_EXTRAS = () => ({})

@@ -1,6 +1,5 @@
 import React from 'react'
-import { Stack } from '@fluentui/react'
-import { DatasetControl, Field, Map } from '@talxis/frontend'
+import { DatasetControl, Field, Flex, Map } from '@talxis/frontend'
 import { loadSites, STATUSES } from './sites'
 import { SITE_POINT } from './SitePoint'
 
@@ -20,9 +19,9 @@ const GridExample = () => <DatasetControl.Root onLoad={loadSites}>
     </DatasetControl.Body>
     <DatasetControl.Footer>
         <DatasetControl.Footer.Start>
-            <Stack horizontal wrap tokens={{ childrenGap: 8 }}>
+            <Flex.Row wrap gap={8}>
                 {STATUSES.map(status => <Field.OptionSet key={status.Value} label={status.Label} color={status.Color} />)}
-            </Stack>
+            </Flex.Row>
         </DatasetControl.Footer.Start>
     </DatasetControl.Footer>
 </DatasetControl.Root>

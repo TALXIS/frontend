@@ -1,11 +1,6 @@
 import React from 'react'
-import { IconButton, mergeStyleSets, SearchBox } from '@fluentui/react'
-import { useOptionalFitRow } from '@talxis/frontend'
-
-const styles = mergeStyleSets({
-    root: { display: 'flex', flex: 1, minWidth: 0, gap: 8 },
-    box: { flex: 1, minWidth: 0 },
-})
+import { IconButton, SearchBox } from '@fluentui/react'
+import { Flex, useOptionalFitRow } from '@talxis/frontend'
 
 interface ISearchProps {
     query: string
@@ -30,8 +25,8 @@ export const Search = (props: ISearchProps) => {
     if (!isOpen) {
         return <IconButton iconProps={{ iconName: 'Search' }} title='Search' ariaLabel='Search' onClick={open} />
     }
-    return <div className={styles.root}>
-        <SearchBox autoFocus className={styles.box} placeholder='Search contacts' value={props.query} onChange={(_, value) => props.onQueryChange(value ?? '')} />
+    return <Flex.Row fill gap={8}>
+        <Flex.Fill><SearchBox autoFocus placeholder='Search contacts' value={props.query} onChange={(_, value) => props.onQueryChange(value ?? '')} /></Flex.Fill>
         <IconButton iconProps={{ iconName: 'Cancel' }} title='Close the search' ariaLabel='Close the search' onClick={close} />
-    </div>
+    </Flex.Row>
 }

@@ -71,7 +71,7 @@ const markLateDeals = (grid: IGrid) => {
     })
 }
 
-export const GridTile = () => <DatasetControl.Root onLoad={loadDeals} height='530px'>
+export const GridTile = () => <DatasetControl.Root onLoad={loadDeals} height='100%'>
     <DatasetControl.Header>
         <DatasetControl.Header.Start>
             <DatasetControl.ViewSwitcher />

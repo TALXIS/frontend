@@ -1,42 +1,29 @@
 import React from 'react'
-import { Icon, IconButton, ITheme, Link, mergeStyleSets, Text, useTheme } from '@fluentui/react'
+import { Icon, IconButton, ITheme, Link, mergeStyleSets, Text } from '@fluentui/react'
+import { Flex, useTheme } from '@talxis/frontend'
 import { GridExampleRunner } from '../grid/GridExampleRunner'
 import { storyHref, toStoryId } from '../demos/demo'
 import { getSubpages, GUIDES, IGuide } from './guide'
+import { Page } from './page'
 import { PageHeader } from './page-header'
+import { PageSection } from './page-section'
 import { LicenceNote } from './licence-note'
 
 const getStyles = (theme: ITheme) => mergeStyleSets({
-    root: {
-        maxWidth: 1600,
-        margin: '0 auto',
-        padding: '24px 24px 48px',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 40,
-        color: theme.semanticColors.bodyText,
-        '@media (max-width: 640px)': {
-            padding: '16px 12px 32px',
-        },
-    },
     imports: {
-        display: 'flex',
-        alignItems: 'center',
-        gap: 4,
         maxWidth: '100%',
-        boxSizing: 'border-box',
-        padding: '4px 4px 4px 14px',
         borderRadius: theme.effects.roundedCorner4,
         border: `1px solid ${theme.semanticColors.bodyDivider}`,
         background: theme.semanticColors.bodyBackground,
     },
+    importsBox: {
+        scrollbarWidth: 'none',
+    },
     importsCode: {
-        overflowX: 'auto',
         whiteSpace: 'pre',
         fontFamily: 'Consolas, Menlo, monospace',
         fontSize: 13,
         lineHeight: 22,
-        scrollbarWidth: 'none',
     },
     codeKeyword: {
         color: theme.palette.themePrimary,
@@ -44,49 +31,11 @@ const getStyles = (theme: ITheme) => mergeStyleSets({
     codeString: {
         color: theme.semanticColors.bodyText,
     },
-    section: {
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 12,
-        scrollMarginTop: 16,
-    },
-    sectionTitle: {
-        margin: 0,
-        ...theme.fonts.large,
-        lineHeight: '1.3',
-        fontWeight: 600,
-    },
-    text: {
-        ...theme.fonts.medium,
-        lineHeight: 20,
-        maxWidth: 900,
-        color: theme.semanticColors.bodyText,
-        'code': {
-            fontFamily: 'Consolas, Menlo, monospace',
-            fontSize: 13,
-            padding: '0 4px',
-            borderRadius: 3,
-            background: theme.palette.neutralLighter,
-        },
-    },
     subpageLink: {
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: 6,
         fontWeight: 600,
-    },
-    usedIn: {
-        display: 'flex',
-        flexWrap: 'wrap',
-        alignItems: 'baseline',
-        gap: 12,
     },
     nav: {
-        display: 'flex',
-        justifyContent: 'space-between',
-        gap: 12,
         borderTop: `1px solid ${theme.semanticColors.bodyDivider}`,
-        paddingTop: 16,
     },
 })
 
@@ -137,18 +86,16 @@ export const GuidePage = (props: IGuidePageProps) => {
         window.setTimeout(() => setIsImportCopied(false), 1500)
     }
 
-    return <div className={styles.root}>
+    return <Page>
         <PageHeader
             title={guide.title}
             lead={renderInline(guide.lead)}>
-            <div className={styles.imports}>
-                <code className={styles.importsCode}>{renderImports(guide.imports, styles)}</code>
+            <Flex.Row align='center' gap={4} padding='4px 4px 4px 14px' className={styles.imports}>
+                <Flex.Fill overflow='auto' className={styles.importsBox}><code className={styles.importsCode}>{renderImports(guide.imports, styles)}</code></Flex.Fill>
                 <IconButton iconProps={{ iconName: isImportCopied ? 'CheckMark' : 'Copy' }} title='Copy the import' ariaLabel='Copy the import' onClick={copyImports} />
-            </div>
+            </Flex.Row>
         </PageHeader>
-        {guide.sections.map(section => <section key={section.title} id={anchorOf(section.title)} className={styles.section}>
-            <h2 className={styles.sectionTitle}>{section.title}</h2>
-            <Text className={styles.text}>{renderInline(section.text)}</Text>
+        {guide.sections.map(section => <PageSection key={section.title} id={anchorOf(section.title)} title={section.title} lead={renderInline(section.text)}>
             <LicenceNote files={section.files} />
             <GridExampleRunner
                 seedCode={section.files}
@@ -156,18 +103,18 @@ export const GuidePage = (props: IGuidePageProps) => {
                 editorHeight='480px'
                 assistant={{ suggestions: section.suggestions, knowledge: guide.knowledge }}
                 demo={section.demo} />
-        </section>)}
-        {subpages.length > 0 && <div className={styles.usedIn}>
+        </PageSection>)}
+        {subpages.length > 0 && <Flex.Row wrap align='baseline' gap={12}>
             <Text>More on {guide.title}:</Text>
-            {subpages.map(subpage => <Link key={subpage.id} className={styles.subpageLink} href={storyHref(subpage.id)} target='_top'><Icon iconName={subpage.iconName} />{subpage.title}</Link>)}
-        </div>}
-        {(guide.usedIn?.length ?? 0) > 0 && <div className={styles.usedIn}>
+            {subpages.map(subpage => <Link key={subpage.id} className={styles.subpageLink} href={storyHref(subpage.id)} target='_top'><Icon iconName={subpage.iconName} /> {subpage.title}</Link>)}
+        </Flex.Row>}
+        {(guide.usedIn?.length ?? 0) > 0 && <Flex.Row wrap align='baseline' gap={12}>
             <Text>See it in an app:</Text>
             {guide.usedIn!.map(title => <Link key={title} href={storyHref(toStoryId(`Example apps/${title}`, title))} target='_top'>{title}</Link>)}
-        </div>}
-        <div className={styles.nav}>
+        </Flex.Row>}
+        <Flex.Row justify='space-between' gap={12} padding='16px 0 0' className={styles.nav}>
             {previous ? <Link href={storyHref(previous.id)} target='_top'>← {labelOf(previous)}</Link> : <span />}
             {next ? <Link href={storyHref(next.id)} target='_top'>{labelOf(next)} →</Link> : <span />}
-        </div>
-    </div>
+        </Flex.Row>
+    </Page>
 }

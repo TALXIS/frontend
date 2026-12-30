@@ -1,6 +1,6 @@
 import React from 'react'
-import { ActionButton, Stack, useTheme } from '@fluentui/react'
-import { Decimal, Form, MultiSelectOptionSet, usePcfContext } from '@talxis/frontend'
+import { ActionButton, useTheme } from '@fluentui/react'
+import { Decimal, Flex, Form, MultiSelectOptionSet, usePcfContext } from '@talxis/frontend'
 import { DAYS, WEEKDAYS, WEEKEND } from './days'
 
 const HOURS_A_DAY = 8
@@ -18,10 +18,10 @@ const GridExample = () => {
                 onNotifyOutputChanged={outputs => setDays(outputs.value ?? null)}
                 onOverrideComponentProps={props => ({
                     ...props,
-                    onRenderLowerContent: () => <Stack horizontal styles={{ root: { borderTop: `1px solid ${theme.semanticColors.bodyDivider}` } }}>
+                    onRenderLowerContent: () => <Flex.Row style={{ borderTop: `1px solid ${theme.semanticColors.bodyDivider}` }}>
                         <ActionButton iconProps={{ iconName: 'CalendarWorkWeek' }} text='Weekdays' onClick={() => setDays(WEEKDAYS)} />
                         <ActionButton iconProps={{ iconName: 'CalendarWeek' }} text='Weekend' onClick={() => setDays(WEEKEND)} />
-                    </Stack>,
+                    </Flex.Row>,
                 })} />
         </Form.Ui.Cell>
         <Form.Ui.Cell id='hours' label='Hours to staff a week'>

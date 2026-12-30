@@ -1,76 +1,18 @@
 import React from 'react'
-import { ActionButton, Checkbox, DefaultButton, Dropdown, Icon, IconButton, ITheme, Link, mergeStyleSets, MessageBar, MessageBarButton, MessageBarType, PrimaryButton, Text, TextField, useTheme } from '@fluentui/react'
+import { ActionButton, Checkbox, DefaultButton, Dropdown, Icon, IconButton, ITheme, Link, mergeStyleSets, MessageBar, MessageBarButton, MessageBarType, PrimaryButton, Text, TextField } from '@fluentui/react'
+import { Card, Flex, useTheme } from '@talxis/frontend'
 import type { IGridExampleFile } from '../grid/GridLivePreview'
 import { AI_KNOWLEDGE_TOPICS, applyAiFiles, createAiHandoffPrompt, getAiKnowledgeSize, getAiKnowledgeTitle, getDefaultAiKnowledge, getRequestedAiKnowledge, guessFileName, IAiKnowledgeTopic, parseAiReply } from './aiPrompt'
 
 const getStyles = (theme: ITheme) => mergeStyleSets({
-    root: {
-        display: 'flex',
-        flexDirection: 'column',
-        height: '100%',
-        minHeight: 0,
-        border: `1px solid ${theme.semanticColors.bodyDivider}`,
-        borderRadius: 8,
-        background: theme.semanticColors.bodyBackground,
-        overflow: 'hidden',
-    },
-    header: {
-        display: 'flex',
-        alignItems: 'center',
-        gap: 8,
-        padding: '6px 6px 6px 12px',
-        borderBottom: `1px solid ${theme.semanticColors.bodyDivider}`,
-    },
-    title: {
-        flex: 1,
-        fontWeight: 600,
-        display: 'flex',
-        alignItems: 'center',
-        gap: 6,
-    },
-    sparkle: {
+    icon: {
         color: theme.palette.themePrimary,
-    },
-    conversation: {
-        flex: 1,
-        minHeight: 0,
-        overflowY: 'auto',
-        padding: 12,
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 12,
-    },
-    intro: {
-        color: theme.semanticColors.bodyText,
-    },
-    knowledge: {
-        borderTop: `1px solid ${theme.semanticColors.bodyDivider}`,
-        padding: '4px 4px 4px 16px',
-    },
-    knowledgeSummary: {
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: 8,
-        minHeight: 40,
-        color: theme.semanticColors.bodyText,
-    },
-    knowledgePresets: {
-        display: 'flex',
-        alignItems: 'center',
-        gap: 4,
-        marginLeft: -8,
     },
     knowledgeList: {
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fill, minmax(190px, 1fr))',
         gap: 8,
         padding: '6px 0',
-    },
-    suggestions: {
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'flex-start',
     },
     suggestion: {
         height: 'auto',
@@ -82,7 +24,6 @@ const getStyles = (theme: ITheme) => mergeStyleSets({
         },
     },
     user: {
-        alignSelf: 'flex-end',
         maxWidth: '90%',
         padding: '8px 12px',
         borderRadius: 12,
@@ -90,10 +31,7 @@ const getStyles = (theme: ITheme) => mergeStyleSets({
         color: theme.palette.neutralPrimary,
         whiteSpace: 'pre-wrap',
     },
-    assistant: {
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 6,
+    reply: {
         whiteSpace: 'pre-wrap',
         'code': {
             fontFamily: 'Consolas, Menlo, monospace',
@@ -103,62 +41,33 @@ const getStyles = (theme: ITheme) => mergeStyleSets({
             borderRadius: 3,
         },
     },
-    files: {
-        display: 'flex',
-        flexWrap: 'wrap',
-        gap: 4,
-    },
     file: {
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: 4,
-        padding: '2px 8px',
         borderRadius: 10,
         fontSize: 12,
         background: theme.palette.neutralLighter,
         color: theme.semanticColors.bodyText,
     },
     composer: {
-        borderTop: `1px solid ${theme.semanticColors.bodyDivider}`,
-        padding: '12px 16px 16px',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 8,
         //autoAdjustHeight grows the field with its text and hides the overflow
         '.ms-TextField-field': {
             maxHeight: 200,
             overflowY: 'auto',
         },
+        '.ms-Button-label': {
+            whiteSpace: 'nowrap',
+        },
     },
-    composerActions: {
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: 8,
-        color: theme.semanticColors.bodyText,
-    },
-    handoff: {
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 12,
-        padding: 12,
-        borderRadius: 8,
-        background: theme.palette.neutralLighterAlt,
-    },
-    step: {
-        display: 'grid',
-        gridTemplateColumns: '22px minmax(0, 1fr)',
-        columnGap: 8,
-        rowGap: 4,
-        alignItems: 'start',
+    links: {
+        '.ms-Button': {
+            height: 24,
+            padding: 0,
+        },
     },
     stepNumber: {
         width: 22,
         height: 22,
+        flexShrink: 0,
         borderRadius: '50%',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
         fontSize: 12,
         fontWeight: 600,
         color: theme.palette.white,
@@ -167,38 +76,9 @@ const getStyles = (theme: ITheme) => mergeStyleSets({
     stepDone: {
         background: theme.palette.green,
     },
-    stepBody: {
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 4,
-        minWidth: 0,
-        whiteSpace: 'normal',
-    },
     stepTitle: {
         fontWeight: 600,
         lineHeight: 22,
-    },
-    handoffLinks: {
-        display: 'flex',
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        columnGap: 12,
-        '.ms-Button': {
-            height: 24,
-            padding: 0,
-        },
-    },
-    hint: {
-        color: theme.semanticColors.bodyText,
-    },
-    pending: {
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 8,
-        padding: 12,
-        borderRadius: 8,
-        border: `1px solid ${theme.palette.themeLight}`,
-        background: theme.palette.themeLighterAlt,
     },
     snippet: {
         margin: 0,
@@ -210,10 +90,6 @@ const getStyles = (theme: ITheme) => mergeStyleSets({
         overflow: 'hidden',
         textOverflow: 'ellipsis',
         background: theme.palette.neutralLighter,
-    },
-    pendingActions: {
-        display: 'flex',
-        gap: 8,
     },
 })
 
@@ -418,32 +294,32 @@ export const AiAssistantPanel = (props: IAiAssistantPanelProps) => {
         }
     }
 
-    const renderStep = (number: number, title: React.ReactNode, children: React.ReactNode, isDone = false) => <div className={styles.step}>
-        <span className={`${styles.stepNumber} ${isDone ? styles.stepDone : ''}`}>{isDone ? <Icon iconName='CheckMark' /> : number}</span>
-        <div className={styles.stepBody}>
+    const renderStep = (number: number, title: React.ReactNode, children: React.ReactNode, isDone = false) => <Flex.Row gap={8} align='start'>
+        <Flex.Row align='center' justify='center' className={`${styles.stepNumber} ${isDone ? styles.stepDone : ''}`}>{isDone ? <Icon iconName='CheckMark' /> : number}</Flex.Row>
+        <Flex.Column fill gap={4}>
             <Text className={styles.stepTitle}>{title}</Text>
             {children}
-        </div>
-    </div>
+        </Flex.Column>
+    </Flex.Row>
 
-    const renderHandoff = (turn: ITurn) => <div className={styles.handoff}>
+    const renderHandoff = (turn: ITurn) => <Card.Root><Card.Body><Flex.Column gap={12}>
         {renderStep(1, turn.isPromptCopied ? `Prompt copied, ${describeSize(turn.prompt!.length)}` : 'Copy this prompt', <>
             {!turn.isPromptCopied && <TextField multiline readOnly rows={4} value={turn.prompt} onFocus={event => event.currentTarget.select()} onKeyDown={stopShortcuts} />}
-            <Text variant='small' className={styles.hint}>
+            <Text variant='small'>
                 {isNewChat ? 'It holds your request, the code and the library\'s manual.' : 'It holds your request and the code.'}
             </Text>
-            <div className={styles.handoffLinks}>
+            <Flex.Row wrap align='center' gap='0 12px' className={styles.links}>
                 <ActionButton iconProps={{ iconName: 'Copy' }} text='Copy again' onClick={() => copyPrompt(turn.prompt!)} />
                 {!isNewChat && <ActionButton
                     iconProps={{ iconName: 'Page' }}
                     text='Copy for a new chat'
                     onClick={() => copyPrompt(createAiHandoffPrompt({ request: turn.request, files: filesRef.current, previewError: props.previewError, knowledge: pickedKnowledge ?? getDefaultAiKnowledge(props.knowledge, turn.request), isNewChat: true }))} />}
-            </div>
+            </Flex.Row>
         </>, turn.isPromptCopied)}
-        {renderStep(2, isNewChat ? 'Paste it into a new chat' : 'Paste it into the same chat as before', <div className={styles.handoffLinks}>
+        {renderStep(2, isNewChat ? 'Paste it into a new chat' : 'Paste it into the same chat as before', <Flex.Row wrap align='center' gap='0 12px' className={styles.links}>
             {HANDOFF_CHATS.map(chat => <Link key={chat.href} href={chat.href} target='_blank' rel='noopener noreferrer'>Open {chat.text}</Link>)}
-            <Text variant='small' className={styles.hint}>or any AI chat you use</Text>
-        </div>)}
+            <Text variant='small'>or any AI chat you use</Text>
+        </Flex.Row>)}
         {renderStep(3, 'Paste its whole reply here', <>
             <TextField
                 multiline
@@ -453,19 +329,22 @@ export const AiAssistantPanel = (props: IAiAssistantPanelProps) => {
                 onChange={(_event, value) => setPastedReply(value ?? '')}
                 onPaste={onReplyPaste}
                 onKeyDown={stopShortcuts} />
-            {pastedReply.trim() && <div>
+            {pastedReply.trim() && <Flex.Row>
                 <PrimaryButton text='Apply the reply' onClick={() => applyPastedReply(pastedReply)} />
-            </div>}
+            </Flex.Row>}
         </>)}
-    </div>
+    </Flex.Column></Card.Body></Card.Root>
 
     const firstLine = (code: string) => code.split('\n').find(line => line.trim() && !line.trim().startsWith('import ')) ?? code.split('\n')[0]
 
     const renderPending = (code: IPendingCode) => {
         const names = [...new Set([...props.files.map(file => file.name), ...code.blocks.map(block => block.target)])]
-        return <div className={styles.pending}>
-            <Text className={styles.stepTitle}>{code.blocks.length === 1 ? 'Which file is this code?' : 'Which files is this code?'}</Text>
-            <Text variant='small' className={styles.hint}>The reply does not name its files. Check the guess, then apply.</Text>
+        return <Card.Root>
+            <Card.Header>
+                <Card.Header.Start><Card.Title>{code.blocks.length === 1 ? 'Which file is this code?' : 'Which files is this code?'}</Card.Title></Card.Header.Start>
+            </Card.Header>
+            <Card.Body><Flex.Column gap={8}>
+            <Text variant='small'>The reply does not name its files. Check the guess, then apply.</Text>
             {code.blocks.map((block, index) => <div key={index}>
                 <pre className={styles.snippet}>{firstLine(block.code)}</pre>
                 <Dropdown
@@ -474,11 +353,14 @@ export const AiAssistantPanel = (props: IAiAssistantPanelProps) => {
                     options={names.map(name => ({ key: name, text: props.files.some(file => file.name === name) ? name : `${name} (new file)` }))}
                     onChange={(_event, option) => setPending({ ...code, blocks: code.blocks.map((candidate, candidateIndex) => candidateIndex === index ? { ...candidate, target: String(option!.key) } : candidate) })} />
             </div>)}
-            <div className={styles.pendingActions}>
-                <PrimaryButton text='Apply' onClick={applyPending} />
-                <DefaultButton text='Cancel' onClick={cancelPending} />
-            </div>
-        </div>
+            </Flex.Column></Card.Body>
+            <Card.Footer>
+                <Card.Footer.End>
+                    <PrimaryButton text='Apply' onClick={applyPending} />
+                    <DefaultButton text='Cancel' onClick={cancelPending} />
+                </Card.Footer.End>
+            </Card.Footer>
+        </Card.Root>
     }
 
     const toggleTopic = (topic: IAiKnowledgeTopic, isIncluded?: boolean) =>
@@ -486,14 +368,14 @@ export const AiAssistantPanel = (props: IAiAssistantPanelProps) => {
 
     const renderKnowledge = () => {
         const size = knowledge.reduce((total, topic) => total + getAiKnowledgeSize(topic), 0)
-        return <div className={styles.knowledge}>
-            <div className={styles.knowledgeSummary}>
+        return <Card.Ui.Footer>
+            <Flex.Row align='center' justify='space-between' gap={8}>
                 <Text>Teaches {knowledge.length} of {AI_KNOWLEDGE_TOPICS.length} parts, {describeSize(size)}</Text>
                 <ActionButton
                     iconProps={{ iconName: isKnowledgeOpen ? 'ChevronUp' : 'Settings' }}
                     text={isKnowledgeOpen ? 'Done' : 'Choose'}
                     onClick={() => setIsKnowledgeOpen(current => !current)} />
-            </div>
+            </Flex.Row>
             {isKnowledgeOpen && <>
                 <div className={styles.knowledgeList}>
                     {AI_KNOWLEDGE_TOPICS.map(topic => <Checkbox
@@ -502,12 +384,12 @@ export const AiAssistantPanel = (props: IAiAssistantPanelProps) => {
                         checked={knowledge.includes(topic)}
                         onChange={(_event, checked) => toggleTopic(topic, checked)} />)}
                 </div>
-                <div className={styles.knowledgePresets}>
+                <Flex.Row align='center' gap={4}>
                     <ActionButton text='All' onClick={() => setPickedKnowledge(AI_KNOWLEDGE_TOPICS)} />
                     <ActionButton text='For this request' onClick={() => setPickedKnowledge(undefined)} />
-                </div>
+                </Flex.Row>
             </>}
-        </div>
+        </Card.Ui.Footer>
     }
 
     const renderTurn = (turn: ITurn, index: number) => {
@@ -515,58 +397,65 @@ export const AiAssistantPanel = (props: IAiAssistantPanelProps) => {
         const isLast = index === turns.length - 1
         const written = turn.written ?? reply.files.map(file => file.name)
         return <React.Fragment key={index}>
-            <div className={styles.user}>{turn.request}</div>
-            <div className={styles.assistant}>
+            <Flex.Row justify='end'><div className={styles.user}>{turn.request}</div></Flex.Row>
+            <Flex.Column gap={6}>
                 {turn.status === 'awaiting-reply' && renderHandoff(turn)}
-                {reply.text && <Text>{renderInline(reply.text)}</Text>}
-                {written.length > 0 && <div className={styles.files}>
-                    {written.map(name => <span key={name} className={styles.file}><Icon iconName={turn.isUndone ? 'Undo' : 'CheckMark'} />{name}</span>)}
-                </div>}
-                {turn.status === 'done' && written.length === 0 && turn.request === PASTED_REQUEST && <Text variant='small' className={styles.intro}>The reply had no code to apply.</Text>}
-                {turn.filesBefore && !turn.isUndone && isLast && <div>
+                {reply.text && <Text className={styles.reply}>{renderInline(reply.text)}</Text>}
+                {written.length > 0 && <Flex.Row wrap gap={4}>
+                    {written.map(name => <Flex.Row key={name} align='center' gap={4} padding='2px 8px' className={styles.file}><Icon iconName={turn.isUndone ? 'Undo' : 'CheckMark'} />{name}</Flex.Row>)}
+                </Flex.Row>}
+                {turn.status === 'done' && written.length === 0 && turn.request === PASTED_REQUEST && <Text variant='small'>The reply had no code to apply.</Text>}
+                {turn.filesBefore && !turn.isUndone && isLast && <Flex.Row>
                     <ActionButton iconProps={{ iconName: 'Undo' }} text='Undo this change' onClick={() => undo(index)} />
-                </div>}
-            </div>
+                </Flex.Row>}
+            </Flex.Column>
         </React.Fragment>
     }
 
-    return <div className={styles.root}>
-        <div className={styles.header}>
-            <Text className={styles.title}><Icon iconName='Lightbulb' className={styles.sparkle} />Ask AI</Text>
-            {turns.length > 0 && <IconButton iconProps={{ iconName: 'Broom' }} title='Start a new conversation' onClick={() => setTurns([])} />}
-            {props.onClose && <IconButton iconProps={{ iconName: 'ChromeClose' }} title='Close' onClick={props.onClose} />}
-        </div>
-        <div className={styles.conversation} ref={conversationRef}>
-            {turns.length === 0 && <>
-                <Text className={styles.intro}>
-                    Say what you want. You get a prompt for any AI chat; paste its reply here and it runs.
-                </Text>
-                {(props.suggestions?.length ?? 0) > 0 && <div className={styles.suggestions}>
-                    {props.suggestions!.map(suggestion => <ActionButton key={suggestion} className={styles.suggestion} iconProps={{ iconName: 'Lightbulb' }} text={suggestion} onClick={() => send(suggestion)} />)}
-                </div>}
-            </>}
-            {turns.map(renderTurn)}
-            {pending && renderPending(pending)}
-            {showsFixOffer && <MessageBar messageBarType={MessageBarType.warning} isMultiline actions={<MessageBarButton onClick={() => send('The preview fails. Fix it.')}>Fix it</MessageBarButton>}>
-                The preview fails: {props.previewError}
-            </MessageBar>}
-        </div>
+    return <Card.Root height='100%'>
+        <Card.Header>
+            <Card.Header.Start>
+                <Icon iconName='Lightbulb' className={styles.icon} />
+                <Card.Title>Ask AI</Card.Title>
+            </Card.Header.Start>
+            <Card.Header.End>
+                {turns.length > 0 && <IconButton iconProps={{ iconName: 'Broom' }} title='Start a new conversation' onClick={() => setTurns([])} />}
+                {props.onClose && <IconButton iconProps={{ iconName: 'ChromeClose' }} title='Close' onClick={props.onClose} />}
+            </Card.Header.End>
+        </Card.Header>
+        <Card.Body components={{ onRender: bodyProps => <div {...bodyProps} ref={conversationRef} /> }}>
+            <Flex.Column gap={12}>
+                {turns.length === 0 && <>
+                    <Text>Say what you want. You get a prompt for any AI chat; paste its reply here and it runs.</Text>
+                    {(props.suggestions?.length ?? 0) > 0 && <Flex.Column gap={4} align='start'>
+                        {props.suggestions!.map(suggestion => <ActionButton key={suggestion} className={styles.suggestion} iconProps={{ iconName: 'Lightbulb' }} text={suggestion} onClick={() => send(suggestion)} />)}
+                    </Flex.Column>}
+                </>}
+                {turns.map(renderTurn)}
+                {pending && renderPending(pending)}
+                {showsFixOffer && <MessageBar messageBarType={MessageBarType.warning} isMultiline actions={<MessageBarButton onClick={() => send('The preview fails. Fix it.')}>Fix it</MessageBarButton>}>
+                    The preview fails: {props.previewError}
+                </MessageBar>}
+            </Flex.Column>
+        </Card.Body>
         {renderKnowledge()}
-        <div className={styles.composer}>
-            <TextField
-                multiline
-                autoAdjustHeight
-                rows={3}
-                resizable={false}
-                value={draft}
-                placeholder='Describe what you want, or paste an AI reply'
-                onChange={(_event, value) => setDraft(value ?? '')}
-                onPaste={onComposerPaste}
-                onKeyDown={onKeyDown} />
-            <div className={styles.composerActions}>
-                <Text variant='small'>Enter sends, Shift+Enter adds a line</Text>
-                <PrimaryButton iconProps={{ iconName: 'Copy' }} text='Get prompt' disabled={!draft.trim()} onClick={() => send(draft)} />
-            </div>
-        </div>
-    </div>
+        <Card.Ui.Footer>
+            <Flex.Column gap={8} className={styles.composer}>
+                <TextField
+                    multiline
+                    autoAdjustHeight
+                    rows={3}
+                    resizable={false}
+                    value={draft}
+                    placeholder='Describe what you want, or paste an AI reply'
+                    onChange={(_event, value) => setDraft(value ?? '')}
+                    onPaste={onComposerPaste}
+                    onKeyDown={onKeyDown} />
+                <Flex.Row align='center' justify='space-between' gap={8}>
+                    <Flex.Shrink><Text variant='small'>Enter sends, Shift+Enter adds a line</Text></Flex.Shrink>
+                    <PrimaryButton iconProps={{ iconName: 'Copy' }} text='Get prompt' disabled={!draft.trim()} onClick={() => send(draft)} />
+                </Flex.Row>
+            </Flex.Column>
+        </Card.Ui.Footer>
+    </Card.Root>
 }

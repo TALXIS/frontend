@@ -29,7 +29,9 @@ All paths are under `storybook/src/` unless they start with `storybook/`.
 | `guides/<group>/<id>/guide.ts` | A guide: lead, import line, and one section per live example, each with its demo. |
 | `guides/<group>/<id>/<example>/` | An example's files; `GridExample.tsx` is the entry, `order.json` orders the tabs. |
 | `guides/GuidePage.tsx`, `IntroductionPage.tsx`, `introduction/` | The guide and introduction layouts and tiles. |
+| `guides/page/`, `guides/page-section/` | `Page`, the frame every page sits in, and `PageSection`, a titled part of it. |
 | `guides/page-header/`, `guides/licence-note/` | The header every page opens with, and the AG Grid licence note. |
+| `guides/introduction/tile/`, `link-card/`, `icon-square/` | The cards of the Introduction: a live tile over its link, and a card that is a link. |
 | `demos/catalog.ts`, `demos/<id>/app/` | The example apps, their tours, and their code with `order.json`. |
 | `demos/DemoPage.tsx`, `PlaygroundPage.tsx`, `BuildWithAiPage.tsx` | The other page layouts. |
 | `demos/chat-apps/` | The apps on Build with AI. A chat wrote each from its request: replace a file with a new answer, never edit it. |
@@ -87,10 +89,31 @@ All paths are under `storybook/src/` unless they start with `storybook/`.
 - Never mention PCF. Say "app", "control" and "Dataverse".
 - Code in backticks in a lead or text is set as code.
 
+### Built from the library
+
+The Storybook is the library's first consumer: its pages, panels and examples are drawn with the parts it sells.
+
+| Need | Use |
+|---|---|
+| A page | `Page` (`width`: `narrow`, `wide` or `full`), `PageHeader`, then a `PageSection` per part |
+| A card, tile, panel or framed box | `Card`: `Root`, `Header`, `Title`, `Body`, `Footer` |
+| A bar inside a panel, beside the card's own | `Card.Ui.Header`, `Card.Ui.Footer` with a `Flex` inside |
+| Parts side by side or stacked | `Flex`, as "Layout" in `CLAUDE.md` says |
+| A toolbar whose buttons lose their labels | `FitRow`, with `useCompact()` in the button |
+| A box Fluent or another library draws | `getFlexStyles`, `getFlexFillStyles` |
+| A note | `NotificationMessageBar` |
+| Anything the library does not have | Fluent buttons, dropdowns and icons |
+
+- Never draw a card by hand: no `div` with a border, a radius and a shadow. Change a `Card` with its `className`
+  and slots, such as `components.onRender` drawing an `<a>` for a card that is a link.
+- Never use Fluent's `Stack`, and never write `display: 'flex'`, `alignItems` or `gap` for a layout Flex can do.
+- `styles.ts` keeps colours, borders, `position` and fixed sizes only.
+- CSS grid is for a gallery of cards whose last row keeps the width of the others.
+- Grid cells and field controls keep their CSS by hand; see `CLAUDE.md`.
+- When a part cannot draw what a page needs, report it as a gap in the library and say what you did instead.
+
 ### The look
 
-- Use Fluent and the library's own UI, not hand-made widgets: `NotificationMessageBar` for notes, Fluent
-  buttons, dropdowns and icons.
 - Keep to Fluent's type ramp: a page title is `fonts.xLarge` 600, a section title `fonts.large` 600, body
   text `fonts.medium`. Nothing bigger.
 - Every text is `semanticColors.bodyText`. Grey text (`neutralSecondary`, `bodySubtext`) is too hard to read.
@@ -110,6 +133,7 @@ All paths are under `storybook/src/` unless they start with `storybook/`.
   no slot for, such as a new cell, is composed from the widget's adapters (`Grid.Cell.Root >
   Loading > Control`), never from raw markup or AG Grid params. See
   `agent/references/talxis-frontend-extending.md`.
+- Its cards are `Card` and its layout is `Flex`, like the pages; see Built from the library.
 - Follow the comment rules in `CLAUDE.md`: few comments, one line each, no change narration.
 - Give an element a demo needs to reach an `id` or a label, rather than a deep selector.
 

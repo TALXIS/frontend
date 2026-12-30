@@ -1,13 +1,12 @@
 import React from 'react'
-import { Stack } from '@fluentui/react'
-import { createEditingModule, createSortingModule, DatasetControl, Grid } from '@talxis/frontend'
+import { createEditingModule, createSortingModule, DatasetControl, Flex, Grid } from '@talxis/frontend'
 import { OrdersProvider } from './OrdersProvider'
 import { RequestLog } from './RequestLog'
 
 const gridModules = [createSortingModule(), createEditingModule({ enableAutoSave: true })]
 
-const GridExample = () => <Stack horizontal wrap tokens={{ childrenGap: 16 }}>
-    <Stack.Item grow={3} styles={{ root: { flexBasis: 480, minWidth: 0 } }}>
+const GridExample = () => <Flex.Row wrap gap={16}>
+    <Flex.Fill grow={3} minWidth={480}>
         <DatasetControl.Root onLoad={async () => ({ provider: new OrdersProvider() })}>
             <DatasetControl.Header>
                 <DatasetControl.Header.End><DatasetControl.QuickFind /></DatasetControl.Header.End>
@@ -20,8 +19,8 @@ const GridExample = () => <Stack horizontal wrap tokens={{ childrenGap: 16 }}>
                 <DatasetControl.Footer.End><DatasetControl.Pagination /></DatasetControl.Footer.End>
             </DatasetControl.Footer>
         </DatasetControl.Root>
-    </Stack.Item>
-    <Stack.Item grow={2} styles={{ root: { flexBasis: 320, minWidth: 0 } }}>
+    </Flex.Fill>
+    <Flex.Fill grow={2} minWidth={320}>
         <RequestLog />
-    </Stack.Item>
-</Stack>
+    </Flex.Fill>
+</Flex.Row>

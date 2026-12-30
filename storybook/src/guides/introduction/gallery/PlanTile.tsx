@@ -67,7 +67,7 @@ const ganttModules = [
 //on a phone the tree keeps enough room for the task names
 const GANTT_SIZE = window.matchMedia('(max-width: 640px)').matches ? 45 : 70
 
-export const PlanTile = () => <TaskGrid.DatasetControl onLoad={loadPlan} modules={taskModules} enableEditing height='480px'>
+export const PlanTile = () => <TaskGrid.DatasetControl onLoad={loadPlan} modules={taskModules} enableEditing height='100%'>
     <DatasetControl.Body>
         <TaskGantt.Split defaultGanttSize={GANTT_SIZE}>
             <TaskGrid.Root defaultExpandedLevel={0} />

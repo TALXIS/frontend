@@ -1,6 +1,6 @@
 import React from 'react'
-import { IconButton, Stack, Text } from '@fluentui/react'
-import { Form, useField, useForm, usePcfContext } from '@talxis/frontend'
+import { IconButton, Text } from '@fluentui/react'
+import { Flex, Form, useField, useForm, usePcfContext } from '@talxis/frontend'
 import { openOrder } from './openOrder'
 import { OrderLines } from './OrderLines'
 
@@ -15,12 +15,12 @@ const OrderHeader = (props: { onClose: () => void }) => {
         }
     }
 
-    return <Stack horizontal verticalAlign='center' tokens={{ childrenGap: 8 }}>
+    return <Flex.Row gap={8} align='center'>
         <IconButton iconProps={{ iconName: 'Back' }} title='All orders' ariaLabel='All orders' onClick={close} />
         <Text variant='xLarge' as='h1'>{number?.getFormattedValue()}</Text>
         {/* the one Save, for the order and its lines */}
-        <Stack.Item grow><Form.Ribbon /></Stack.Item>
-    </Stack>
+        <Flex.Fill><Form.Ribbon /></Flex.Fill>
+    </Flex.Row>
 }
 
 interface IOrderFormProps {

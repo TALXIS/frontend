@@ -1,6 +1,6 @@
 import React from 'react'
 import { ChoiceGroup } from '@fluentui/react'
-import { Grid, createRowSelectionModule, DatasetControl, IDatasetControlViewsStore, useDataProvider } from '@talxis/frontend'
+import { Grid, createRowSelectionModule, DatasetControl, getFlexStyles, IDatasetControlViewsStore, useDataProvider } from '@talxis/frontend'
 import { IDataProvider } from '@talxis/frontend/data'
 import { createTicketsProvider } from './tickets'
 import { getView, VIEWS } from './views'
@@ -37,7 +37,7 @@ const loadTickets = async (): Promise<IDatasetControlViewsStore> => ({
 const GridExample = () => {
     const [width, setWidth] = React.useState('380px')
     return <>
-        <ChoiceGroup label='Width of the list' selectedKey={width} options={WIDTHS} onChange={(_, option) => setWidth(option!.key)} styles={{ flexContainer: { display: 'flex', gap: 16 } }} />
+        <ChoiceGroup label='Width of the list' selectedKey={width} options={WIDTHS} onChange={(_, option) => setWidth(option!.key)} styles={{ flexContainer: getFlexStyles({ direction: 'row', gap: 16 }) }} />
         <div style={{ width, maxWidth: '100%', paddingTop: 12 }}>
             <DatasetControl.Root onLoad={loadTickets}>
                 <DatasetControl.Header>

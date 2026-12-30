@@ -1,7 +1,7 @@
 import React from 'react'
 import dayjs from 'dayjs'
-import { Card, ErrorHelper, ErrorMessageBar, IRuntimeHostComponents, LoadingBoundary, NotificationMessageBar, RuntimeHost, usePcfContext, useRerender, useRuntime } from '@talxis/frontend'
-import { DefaultButton, PrimaryButton, Stack, Toggle } from '@fluentui/react'
+import { Card, ErrorHelper, ErrorMessageBar, Flex, IRuntimeHostComponents, LoadingBoundary, NotificationMessageBar, RuntimeHost, usePcfContext, useRerender, useRuntime } from '@talxis/frontend'
+import { DefaultButton, PrimaryButton, Toggle } from '@fluentui/react'
 import { calendarService, ISlot } from './calendar'
 import { RoomRuntime } from './RoomRuntime'
 
@@ -34,14 +34,14 @@ const Slots = () => {
         rerender()
     }
 
-    return <Stack horizontal wrap tokens={{ childrenGap: 8 }}>
+    return <Flex.Row wrap gap={8}>
         {runtime.getSlots().map(slot => {
             const time = dayjs(slot.start).format(formatting.dateFormattingInfo.shortTimePattern)
             return slot === runtime.getBooked()
                 ? <PrimaryButton key={time} text={time} iconProps={{ iconName: 'CheckMark' }} />
                 : <DefaultButton key={time} text={time} iconProps={{ iconName: 'Clock' }} disabled={!slot.isFree} onClick={() => book(slot)} />
         })}
-    </Stack>
+    </Flex.Row>
 }
 
 const GridExample = () => {

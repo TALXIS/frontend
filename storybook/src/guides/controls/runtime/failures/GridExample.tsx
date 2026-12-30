@@ -1,6 +1,6 @@
 import React from 'react'
-import { MessageBar, MessageBarType, Stack, Toggle } from '@fluentui/react'
-import { Grid, DatasetControl, IGrid } from '@talxis/frontend'
+import { MessageBar, MessageBarType, Toggle } from '@fluentui/react'
+import { Flex, Grid, DatasetControl, IGrid } from '@talxis/frontend'
 import { createInvoicesProvider } from './invoices'
 
 //stands in for a call to your server
@@ -19,7 +19,7 @@ const GridExample = () => {
         }
     }
 
-    return <Stack tokens={{ childrenGap: 12 }}>
+    return <Flex.Column gap={12}>
         <Toggle label='Exchange rates service' inlineLabel onText='Up' offText='Down' checked={isRatesUp} onChange={(_, checked) => setIsRatesUp(!!checked)} />
         {gridStatus === 'failed' && <MessageBar messageBarType={MessageBarType.warning}>No payments today until the rates are back.</MessageBar>}
         <DatasetControl.Root onLoad={async () => ({ provider: createInvoicesProvider() })}>
@@ -37,5 +37,5 @@ const GridExample = () => {
                 </DatasetControl.Footer.End>
             </DatasetControl.Footer>
         </DatasetControl.Root>
-    </Stack>
+    </Flex.Column>
 }

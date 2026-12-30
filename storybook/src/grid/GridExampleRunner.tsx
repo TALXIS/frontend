@@ -1,6 +1,7 @@
 import React from 'react'
 import Editor from '@monaco-editor/react'
-import { ActionButton, ITheme, mergeStyleSets, Pivot, PivotItem, PrimaryButton, Text, useTheme } from '@fluentui/react'
+import { ActionButton, IButtonProps, ITheme, mergeStyleSets, Pivot, PivotItem, PrimaryButton, Text } from '@fluentui/react'
+import { Card, FitRow, Flex, useCompact, useTheme } from '@talxis/frontend'
 import type { IDataProvider, IMemoryProvider } from '@talxis/frontend/data'
 import { baseEditorOptions, useMonacoTheme } from '../form/shared/monacoEditor'
 import { GridCodeEditor } from './GridCodeEditor'
@@ -12,59 +13,17 @@ import { DemoCaption, DemoCursor, DemoHighlights, IDemoFrame, IExampleDemo, play
 
 const getStyles = (theme: ITheme) => mergeStyleSets({
     root: {
-        display: 'flex',
-        flexDirection: 'column',
-        height: '100%',
         scrollMarginTop: 8,
     },
-    withDock: {
-        '@media (min-width: 1100px)': {
-            display: 'grid',
-            gridTemplateColumns: 'minmax(0, 1fr) 400px',
-            gap: 20,
-            alignItems: 'start',
-        },
-    },
-    example: {
-        display: 'flex',
-        flexDirection: 'column',
-        flex: 1,
-        minWidth: 0,
-    },
     toolbar: {
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: 8,
-        flexWrap: 'wrap',
         borderBottom: `1px solid ${theme.semanticColors.bodyDivider}`,
         marginBottom: 12,
-    },
-    actions: {
-        display: 'flex',
-        alignItems: 'center',
-        flexWrap: 'wrap',
-        gap: 4,
-        selectors: {
-            '.ms-Button-label': {
-                whiteSpace: 'nowrap',
-            },
-        },
-    },
-    compact: {
-        '@media (max-width: 640px)': {
-            '.ms-Button-label': {
-                display: 'none',
-            },
+        '.ms-Button-label': {
+            whiteSpace: 'nowrap',
         },
     },
     play: {
-        marginRight: 8,
         borderRadius: 16,
-    },
-    preview: {
-        flex: 1,
-        minHeight: 0,
     },
     drawer: {
         position: 'fixed',
@@ -83,20 +42,12 @@ const getStyles = (theme: ITheme) => mergeStyleSets({
             position: 'sticky',
             top: 16,
             zIndex: 'auto',
-            width: 'auto',
+            width: 400,
+            flexShrink: 0,
             height: 'min(760px, calc(100vh - 32px))',
             padding: 0,
             boxShadow: 'none',
         },
-    },
-    edited: {
-        color: theme.semanticColors.bodyText,
-        marginRight: 4,
-    },
-    frame: {
-        border: `1px solid ${theme.semanticColors.bodyDivider}`,
-        borderRadius: 4,
-        overflow: 'hidden',
     },
     error: {
         display: 'block',
@@ -161,6 +112,12 @@ export interface IGridExampleRunnerProps {
     editorHeight?: string
     /** Highlights drawn on the preview at once, and steps a Play demo button runs. */
     demo?: IExampleDemo
+}
+
+/** A button that is only its icon when the toolbar runs out of room. */
+const ToolbarButton = (props: IButtonProps & { text: string }) => {
+    const isCompact = useCompact()
+    return <ActionButton {...props} ariaLabel={props.text} text={isCompact ? undefined : props.text} />
 }
 
 /** A live Grid with tabs for its preview, its editable code and the data it is handed. */
@@ -264,9 +221,9 @@ export const GridExampleRunner = (props: IGridExampleRunnerProps) => {
         setRevision(current => current + 1)
     }
 
-    const renderPreview = () => <div className={styles.preview} ref={element => { previewRef.current = element; setPreviewElement(element) }}>
+    const renderPreview = () => <Flex.Fill ref={element => { previewRef.current = element; setPreviewElement(element) }}>
         <GridLivePreview key={revision} files={debouncedFiles} provider={provider} previewProps={props.previewProps} onError={setPreviewError} onProviderRendered={setRenderedProvider} />
-    </div>
+    </Flex.Fill>
 
     const renderEditor = () => <>
         <GridCodeEditor key={revision} files={files} activeFile={activeFile} onChange={onFileChange} onActiveFileChange={setActiveFile} height={props.editorHeight} />
@@ -289,41 +246,41 @@ export const GridExampleRunner = (props: IGridExampleRunnerProps) => {
             case 'code':
                 return renderEditor()
             case 'data':
-                return <div className={styles.frame}>
+                return <Card.Root>
                     <Editor height='480px' language='json' value={describeProvider(renderedProvider ?? provider)} options={{ ...baseEditorOptions, readOnly: true, domReadOnly: true, padding: { top: 12, bottom: 12 } }} theme={monacoTheme} />
-                </div>
+                </Card.Root>
         }
     }
 
-    const isDocked = !!props.assistant?.isDocked && isAssistantOpen
-
-    return <div ref={rootRef} className={`${styles.root} ${isDocked ? styles.withDock : ''}`}>
-        <div className={styles.example}>
-            <div className={styles.toolbar}>
-                <Pivot headersOnly selectedKey={tab} onLinkClick={item => selectTab(item?.props.itemKey as IRunnerTab)}>
-                    {tabs.includes('preview') && <PivotItem itemKey='preview' headerText='Preview' itemIcon='View' />}
-                    {tabs.includes('code') && <PivotItem itemKey='code' headerText='Code' itemIcon='Code' />}
-                    {tabs.includes('data') && <PivotItem itemKey='data' headerText='Data' itemIcon='Database' />}
-                </Pivot>
-                <div className={styles.actions}>
+    return <Flex.Row ref={rootRef} gap={20} className={styles.root}>
+        <Flex.Column fill>
+            <FitRow.Root className={styles.toolbar}>
+                <FitRow.Start>
+                    <Pivot headersOnly selectedKey={tab} onLinkClick={item => selectTab(item?.props.itemKey as IRunnerTab)}>
+                        {tabs.includes('preview') && <PivotItem itemKey='preview' headerText='Preview' itemIcon='View' />}
+                        {tabs.includes('code') && <PivotItem itemKey='code' headerText='Code' itemIcon='Code' />}
+                        {tabs.includes('data') && <PivotItem itemKey='data' headerText='Data' itemIcon='Database' />}
+                    </Pivot>
+                </FitRow.Start>
+                <FitRow.End>
                     {demoSteps.length > 0 && <PrimaryButton
                         className={styles.play}
                         iconProps={{ iconName: isPlaying ? 'Stop' : 'Play' }}
                         text={isPlaying ? 'Stop' : hasPlayed ? 'Play again' : 'Play demo'}
                         title={isEdited ? 'Puts the example back as it was, then plays it' : 'Watch the example being used'}
                         onClick={() => isPlaying ? stopDemo() : play()} />}
-                    {props.assistant && <ActionButton iconProps={{ iconName: 'Lightbulb' }} text='Ask AI' title='Describe a change and let an AI chat write it' checked={isAssistantOpen} onClick={() => setIsAssistantOpen(open => !open)} />}
-                    {isEdited && <Text variant='small' className={styles.edited}>Edited</Text>}
-                    <ActionButton className={styles.compact} ariaLabel='Reset' iconProps={{ iconName: 'Undo' }} text='Reset' title="Restore the example's code and data" onClick={reset} />
-                    <ActionButton className={styles.compact} ariaLabel={files.length > 1 ? 'Copy file' : 'Copy code'} iconProps={{ iconName: isCopied ? 'CheckMark' : 'Copy' }} text={isCopied ? 'Copied' : files.length > 1 ? 'Copy file' : 'Copy code'} onClick={copy} />
-                </div>
-            </div>
+                    {props.assistant && <ToolbarButton iconProps={{ iconName: 'Lightbulb' }} text='Ask AI' title='Describe a change and let an AI chat write it' checked={isAssistantOpen} onClick={() => setIsAssistantOpen(open => !open)} />}
+                    {isEdited && <Text variant='small'>Edited</Text>}
+                    <ToolbarButton iconProps={{ iconName: 'Undo' }} text='Reset' title="Restore the example's code and data" onClick={reset} />
+                    <ToolbarButton iconProps={{ iconName: isCopied ? 'CheckMark' : 'Copy' }} text={isCopied ? 'Copied' : files.length > 1 ? 'Copy file' : 'Copy code'} onClick={copy} />
+                </FitRow.End>
+            </FitRow.Root>
             {renderTab()}
             {isPlaying && demoFrame && <DemoCursor frame={demoFrame} />}
             {tab === 'preview' && props.demo?.highlights && <DemoHighlights root={previewElement} highlights={props.demo.highlights} hidden={!isPlaying} />}
             {tab !== 'preview' && syntaxError && <Text variant='small' className={styles.error}>{syntaxError}</Text>}
             {tab !== 'preview' && !syntaxError && previewError && <Text variant='small' className={styles.error}>The last preview failed: {previewError}</Text>}
-        </div>
+        </Flex.Column>
         {/* hidden rather than unmounted, so closing keeps the conversation */}
         {props.assistant && <div className={`${styles.drawer} ${props.assistant.isDocked ? styles.dock : ''}`} hidden={!isAssistantOpen} role='complementary' aria-label='AI assistant'>
             <AiAssistantPanel
@@ -334,5 +291,5 @@ export const GridExampleRunner = (props: IGridExampleRunnerProps) => {
                 knowledge={props.assistant.knowledge}
                 onClose={() => setIsAssistantOpen(false)} />
         </div>}
-    </div>
+    </Flex.Row>
 }

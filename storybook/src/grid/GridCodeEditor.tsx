@@ -1,6 +1,7 @@
 import React from 'react'
 import Editor, { BeforeMount, Monaco } from '@monaco-editor/react'
-import { Dropdown, ITheme, mergeStyleSets, useTheme } from '@fluentui/react'
+import { Dropdown, ITheme, mergeStyleSets } from '@fluentui/react'
+import { Card, Flex, useTheme } from '@talxis/frontend'
 import { baseEditorOptions, configureTypeScriptCompiler, registerExtraLibs, useMonacoTheme } from '../form/shared/monacoEditor'
 import { gridSandboxDeclarations, gridSandboxImportOnlyDeclarations } from './gridSandboxDeclarations'
 import LIBRARY_EXPORTS from 'virtual:base-controls-exports'
@@ -8,20 +9,9 @@ import { gridSandboxReactDeclarations } from './gridSandboxReactDeclarations'
 import type { IGridExampleFile } from './GridLivePreview'
 
 const getStyles = (theme: ITheme) => mergeStyleSets({
-    frame: {
-        border: `1px solid ${theme.semanticColors.bodyDivider}`,
-        borderRadius: 4,
-        overflow: 'hidden',
-    },
-    explorer: {
-        display: 'grid',
-        gridTemplateColumns: '190px minmax(0, 1fr)',
-    },
     files: {
-        display: 'flex',
-        flexDirection: 'column',
-        padding: '6px 0',
-        overflowY: 'auto',
+        width: 190,
+        flexShrink: 0,
         borderRight: `1px solid ${theme.semanticColors.bodyDivider}`,
         background: theme.palette.neutralLighterAlt,
     },
@@ -47,9 +37,6 @@ const getStyles = (theme: ITheme) => mergeStyleSets({
         selectors: {
             ':hover': { background: theme.palette.themeLighter },
         },
-    },
-    picker: {
-        marginBottom: 8,
     },
 })
 
@@ -179,26 +166,27 @@ export const GridCodeEditor = (props: IGridCodeEditorProps) => {
         }}
         theme={monacoTheme} />
 
-    return <div ref={rootRef}>
+    return <Flex.Column gap={8} ref={rootRef}>
         {hasFiles && !isExplorer && <Dropdown
-            className={styles.picker}
             ariaLabel='File'
             selectedKey={activeFile.name}
             options={props.files.map(file => ({ key: file.name, text: file.name }))}
             onChange={(_event, option) => props.onActiveFileChange(String(option!.key))} />}
-        <div className={`${styles.frame} ${isExplorer ? styles.explorer : ''}`}>
-            {isExplorer && <div className={styles.files} role='tablist' aria-label='Files'>
-                {props.files.map(file => <button
-                    key={file.name}
-                    role='tab'
-                    aria-selected={file.name === activeFile.name}
-                    title={file.name}
-                    className={`${styles.file} ${file.name === activeFile.name ? styles.activeFile : ''}`}
-                    onClick={() => props.onActiveFileChange(file.name)}>
-                    {file.name}
-                </button>)}
-            </div>}
-            {editor}
-        </div>
-    </div>
+        <Card.Root>
+            <Flex.Row>
+                {isExplorer && <Flex.Column padding='6px 0' overflow='auto' className={styles.files} role='tablist' aria-label='Files'>
+                    {props.files.map(file => <button
+                        key={file.name}
+                        role='tab'
+                        aria-selected={file.name === activeFile.name}
+                        title={file.name}
+                        className={`${styles.file} ${file.name === activeFile.name ? styles.activeFile : ''}`}
+                        onClick={() => props.onActiveFileChange(file.name)}>
+                        {file.name}
+                    </button>)}
+                </Flex.Column>}
+                <Flex.Fill>{editor}</Flex.Fill>
+            </Flex.Row>
+        </Card.Root>
+    </Flex.Column>
 }

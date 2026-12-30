@@ -1,9 +1,10 @@
 import React from 'react'
 import Editor from '@monaco-editor/react'
-import { ActionButton, Dropdown, MessageBar, MessageBarType, Pivot, PivotItem, Text, useTheme } from '@fluentui/react'
+import { ActionButton, Dropdown, MessageBar, MessageBarType, Pivot, PivotItem, Text } from '@fluentui/react'
 import { FormXml, parseFormXml } from '@talxis/client-metadata'
-import { createMemoryRecord, Form, IXrmFormLoadResult, PcfContextProvider } from '@talxis/frontend'
+import { createMemoryRecord, Flex, Form, IXrmFormLoadResult, PcfContextProvider, useTheme } from '@talxis/frontend'
 import { DataTypes, IColumn, IRecord } from '@talxis/frontend/data'
+import { Page } from '../../../guides/page'
 import { PageHeader } from '../../../guides/page-header'
 import { ModelBuilderPanel, TEditorMode } from '../../shared/ModelBuilderPanel'
 import { createModelColumn, TSupportedModelDataType } from '../../shared/modelDefinition'
@@ -145,15 +146,15 @@ export const FormBuilderPage = () => {
     }
     const copy = copied[view]
 
-    return <div className={styles.root}>
+    return <Page gap={24}>
         <PageHeader title='Form builder' lead='Lay a form out with the mouse, try it, and copy the component that draws it.' />
         <div>
             <Pivot selectedKey={view} onLinkClick={item => setView(item!.props.itemKey as TView)} overflowBehavior='menu' overflowAriaLabel='More'>
                 {VIEWS.map(({ key, title }) => <PivotItem key={key} itemKey={key} headerText={title} />)}
             </Pivot>
-            <div className={styles.bar}>
-                <Text className={styles.hint}>{hint}</Text>
-                <div className={styles.commands}>
+            <Flex.Row wrap align='center' justify='space-between' gap='8px 24px' className={styles.bar}>
+                <Flex.Fill minWidth={320}><Text className={styles.hint}>{hint}</Text></Flex.Fill>
+                <Flex.Row wrap align='center' gap={8}>
                     {view === 'design' && <ActionButton iconProps={{ iconName: 'Undo' }} text={undo.count > 0 ? `Undo (${undo.count})` : 'Undo'} disabled={!undo.run} onClick={() => undo.run?.()} />}
                     {(view === 'design' || parsed.error) && <ActionButton iconProps={{ iconName: 'Refresh' }} text='Start again' onClick={onReset} />}
                     {view === 'columns' && <ActionButton iconProps={{ iconName: 'Code' }} text={columnsMode === 'ui' ? 'Edit as JSON' : 'Edit as a list'} onClick={() => setColumnsMode(columnsMode === 'ui' ? 'json' : 'ui')} />}
@@ -164,8 +165,8 @@ export const FormBuilderPage = () => {
                         options={formTranslationLanguageOptions}
                         onChange={(_, option) => setLanguage(Number(option!.key))}
                         styles={{ root: { width: 200 } }} />}
-                </div>
-            </div>
+                </Flex.Row>
+            </Flex.Row>
             {/* a control reads the language when it mounts */}
             <PcfContextProvider key={language} userSettings={{ lcid: language }}>
                 <div className={styles.content}>
@@ -209,5 +210,5 @@ export const FormBuilderPage = () => {
                 </div>
             </PcfContextProvider>
         </div>
-    </div>
+    </Page>
 }

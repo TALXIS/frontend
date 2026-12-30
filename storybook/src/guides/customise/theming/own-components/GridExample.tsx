@@ -1,6 +1,6 @@
 import React from 'react'
-import { ThemeProvider, useThemeBuilder } from '@talxis/frontend'
-import { Stack, SwatchColorPicker } from '@fluentui/react'
+import { Flex, ThemeProvider, useThemeBuilder } from '@talxis/frontend'
+import { SwatchColorPicker } from '@fluentui/react'
 import { TeamCard } from './TeamCard'
 
 const BRANDS = [
@@ -14,7 +14,7 @@ const GridExample = () => {
     const light = useThemeBuilder({ colors: { primary: brand.color, background: '#fbf7f2', text: '#2b211a' } })
     const dark = useThemeBuilder({ colors: { primary: brand.darkColor, background: '#1e1815', text: '#f6ebe3' } })
 
-    return <Stack tokens={{ childrenGap: 12 }}>
+    return <Flex.Column gap={12}>
         <SwatchColorPicker
             columnCount={BRANDS.length}
             cellShape='circle'
@@ -23,10 +23,10 @@ const GridExample = () => {
             colorCells={BRANDS}
             selectedId={brand.id}
             onChange={(_, id) => setBrand(BRANDS.find(candidate => candidate.id === id) ?? BRANDS[0])} />
-        <Stack horizontal wrap tokens={{ childrenGap: 16 }}>
-            {[light, dark].map(theme => <ThemeProvider key={theme.id} theme={theme} style={{ flex: '1 1 300px', padding: 16, borderRadius: 8 }}>
+        <Flex.Row wrap gap={16}>
+            {[light, dark].map(theme => <Flex.Fill key={theme.id} minWidth={300} padding={16} style={{ borderRadius: 8 }} components={{ onRender: props => <ThemeProvider {...props} theme={theme} /> }}>
                 <TeamCard />
-            </ThemeProvider>)}
-        </Stack>
-    </Stack>
+            </Flex.Fill>)}
+        </Flex.Row>
+    </Flex.Column>
 }

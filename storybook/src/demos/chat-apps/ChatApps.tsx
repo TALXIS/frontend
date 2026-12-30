@@ -1,5 +1,6 @@
 import React from 'react'
-import { Pivot, PivotItem, Text, useTheme } from '@fluentui/react'
+import { Pivot, PivotItem, Text } from '@fluentui/react'
+import { Flex, useTheme } from '@talxis/frontend'
 import { GridExampleRunner } from '../../grid/GridExampleRunner'
 import { LicenceNote } from '../../guides/licence-note'
 import { CHAT_APPS } from './catalog'
@@ -12,11 +13,11 @@ export const ChatApps = () => {
     const [selectedKey, setSelectedKey] = React.useState(CHAT_APPS[0].key)
     const app = CHAT_APPS.find(candidate => candidate.key === selectedKey)!
 
-    return <div className={styles.root}>
+    return <Flex.Column gap={12}>
         <Pivot headersOnly selectedKey={selectedKey} onLinkClick={item => setSelectedKey(item!.props.itemKey!)}>
             {CHAT_APPS.map(candidate => <PivotItem key={candidate.key} itemKey={candidate.key} headerText={candidate.title} />)}
         </Pivot>
-        <Text className={styles.request}>{app.request}</Text>
+        <Flex.Row justify='end'><Text className={styles.request}>{app.request}</Text></Flex.Row>
         <LicenceNote files={app.files} />
         <GridExampleRunner
             key={app.key}
@@ -24,5 +25,5 @@ export const ChatApps = () => {
             tabs={['preview', 'code']}
             editorHeight='520px'
             assistant={{ suggestions: app.suggestions, knowledge: app.knowledge }} />
-    </div>
+    </Flex.Column>
 }

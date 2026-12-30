@@ -1,6 +1,6 @@
 import React from 'react'
-import { Stack, Text } from '@fluentui/react'
-import { Field, useDataProviderEvents } from '@talxis/frontend'
+import { Text } from '@fluentui/react'
+import { Field, Flex, useDataProviderEvents } from '@talxis/frontend'
 import { getStatus } from './vans'
 
 export const VanList = () => {
@@ -10,12 +10,12 @@ export const VanList = () => {
 
     return <>
         <Text block variant='large'>{parcels} parcels to deliver</Text>
-        {vans.map(van => <Stack key={van.getRecordId()} horizontal verticalAlign='center' horizontalAlign='space-between' styles={{ root: { padding: '8px 0' } }}>
-            <Stack.Item>
+        {vans.map(van => <Flex.Row key={van.getRecordId()} padding='8px 0' align='center' justify='space-between'>
+            <div>
                 <Text block styles={{ root: { fontWeight: 600 } }}>{van.getFormattedValue('driver')}</Text>
                 <Text>{van.getFormattedValue('parcels')} parcels left</Text>
-            </Stack.Item>
+            </div>
             <Field.OptionSet label={getStatus(van)?.Label} color={getStatus(van)?.Color} />
-        </Stack>)}
+        </Flex.Row>)}
     </>
 }

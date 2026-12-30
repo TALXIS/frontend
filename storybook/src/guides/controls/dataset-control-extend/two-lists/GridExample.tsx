@@ -1,6 +1,5 @@
 import React from 'react'
-import { Stack } from '@fluentui/react'
-import { createRowSelectionModule, DatasetControl, Grid } from '@talxis/frontend'
+import { createRowSelectionModule, DatasetControl, Flex, Grid } from '@talxis/frontend'
 import { loadCustomers } from './data'
 import { Orders } from './Orders'
 
@@ -8,13 +7,13 @@ const gridModules = [createRowSelectionModule({ mode: 'single' })]
 
 const GridExample = () => <DatasetControl.Root onLoad={loadCustomers}>
     <DatasetControl.Body>
-        <Stack horizontal wrap tokens={{ childrenGap: 24 }}>
-            <Stack.Item grow={2} styles={{ root: { flexBasis: 300, minWidth: 0 } }}>
+        <Flex.Row wrap gap={24}>
+            <Flex.Fill grow={2} minWidth={300}>
                 <Grid.ClientSide modules={gridModules} />
-            </Stack.Item>
-            <Stack.Item grow={4} styles={{ root: { flexBasis: 480, minWidth: 0 } }}>
+            </Flex.Fill>
+            <Flex.Fill grow={4} minWidth={480}>
                 <Orders />
-            </Stack.Item>
-        </Stack>
+            </Flex.Fill>
+        </Flex.Row>
     </DatasetControl.Body>
 </DatasetControl.Root>

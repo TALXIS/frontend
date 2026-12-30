@@ -1,7 +1,7 @@
 import React from 'react'
-import { Field, IEventSubscriber, IGridModule, useEventEmitter, useGridModule, usePcfContext, useRerender, useTheme } from '@talxis/frontend'
+import { Field, Flex, IEventSubscriber, IGridModule, useEventEmitter, useGridModule, usePcfContext, useRerender, useTheme } from '@talxis/frontend'
 import { EventEmitter } from '@talxis/frontend/data'
-import { Stack, Text } from '@fluentui/react'
+import { Text } from '@fluentui/react'
 
 export interface IBudgetEvents {
     /** Fires when an amount changes. */
@@ -37,7 +37,7 @@ const BudgetBar = () => {
     const isOver = left < 0
     const amount = formatting.formatCurrency(Math.abs(left), 0)
 
-    return <Stack tokens={{ childrenGap: 4, padding: '12px 16px' }}>
+    return <Flex.Column gap={4} padding='12px 16px'>
         <Text style={{ fontWeight: 600, color: isOver ? semanticColors.errorText : undefined }}>
             {isOver ? `Over budget by ${amount}` : `${amount} left in the team budget`}
         </Text>
@@ -45,7 +45,7 @@ const BudgetBar = () => {
             percent={budget.getSpent() / budget.getLimit() * 100}
             text={`${formatting.formatCurrency(budget.getSpent(), 0)} of ${formatting.formatCurrency(budget.getLimit(), 0)}`}
             color={isOver ? semanticColors.errorIcon : undefined} />
-    </Stack>
+    </Flex.Column>
 }
 
 /** Adds up a column against a limit and shows it in a bar under the rows. */

@@ -1,6 +1,6 @@
 import React from 'react'
-import { mergeStyleSets, Slider, Stack } from '@fluentui/react'
-import { ITheme, useTheme } from '@talxis/frontend'
+import { mergeStyleSets, Slider } from '@fluentui/react'
+import { Flex, ITheme, useTheme } from '@talxis/frontend'
 
 const getStyles = (theme: ITheme) => mergeStyleSets({
     slider: { maxWidth: 400 },
@@ -21,8 +21,8 @@ export const ResizableBox = (props: IResizableBoxProps) => {
     const theme = useTheme()
     const styles = React.useMemo(() => getStyles(theme), [theme])
 
-    return <Stack tokens={{ childrenGap: 16 }}>
+    return <Flex.Column gap={16}>
         <Slider label='Width' className={styles.slider} min={min} max={max} step={10} value={width} onChange={setWidth} valueFormat={value => `${value} px`} />
         <div className={styles.box} style={{ width }}>{children}</div>
-    </Stack>
+    </Flex.Column>
 }

@@ -1,6 +1,6 @@
 import React from 'react'
-import { Stack, Text } from '@fluentui/react'
-import { Card, IRibbon, IRibbonCommand, Ribbon } from '@talxis/frontend'
+import { Text } from '@fluentui/react'
+import { Card, Flex, IRibbon, IRibbonCommand, Ribbon } from '@talxis/frontend'
 
 type InvoiceStatus = 'Draft' | 'Sent' | 'Paid'
 
@@ -35,10 +35,10 @@ const GridExample = () => {
         </Card.Header>
         <Ribbon.Root onLoad={loadCommands} onSetup={ribbon => { ribbonRef.current = ribbon }} />
         <Card.Body>
-            <Stack tokens={{ childrenGap: 8 }}>
+            <Flex.Column gap={8}>
                 <Text>Status: {status}</Text>
                 <Text>Reminders sent: {reminders}</Text>
-            </Stack>
+            </Flex.Column>
         </Card.Body>
     </Card.Root>
 }

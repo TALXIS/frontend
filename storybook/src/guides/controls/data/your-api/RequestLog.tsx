@@ -1,17 +1,9 @@
 import React from 'react'
-import { ITheme, mergeStyleSets, Stack, Text } from '@fluentui/react'
-import { useTheme } from '@talxis/frontend'
+import { ITheme, mergeStyleSets, Text } from '@fluentui/react'
+import { Card, useTheme } from '@talxis/frontend'
 import { IApiRequest, onRequest } from './api'
 
 const getStyles = (theme: ITheme) => mergeStyleSets({
-    log: {
-        minHeight: 200,
-        maxHeight: 380,
-        overflowY: 'auto',
-        padding: 12,
-        borderRadius: 4,
-        background: theme.palette.neutralLighter,
-    },
     line: {
         fontFamily: 'Consolas, Menlo, monospace',
         overflowWrap: 'anywhere',
@@ -29,10 +21,12 @@ export const RequestLog = () => {
 
     React.useEffect(() => onRequest(request => setRequests(current => [request, ...current])), [])
 
-    return <Stack className={styles.log} tokens={{ childrenGap: 8 }}>
-        <Text variant='mediumPlus'>Requests to your API, newest first</Text>
-        <div>
+    return <Card.Root height='380px'>
+        <Card.Header>
+            <Card.Header.Start><Card.Title>Requests to your API, newest first</Card.Title></Card.Header.Start>
+        </Card.Header>
+        <Card.Body>
             {requests.map(({ id, method, path, body }) => <Text key={id} block className={styles.line}>{method} {path} {body}</Text>)}
-        </div>
-    </Stack>
+        </Card.Body>
+    </Card.Root>
 }

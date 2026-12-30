@@ -1,6 +1,6 @@
 import React from 'react'
-import { Card, RuntimeHost, usePcfContext, useRuntime, useTheme } from '@talxis/frontend'
-import { Icon, Stack, Text, Toggle } from '@fluentui/react'
+import { Card, Flex, RuntimeHost, usePcfContext, useRuntime, useTheme } from '@talxis/frontend'
+import { Icon, Text, Toggle } from '@fluentui/react'
 import { trackingService } from './tracking'
 import { ParcelRuntime } from './ParcelRuntime'
 
@@ -9,15 +9,15 @@ const Timeline = () => {
     const runtime = useRuntime<ParcelRuntime>()
     const { formatting } = usePcfContext()
     const { semanticColors } = useTheme()
-    return <Stack tokens={{ childrenGap: 16 }}>
-        {runtime.getEvents().map(event => <Stack key={event.text} horizontal verticalAlign='center' tokens={{ childrenGap: 12 }}>
+    return <Flex.Column gap={16}>
+        {runtime.getEvents().map(event => <Flex.Row key={event.text} gap={12} align='center'>
             <Icon iconName={event.isDone ? 'CompletedSolid' : 'CircleRing'} style={{ fontSize: 20, color: event.isDone ? semanticColors.successIcon : undefined }} />
-            <Stack>
+            <Flex.Column>
                 <Text style={{ fontWeight: 600 }}>{event.text}, {event.place}</Text>
                 <Text variant='small'>{event.isDone ? '' : 'Expected by '}{formatting.formatDateShort(event.time, true)}</Text>
-            </Stack>
-        </Stack>)}
-    </Stack>
+            </Flex.Column>
+        </Flex.Row>)}
+    </Flex.Column>
 }
 
 const GridExample = () => {

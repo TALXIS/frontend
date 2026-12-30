@@ -1,16 +1,9 @@
 import React from 'react'
-import { createRowSelectionModule, createSortingModule, DatasetControl, Field, Form, getTextColorForBackground, Grid, IGrid, IGridCellRendererComponents, IRibbonCommand, ThemeProvider, useGridField, useTheme, useThemeBuilder } from '@talxis/frontend'
+import { createRowSelectionModule, createSortingModule, DatasetControl, Field, Flex, Form, getTextColorForBackground, Grid, IGrid, IGridCellRendererComponents, IRibbonCommand, ThemeProvider, useGridField, useTheme, useThemeBuilder } from '@talxis/frontend'
 import { IRecord } from '@talxis/frontend/data'
-import { Icon, mergeStyleSets, Text } from '@fluentui/react'
+import { Icon, Text } from '@fluentui/react'
 import { IBrand } from './brands'
 import { createProjects, FIRST_ID } from './projects'
-
-const styles = mergeStyleSets({
-    bar: { display: 'flex', alignItems: 'center', gap: 12, padding: '10px 16px' },
-    page: { display: 'flex', flexWrap: 'wrap', gap: 16, padding: 16 },
-    list: { flex: '2 1 480px', minWidth: 0 },
-    form: { flex: '1 1 280px', minWidth: 0 },
-})
 
 const COMMANDS: IRibbonCommand[] = [
     { id: 'new', label: 'New project', icon: { name: 'Add' }, onExecute: () => { } },
@@ -33,10 +26,10 @@ const BrandBar = (props: { brand: IBrand }) => {
     const { palette } = useTheme()
     const text = getTextColorForBackground(palette.themePrimary)
     const theme = useThemeBuilder({ colors: { primary: text, background: palette.themePrimary, text } })
-    return <ThemeProvider theme={theme} className={styles.bar}>
+    return <Flex.Row align='center' gap={12} padding='10px 16px' components={{ onRender: boxProps => <ThemeProvider {...boxProps} theme={theme} /> }}>
         <Icon iconName={props.brand.iconName} style={{ fontSize: 20 }} />
         <Text variant='large' style={{ fontWeight: 600, fontFamily: 'inherit' }}>{props.brand.name} projects</Text>
-    </ThemeProvider>
+    </Flex.Row>
 }
 
 /** Edits the record of the list, so the list follows. */
@@ -65,8 +58,8 @@ export const ProjectsApp = (props: { brand: IBrand }) => {
 
     return <>
         <BrandBar brand={props.brand} />
-        <div className={styles.page}>
-            <div className={styles.list}>
+        <Flex.Row wrap gap={16} padding={16}>
+            <Flex.Fill grow={2} minWidth={480}>
                 <DatasetControl.Root onLoad={async () => ({ provider })} height='365px'>
                     <DatasetControl.Header>
                         <DatasetControl.Header.Start>
@@ -80,10 +73,10 @@ export const ProjectsApp = (props: { brand: IBrand }) => {
                         <Grid.ClientSide enableOptionSetColors enableZebra={false} onSetup={onSetup} modules={[createRowSelectionModule({ mode: 'multiple' }), createSortingModule()]} />
                     </DatasetControl.Body>
                 </DatasetControl.Root>
-            </div>
-            <div className={styles.form}>
+            </Flex.Fill>
+            <Flex.Fill minWidth={280}>
                 {project && <ProjectForm key={project.getRecordId()} project={project} />}
-            </div>
-        </div>
+            </Flex.Fill>
+        </Flex.Row>
     </>
 }

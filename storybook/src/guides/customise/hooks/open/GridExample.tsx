@@ -1,7 +1,7 @@
 import React from 'react'
-import { DatasetControl, Field, Grid, IGrid, Panel } from '@talxis/frontend'
+import { DatasetControl, Field, Flex, Grid, IGrid, Panel } from '@talxis/frontend'
 import { IRecord } from '@talxis/frontend/data'
-import { DefaultButton, PrimaryButton, Stack } from '@fluentui/react'
+import { DefaultButton, PrimaryButton } from '@fluentui/react'
 import { loadEmployees } from './employees'
 
 const DETAILS = [
@@ -29,17 +29,17 @@ const GridExample = () => {
             </DatasetControl.Body>
         </DatasetControl.Root>
         <Panel isOpen={!!employee} headerText={employee?.getFormattedValue('fullname') ?? ''} isLightDismiss onDismiss={() => setEmployee(undefined)}>
-            {employee && <Stack tokens={{ childrenGap: 24, padding: '16px 0' }}>
+            {employee && <Flex.Column gap={24} padding='16px 0'>
                 <Field.List>
                     {DETAILS.map(({ columnName, label, iconName }) => <Field.Value key={columnName} label={label} iconName={iconName}>
                         {employee.getFormattedValue(columnName)}
                     </Field.Value>)}
                 </Field.List>
-                <Stack horizontal tokens={{ childrenGap: 8 }}>
+                <Flex.Row gap={8}>
                     <PrimaryButton text='Call' iconProps={{ iconName: 'Phone' }} href={`tel:${employee.getValue('phone')}`} />
                     <DefaultButton text='Send email' iconProps={{ iconName: 'Mail' }} href={`mailto:${employee.getValue('email')}`} />
-                </Stack>
-            </Stack>}
+                </Flex.Row>
+            </Flex.Column>}
         </Panel>
     </>
 }

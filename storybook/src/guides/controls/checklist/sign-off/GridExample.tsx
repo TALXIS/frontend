@@ -1,6 +1,6 @@
 import React from 'react'
-import { Icon, PrimaryButton, Stack, Text } from '@fluentui/react'
-import { Checklist, DatasetControl, IChecklistFieldMapping, sortChecklistProvider, useDataProviderEvents } from '@talxis/frontend'
+import { Icon, PrimaryButton, Text } from '@fluentui/react'
+import { Checklist, DatasetControl, Flex, IChecklistFieldMapping, sortChecklistProvider, useDataProviderEvents } from '@talxis/frontend'
 import { createChecksProvider } from './checks'
 
 const FIELD_MAPPING: IChecklistFieldMapping = { name: 'name', stackRank: 'stackrank', completed: 'completed' }
@@ -15,10 +15,10 @@ const SignOff = (props: { isSignedOff: boolean, onSignOff: () => void }) => {
     if (props.isSignedOff) {
         return <Text><Icon iconName='LockSolid' /> Signed off, so nothing can change</Text>
     }
-    return <Stack horizontal verticalAlign='center' tokens={{ childrenGap: 12 }}>
+    return <Flex.Row gap={12} align='center'>
         <PrimaryButton disabled={left > 0} text='Sign off' onClick={props.onSignOff} />
         <Text>{left > 0 ? `${left} to go` : 'All done'}</Text>
-    </Stack>
+    </Flex.Row>
 }
 
 const GridExample = () => {

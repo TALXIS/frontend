@@ -1,6 +1,6 @@
 import React from 'react'
-import { Stack, Text } from '@fluentui/react'
-import { Form, Duration, TextField, usePcfContext } from '@talxis/frontend'
+import { Text } from '@fluentui/react'
+import { Flex, Form, Duration, TextField, usePcfContext } from '@talxis/frontend'
 
 const SLOT_LENGTHS = [15, 30, 45, 60, 90]
 const STARTS_AT = 9 * 60
@@ -25,10 +25,10 @@ const GridExample = () => {
                 onNotifyOutputChanged={outputs => setTreatment(typeof outputs.value === 'number' ? outputs.value : null)}
                 onOverrideComponentProps={props => ({
                     ...props,
-                    onRenderOption: (option, defaultRender) => <Stack horizontal tokens={{ childrenGap: 8 }}>
+                    onRenderOption: (option, defaultRender) => <Flex.Row gap={8}>
                         {defaultRender?.(option)}
                         <Text>until {formatTime(STARTS_AT + Number(option?.key))}</Text>
-                    </Stack>,
+                    </Flex.Row>,
                 })} />
         </Form.Ui.Cell>
         <Form.Ui.Cell id="time" label="Visit">

@@ -1,6 +1,6 @@
 import React from 'react'
-import { ITheme, Stack, Text, Toggle } from '@fluentui/react'
-import { Grid, App, createIsolatedComponent, DatasetControl, useAppTheme, useDataProvider, useEventEmitter } from '@talxis/frontend'
+import { ITheme, Text, Toggle } from '@fluentui/react'
+import { Flex, Grid, App, createIsolatedComponent, DatasetControl, useAppTheme, useDataProvider, useEventEmitter } from '@talxis/frontend'
 import { Operators, Type } from '@talxis/frontend/data'
 import { loadDeals, WON } from './deals'
 import { FRAME_SCRIPTS } from './frameScripts'
@@ -41,9 +41,9 @@ const GridExample = () => {
     const [isOpenOnly, setIsOpenOnly] = React.useState(false)
     const [count, setCount] = React.useState<number>()
 
-    return <Stack tokens={{ childrenGap: 12 }}>
+    return <Flex.Column gap={12}>
         <Toggle label='Open deals only' inlineLabel checked={isOpenOnly} onChange={(_, checked) => setIsOpenOnly(!!checked)} />
         <Text>{count === undefined ? 'The frame is loading.' : `The frame shows ${count} deals.`}</Text>
         <IsolatedDeals theme={theme} isOpenOnly={isOpenOnly} onCountChanged={setCount} frame={{ title: 'Deals the page filters' }} />
-    </Stack>
+    </Flex.Column>
 }

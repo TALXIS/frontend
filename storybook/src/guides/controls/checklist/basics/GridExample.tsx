@@ -1,6 +1,6 @@
 import React from 'react'
-import { ProgressIndicator, Stack } from '@fluentui/react'
-import { Checklist, DatasetControl, IChecklistFieldMapping, sortChecklistProvider, usePcfContext } from '@talxis/frontend'
+import { ProgressIndicator } from '@fluentui/react'
+import { Checklist, DatasetControl, Flex, IChecklistFieldMapping, sortChecklistProvider, usePcfContext } from '@talxis/frontend'
 import { createItemsProvider } from './items'
 
 const FIELD_MAPPING: IChecklistFieldMapping = { name: 'name', stackRank: 'stackrank', completed: 'completed' }
@@ -25,12 +25,12 @@ const GridExample = () => {
         return () => removers.forEach(remove => remove())
     }, [])
 
-    return <Stack tokens={{ childrenGap: 8 }}>
+    return <Flex.Column gap={8}>
         <ProgressIndicator label={`${formatting.formatInteger(progress.done)} of ${formatting.formatInteger(progress.total)} done`} percentComplete={progress.total ? progress.done / progress.total : 0} />
         <DatasetControl.Root onLoad={async () => ({ provider: sortChecklistProvider(provider, FIELD_MAPPING) })}>
             <DatasetControl.Body>
                 <Checklist.Root fieldMapping={FIELD_MAPPING} />
             </DatasetControl.Body>
         </DatasetControl.Root>
-    </Stack>
+    </Flex.Column>
 }

@@ -1,6 +1,6 @@
 import React from 'react'
-import { Slider, Stack } from '@fluentui/react'
-import { Card, IRibbonCommand, Ribbon } from '@talxis/frontend'
+import { Slider } from '@fluentui/react'
+import { Card, Flex, IRibbonCommand, Ribbon } from '@talxis/frontend'
 
 const GridExample = () => {
     const [lastChange, setLastChange] = React.useState('Signed by Fabrikam on Monday.')
@@ -18,9 +18,9 @@ const GridExample = () => {
         { id: 'delete', label: 'Delete', icon: { name: 'Delete' }, onExecute: () => setLastChange('Deleted.') },
     ]
 
-    return <Stack tokens={{ childrenGap: 16 }}>
+    return <Flex.Column gap={16}>
         <Slider label='Width of the card' min={240} max={760} step={10} value={width} onChange={setWidth} valueFormat={value => `${value} px`} showValue styles={{ root: { maxWidth: 420 } }} />
-        <Stack styles={{ root: { width, maxWidth: '100%' } }}>
+        <div style={{ width, maxWidth: '100%' }}>
             <Card.Root>
                 <Card.Header>
                     <Card.Header.Start>
@@ -30,6 +30,6 @@ const GridExample = () => {
                 <Ribbon.Root onLoad={loadCommands} />
                 <Card.Body>{lastChange}</Card.Body>
             </Card.Root>
-        </Stack>
-    </Stack>
+        </div>
+    </Flex.Column>
 }

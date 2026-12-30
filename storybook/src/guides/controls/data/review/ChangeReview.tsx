@@ -1,14 +1,9 @@
 import React from 'react'
-import { DefaultButton, Icon, IconButton, ITheme, mergeStyleSets, PrimaryButton, Stack, Text } from '@fluentui/react'
-import { useDataProviderEvents, useTheme } from '@talxis/frontend'
+import { DefaultButton, Icon, IconButton, ITheme, mergeStyleSets, PrimaryButton, Text } from '@fluentui/react'
+import { Card, Flex, useDataProviderEvents, useTheme } from '@talxis/frontend'
 import { getValueType, IRecord } from '@talxis/frontend/data'
 
 const getStyles = (theme: ITheme) => mergeStyleSets({
-    review: {
-        padding: 12,
-        borderRadius: 4,
-        background: theme.palette.neutralLighter,
-    },
     was: {
         textDecoration: 'line-through',
     },
@@ -37,19 +32,27 @@ export const ChangeReview = () => {
         </Text>
     })
 
-    return <Stack className={styles.review} tokens={{ childrenGap: 12 }}>
-        <Text variant='mediumPlus'>{changed.length === 0 ? 'No unsaved changes' : `${changed.length} to review`}</Text>
-        {changed.map(record => <Stack key={record.getRecordId()} horizontal horizontalAlign='space-between'>
-            <Stack.Item>
-                <Text block styles={{ root: { fontWeight: 600 } }}>{record.getFormattedValue('name')}</Text>
-                {renderChanges(record)}
-                {refusals[record.getRecordId()] && <Text block className={styles.refusal}>{refusals[record.getRecordId()]}</Text>}
-            </Stack.Item>
-            <IconButton iconProps={{ iconName: 'Undo' }} title={`Undo ${record.getFormattedValue('name')}`} onClick={() => record.clearChanges()} />
-        </Stack>)}
-        <Stack horizontal tokens={{ childrenGap: 8 }}>
-            <PrimaryButton text='Save all' disabled={changed.length === 0} onClick={saveAll} />
-            <DefaultButton text='Discard all' disabled={changed.length === 0} onClick={() => provider.clearChanges()} />
-        </Stack>
-    </Stack>
+    return <Card.Root>
+        <Card.Header>
+            <Card.Header.Start><Card.Title>{changed.length === 0 ? 'No unsaved changes' : `${changed.length} to review`}</Card.Title></Card.Header.Start>
+        </Card.Header>
+        {changed.length > 0 && <Card.Body>
+            <Flex.Column gap={12}>
+                {changed.map(record => <Flex.Row key={record.getRecordId()} justify='space-between'>
+                    <div>
+                        <Text block styles={{ root: { fontWeight: 600 } }}>{record.getFormattedValue('name')}</Text>
+                        {renderChanges(record)}
+                        {refusals[record.getRecordId()] && <Text block className={styles.refusal}>{refusals[record.getRecordId()]}</Text>}
+                    </div>
+                    <IconButton iconProps={{ iconName: 'Undo' }} title={`Undo ${record.getFormattedValue('name')}`} onClick={() => record.clearChanges()} />
+                </Flex.Row>)}
+            </Flex.Column>
+        </Card.Body>}
+        <Card.Footer>
+            <Card.Footer.End>
+                <PrimaryButton text='Save all' disabled={changed.length === 0} onClick={saveAll} />
+                <DefaultButton text='Discard all' disabled={changed.length === 0} onClick={() => provider.clearChanges()} />
+            </Card.Footer.End>
+        </Card.Footer>
+    </Card.Root>
 }

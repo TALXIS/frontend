@@ -1,6 +1,6 @@
 import React from 'react'
-import { Card, RuntimeHost, usePcfContext, useRerender, useRuntime } from '@talxis/frontend'
-import { PrimaryButton, Separator, Stack, Text } from '@fluentui/react'
+import { Card, Flex, RuntimeHost, usePcfContext, useRerender, useRuntime } from '@talxis/frontend'
+import { PrimaryButton, Separator, Text } from '@fluentui/react'
 import { InvoiceRuntime } from './InvoiceRuntime'
 
 const Invoice = () => {
@@ -15,19 +15,19 @@ const Invoice = () => {
         rerender()
     }
 
-    return <Stack tokens={{ childrenGap: 12 }}>
+    return <Flex.Column gap={12}>
         <RuntimeHost.NotificationBar />
         <Text variant='mediumPlus'>{invoice.supplier}</Text>
-        {invoice.lines.map(line => <Stack key={line.text} horizontal horizontalAlign='space-between'>
+        {invoice.lines.map(line => <Flex.Row key={line.text} justify='space-between'>
             <Text>{line.text}</Text>
             <Text>{formatting.formatCurrency(line.amount, 0)}</Text>
-        </Stack>)}
+        </Flex.Row>)}
         <Separator />
-        <Stack horizontal horizontalAlign='space-between' verticalAlign='center'>
+        <Flex.Row align='center' justify='space-between'>
             <Text variant='xLarge' style={{ fontWeight: 600 }}>{formatting.formatCurrency(total, 0)}</Text>
             <PrimaryButton text={runtime.isApproved() ? 'Approved' : 'Approve'} iconProps={{ iconName: runtime.isApproved() ? 'CheckMark' : 'Money' }} disabled={runtime.isApproved()} onClick={approve} />
-        </Stack>
-    </Stack>
+        </Flex.Row>
+    </Flex.Column>
 }
 
 const GridExample = () => {

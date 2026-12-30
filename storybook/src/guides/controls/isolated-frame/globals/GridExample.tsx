@@ -1,6 +1,6 @@
 import React from 'react'
-import { ChoiceGroup, ITheme, Stack, Text } from '@fluentui/react'
-import { Grid, App, createIsolatedComponent, DatasetControl, useAppTheme } from '@talxis/frontend'
+import { ChoiceGroup, ITheme, Text } from '@fluentui/react'
+import { App, createIsolatedComponent, DatasetControl, Flex, getFlexStyles, Grid, useAppTheme } from '@talxis/frontend'
 import { loadDealsOf } from './deals'
 import { FRAME_SCRIPTS } from './frameScripts'
 import { getPortal, signIn } from './portal'
@@ -33,9 +33,9 @@ const GridExample = () => {
     const theme = useAppTheme()
     const [user, setUser] = React.useState(() => signIn('Anna Novak'))
 
-    return <Stack tokens={{ childrenGap: 12 }}>
-        <ChoiceGroup label='Signed in to the portal as' options={USERS} selectedKey={user} onChange={(_, option) => setUser(signIn(option!.key))} styles={{ flexContainer: { display: 'flex', gap: 16 } }} />
+    return <Flex.Column gap={12}>
+        <ChoiceGroup label='Signed in to the portal as' options={USERS} selectedKey={user} onChange={(_, option) => setUser(signIn(option!.key))} styles={{ flexContainer: getFlexStyles({ direction: 'row', gap: 16 }) }} />
         {/* prepareWindow runs once per frame */}
         <IsolatedMyDeals key={user} theme={theme} frame={{ title: 'My deals in an isolated frame' }} />
-    </Stack>
+    </Flex.Column>
 }

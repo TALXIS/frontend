@@ -1,6 +1,6 @@
 import React from 'react'
-import { DatasetControl, Grid, ThemeProvider, useTheme, useThemeBuilder } from '@talxis/frontend'
-import { Icon, PrimaryButton, Stack, Text } from '@fluentui/react'
+import { DatasetControl, Flex, Grid, ThemeProvider, useTheme, useThemeBuilder } from '@talxis/frontend'
+import { Icon, PrimaryButton, Text } from '@fluentui/react'
 import { createShipments, HELD_ID, IN_TRANSIT } from './shipments'
 
 const GridExample = () => {
@@ -13,20 +13,20 @@ const GridExample = () => {
         setIsSent(true)
     }
 
-    return <Stack tokens={{ childrenGap: 12 }}>
+    return <Flex.Column gap={12}>
         <ThemeProvider theme={banner} style={{ padding: '12px 16px', borderRadius: 8 }}>
-            <Stack horizontal wrap verticalAlign='center' horizontalAlign='space-between' tokens={{ childrenGap: 12 }}>
-                <Stack horizontal verticalAlign='center' tokens={{ childrenGap: 10 }}>
+            <Flex.Row wrap gap={12} align='center' justify='space-between'>
+                <Flex.Row gap={10} align='center'>
                     <Icon iconName={isSent ? 'Completed' : 'Blocked2'} style={{ fontSize: 20 }} />
                     <Text>{isSent ? 'SH-2041 has its papers and is on its way again.' : 'SH-2041 is held in Rotterdam: customs need its papers.'}</Text>
-                </Stack>
+                </Flex.Row>
                 {!isSent && <PrimaryButton text='Send papers' onClick={sendPapers} />}
-            </Stack>
+            </Flex.Row>
         </ThemeProvider>
         <DatasetControl.Root onLoad={async () => ({ provider })} height='270px'>
             <DatasetControl.Body>
                 <Grid.ClientSide enableOptionSetColors />
             </DatasetControl.Body>
         </DatasetControl.Root>
-    </Stack>
+    </Flex.Column>
 }

@@ -1,7 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom'
-import { ITheme, keyframes, mergeStyleSets, useTheme } from '@fluentui/react'
-import { NotificationMessageBar } from '@talxis/frontend'
+import { ITheme, keyframes, mergeStyleSets } from '@fluentui/react'
+import { Flex, NotificationMessageBar, useTheme } from '@talxis/frontend'
 import { DEMO_OVERLAY_ATTRIBUTE, findDemoTarget, IDemoFrame, IDemoHighlight } from './demoPlayer'
 
 const ripple = keyframes({
@@ -64,9 +64,6 @@ const getStyles = (theme: ITheme) => mergeStyleSets({
         height: 0,
         //Fluent's layers open at 1000000
         zIndex: 1000001,
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'flex-start',
         pointerEvents: 'none',
     },
     caption: {
@@ -79,12 +76,6 @@ const getStyles = (theme: ITheme) => mergeStyleSets({
         background: theme.palette.neutralPrimary,
         boxShadow: theme.effects.elevation16,
         animation: `${slideIn} 250ms ease-out`,
-    },
-    captionBody: {
-        display: 'flex',
-        alignItems: 'baseline',
-        gap: 12,
-        padding: '10px 18px',
     },
     captionText: {
         ...theme.fonts.mediumPlus,
@@ -209,13 +200,13 @@ export const DemoCaption = (props: IDemoCaptionProps) => {
             <NotificationMessageBar.Root messages={[{ id: 'demo', level: 'ERROR', text: escapeHtml(props.error), onDismiss: props.onDismiss }]} />
         </div>
     }
-    return <div className={styles.dock}>
+    return <Flex.Row align='start' justify='center' className={styles.dock}>
         <div className={styles.caption}>
-            <div className={styles.captionBody}>
+            <Flex.Row align='baseline' gap={12} padding='10px 18px'>
                 <span {...{ [DEMO_OVERLAY_ATTRIBUTE]: '' }} className={styles.captionText} role='status' aria-live='polite'>{props.caption}</span>
                 <span className={styles.captionStep} aria-hidden>{props.step + 1} / {props.total}</span>
-            </div>
+            </Flex.Row>
             <div className={styles.captionProgress} style={{ width: `${(props.step + 1) / Math.max(props.total, 1) * 100}%` }} />
         </div>
-    </div>
+    </Flex.Row>
 }

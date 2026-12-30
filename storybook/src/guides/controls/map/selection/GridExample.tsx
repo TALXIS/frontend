@@ -1,6 +1,6 @@
 import React from 'react'
-import { Map, DatasetControl, useDataProviderEvents } from '@talxis/frontend'
-import { DefaultButton, Stack, Text } from '@fluentui/react'
+import { Flex, Map, DatasetControl, useDataProviderEvents } from '@talxis/frontend'
+import { DefaultButton, Text } from '@fluentui/react'
 import { loadVenues } from './venues'
 import { VenuePin, VenuePopup } from './VenuePoint'
 
@@ -9,10 +9,10 @@ const loadPins = () => ({ fieldMapping: { latitude: 'lat', longitude: 'lng' } })
 const Roadshow = () => {
     const provider = useDataProviderEvents(['onRecordsSelected'])
     const venues = provider.getSelectedRecordIds().map(id => provider.getRecordsMap()[id].getFormattedValue('name'))
-    return <Stack horizontal wrap verticalAlign='center' tokens={{ childrenGap: 12 }}>
+    return <Flex.Row wrap gap={12} align='center'>
         <Text>Roadshow: {venues.length > 0 ? venues.join(', ') : 'no venues yet'}</Text>
         <DefaultButton text='Clear' disabled={venues.length === 0} onClick={() => provider.setSelectedRecordIds([])} />
-    </Stack>
+    </Flex.Row>
 }
 
 const GridExample = () => <DatasetControl.Root onLoad={loadVenues}>

@@ -1,6 +1,6 @@
 import React from 'react'
-import { CommandBar, ICommandBarItemProps, Stack, Text } from '@fluentui/react'
-import { Grid, DatasetControl, IDatasetControl, IDatasetControlView, IDatasetControlViewDefinition } from '@talxis/frontend'
+import { CommandBar, ICommandBarItemProps, Text } from '@fluentui/react'
+import { Flex, Grid, DatasetControl, IDatasetControl, IDatasetControlView, IDatasetControlViewDefinition } from '@talxis/frontend'
 import { IDataProvider, Operators, Type } from '@talxis/frontend/data'
 import { createShipmentsProvider, DELAYED } from './shipments'
 
@@ -44,7 +44,7 @@ const GridExample = () => {
     ]
     const summaryItem: ICommandBarItemProps = { key: 'summary', onRender: () => <Text styles={{ root: { alignSelf: 'center', padding: '0 8px' } }}>{summary}</Text> }
 
-    return <Stack tokens={{ childrenGap: 8 }}>
+    return <Flex.Column gap={8}>
         <CommandBar items={commands} farItems={[summaryItem]} styles={{ root: { padding: 0 } }} />
         <DatasetControl.Root onSetup={onSetup} onLoad={async () => ({ provider: createShipmentsProvider(5), getViews: async () => VIEWS, getView })}>
             <DatasetControl.Header>
@@ -64,5 +64,5 @@ const GridExample = () => {
                 </DatasetControl.Footer.End>
             </DatasetControl.Footer>
         </DatasetControl.Root>
-    </Stack>
+    </Flex.Column>
 }

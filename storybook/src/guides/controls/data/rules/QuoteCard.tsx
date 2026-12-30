@@ -1,6 +1,6 @@
 import React from 'react'
-import { MessageBar, MessageBarType, Slider, Stack, Text } from '@fluentui/react'
-import { useDataProviderEvents } from '@talxis/frontend'
+import { MessageBar, MessageBarType, Slider, Text } from '@fluentui/react'
+import { Card, Flex, useDataProviderEvents } from '@talxis/frontend'
 
 export const QuoteCard = () => {
     const provider = useDataProviderEvents(['onRecordsSelected', 'onRecordColumnValueChanged'])
@@ -10,10 +10,16 @@ export const QuoteCard = () => {
     }
     const problem = quote.getFields().map(field => field.isValid()).find(result => result.error)
 
-    return <Stack tokens={{ childrenGap: 12 }}>
-        <Text variant='mediumPlus'>Quote for {quote.getFormattedValue('customer')}</Text>
-        <Slider label='Discount' max={50} value={Number(quote.getValue('discount'))} valueFormat={value => `${value}%`} onChange={value => quote.setValue('discount', value)} />
-        <Text variant='xLarge'>{quote.getFormattedValue('total')}</Text>
-        <MessageBar messageBarType={problem ? MessageBarType.error : MessageBarType.success}>{problem?.errorMessage ?? 'Ready to send.'}</MessageBar>
-    </Stack>
+    return <Card.Root>
+        <Card.Header>
+            <Card.Header.Start><Card.Title>{`Quote for ${quote.getFormattedValue('customer')}`}</Card.Title></Card.Header.Start>
+        </Card.Header>
+        <Card.Body>
+            <Flex.Column gap={12}>
+                <Slider label='Discount' max={50} value={Number(quote.getValue('discount'))} valueFormat={value => `${value}%`} onChange={value => quote.setValue('discount', value)} />
+                <Text variant='xLarge'>{quote.getFormattedValue('total')}</Text>
+                <MessageBar messageBarType={problem ? MessageBarType.error : MessageBarType.success}>{problem?.errorMessage ?? 'Ready to send.'}</MessageBar>
+            </Flex.Column>
+        </Card.Body>
+    </Card.Root>
 }

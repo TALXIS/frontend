@@ -1,11 +1,9 @@
 import React from 'react'
-import { Stack } from '@fluentui/react'
-import { createEditingModule, DatasetControl, Grid, Map } from '@talxis/frontend'
+import { createEditingModule, DatasetControl, Flex, Grid, Map } from '@talxis/frontend'
 import { loadVisits } from './visits'
 import { VISIT_POINT } from './VisitPoint'
 import { DayProgress } from './DayProgress'
 
-const HALF = { root: { flexBasis: 340 } }
 const loadPins = () => ({ fieldMapping: { latitude: 'lat', longitude: 'lng' } })
 
 const GridExample = () => <DatasetControl.Root onLoad={loadVisits}>
@@ -19,13 +17,13 @@ const GridExample = () => <DatasetControl.Root onLoad={loadVisits}>
     </DatasetControl.Header>
     <DatasetControl.Body>
         <DayProgress />
-        <Stack horizontal wrap tokens={{ childrenGap: 12 }}>
-            <Stack.Item grow styles={HALF}>
+        <Flex.Row wrap gap={12}>
+            <Flex.Fill minWidth={340}>
                 <Grid.ClientSide enableOptionSetColors modules={[createEditingModule({ enableAutoSave: true })]} />
-            </Stack.Item>
-            <Stack.Item grow styles={HALF}>
+            </Flex.Fill>
+            <Flex.Fill minWidth={340}>
                 <Map.Leaflet.Root onLoad={loadPins} height='340px' components={{ point: VISIT_POINT }} />
-            </Stack.Item>
-        </Stack>
+            </Flex.Fill>
+        </Flex.Row>
     </DatasetControl.Body>
 </DatasetControl.Root>

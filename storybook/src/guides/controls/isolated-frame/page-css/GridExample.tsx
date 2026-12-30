@@ -1,6 +1,6 @@
 import React from 'react'
-import { ITheme, Stack, Text, Toggle } from '@fluentui/react'
-import { Grid, App, createIsolatedComponent, DatasetControl, useAppTheme } from '@talxis/frontend'
+import { ITheme, Text, Toggle } from '@fluentui/react'
+import { App, createIsolatedComponent, DatasetControl, Flex, Grid, useAppTheme } from '@talxis/frontend'
 import { loadDeals } from './deals'
 import { FRAME_SCRIPTS } from './frameScripts'
 import { PORTAL_CSS } from './portalCss'
@@ -20,26 +20,24 @@ const FramedDeals = (props: { theme: ITheme }) => <App height='auto' appTheme={p
 
 const IsolatedDeals = createIsolatedComponent<{ theme: ITheme }>('portal-deals', FramedDeals, { scripts: FRAME_SCRIPTS })
 
-const COLUMN = { root: { flex: '1 1 320px', minWidth: 0 } }
-
 const GridExample = () => {
     const theme = useAppTheme()
     const [isPortalCssOn, setIsPortalCssOn] = React.useState(true)
 
-    return <Stack tokens={{ childrenGap: 12 }}>
+    return <Flex.Column gap={12}>
         <Toggle label='Old portal CSS' inlineLabel checked={isPortalCssOn} onChange={(_, checked) => setIsPortalCssOn(!!checked)} />
         <div className='old-portal'>
             {isPortalCssOn && <style>{PORTAL_CSS}</style>}
-            <Stack horizontal wrap tokens={{ childrenGap: 16 }}>
-                <Stack.Item styles={COLUMN}>
+            <Flex.Row wrap gap={16}>
+                <Flex.Fill minWidth={320}>
                     <Text variant='mediumPlus' block>On the page</Text>
                     <Deals />
-                </Stack.Item>
-                <Stack.Item styles={COLUMN}>
+                </Flex.Fill>
+                <Flex.Fill minWidth={320}>
                     <Text variant='mediumPlus' block>In an isolated frame</Text>
                     <IsolatedDeals theme={theme} frame={{ title: 'Deals in an isolated frame' }} />
-                </Stack.Item>
-            </Stack>
+                </Flex.Fill>
+            </Flex.Row>
         </div>
-    </Stack>
+    </Flex.Column>
 }

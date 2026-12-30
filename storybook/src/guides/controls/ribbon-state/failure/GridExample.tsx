@@ -1,6 +1,6 @@
 import React from 'react'
-import { MessageBar, MessageBarType, Stack, Text } from '@fluentui/react'
-import { Card, IRibbonCommand, IRibbonComponents, Ribbon } from '@talxis/frontend'
+import { MessageBar, MessageBarType, Text } from '@fluentui/react'
+import { Card, Flex, IRibbonCommand, IRibbonComponents, Ribbon } from '@talxis/frontend'
 
 //stands in for a call to your server
 const wait = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms))
@@ -41,10 +41,10 @@ const GridExample = () => {
         </Card.Header>
         <Ribbon.Root onLoad={loadCommands} components={components} />
         <Card.Body>
-            <Stack tokens={{ childrenGap: 8 }}>
+            <Flex.Column gap={8}>
                 <Text>Payment: {payment}</Text>
                 <Text>Stock: {stock}</Text>
-            </Stack>
+            </Flex.Column>
         </Card.Body>
     </Card.Root>
 }

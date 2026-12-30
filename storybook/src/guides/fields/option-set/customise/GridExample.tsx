@@ -1,6 +1,6 @@
 import React from 'react'
-import { Icon, Stack, useTheme } from '@fluentui/react'
-import { Form, OptionSet, TextField, usePcfContext } from '@talxis/frontend'
+import { Icon, useTheme } from '@fluentui/react'
+import { Flex, Form, OptionSet, TextField, usePcfContext } from '@talxis/frontend'
 import { PRIORITIES, PRIORITY_DETAILS } from './priorities'
 
 const GridExample = () => {
@@ -25,10 +25,10 @@ const GridExample = () => {
                 onOverrideComponentProps={props => ({
                     ...props,
                     prefixItems: details && [{ key: 'priority', iconProps: { iconName: details.iconName, styles: { root: { color: semanticColors[details.color] } } } }],
-                    onRenderOption: (option, defaultRender) => option ? <Stack horizontal verticalAlign='center' tokens={{ childrenGap: 8 }}>
+                    onRenderOption: (option, defaultRender) => option ? <Flex.Row gap={8} align='center'>
                         <Icon iconName={PRIORITY_DETAILS[option.key].iconName} styles={{ root: { color: semanticColors[PRIORITY_DETAILS[option.key].color] } }} />
                         {defaultRender?.(option)}
-                    </Stack> : null,
+                    </Flex.Row> : null,
                 })} />
         </Form.Ui.Cell>
         <Form.Ui.Cell id='answer-within' label='Answer within'>

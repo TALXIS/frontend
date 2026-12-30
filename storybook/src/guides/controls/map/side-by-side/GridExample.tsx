@@ -1,6 +1,5 @@
 import React from 'react'
-import { Map, Grid, createRowSelectionModule, DatasetControl, IGrid, ILeaflet } from '@talxis/frontend'
-import { Stack } from '@fluentui/react'
+import { Flex, Map, Grid, createRowSelectionModule, DatasetControl, IGrid, ILeaflet } from '@talxis/frontend'
 import { loadStores } from './stores'
 import { SelectedPin } from './SelectedPin'
 
@@ -25,16 +24,16 @@ const GridExample = () => <DatasetControl.Root onLoad={loadStores}>
         </DatasetControl.Header.End>
     </DatasetControl.Header>
     <DatasetControl.Body>
-        <Stack horizontal wrap tokens={{ childrenGap: 12 }}>
-            <Stack.Item grow styles={{ root: { flexBasis: 340 } }}>
+        <Flex.Row wrap gap={12}>
+            <Flex.Fill minWidth={340}>
                 <Grid.ClientSide onSetup={onGridSetup} modules={[createRowSelectionModule({ mode: 'multiple' })]} />
-            </Stack.Item>
-            <Stack.Item grow styles={{ root: { flexBasis: 340 } }}>
+            </Flex.Fill>
+            <Flex.Fill minWidth={340}>
                 <Map.Leaflet.Root
                     onLoad={loadPins}
                     height='360px'
                     components={{ point: { onRender: props => <SelectedPin {...props} /> } }} />
-            </Stack.Item>
-        </Stack>
+            </Flex.Fill>
+        </Flex.Row>
     </DatasetControl.Body>
 </DatasetControl.Root>

@@ -1,15 +1,12 @@
 import React from 'react'
-import { Field, useDataProviderEvents, useDatasetControl, useTheme } from '@talxis/frontend'
+import { Field, Flex, useDataProviderEvents, useDatasetControl, useTheme } from '@talxis/frontend'
 import type { ITheme } from '@talxis/frontend'
 import type { IRecord } from '@talxis/frontend/data'
 import { mergeStyleSets } from '@fluentui/react'
 import { TicketCard } from './TicketCard'
 
 const getBoardStyles = (theme: ITheme) => mergeStyleSets({
-    board: { display: 'flex', flexGrow: 1, minHeight: 0, gap: 12, overflow: 'auto' },
-    lane: { flex: '1 0 240px', height: 'max-content', minHeight: '100%', boxSizing: 'border-box', borderRadius: 8, backgroundColor: theme.palette.neutralLighterAlt },
-    header: { padding: '12px 12px 4px' },
-    cards: { display: 'flex', flexDirection: 'column', gap: 8, padding: 8 },
+    lane: { borderRadius: 8, backgroundColor: theme.palette.neutralLighterAlt },
 })
 
 const MOVE_MESSAGE = 'move'
@@ -47,20 +44,20 @@ export const Board = (props: IBoardProps) => {
         props.onOpen(record)
     }
 
-    return <div className={styles.board}>
+    return <Flex.Row fill gap={12} overflow='auto'>
         {lanes.map(lane => {
             const records = provider.getRecords().filter(record => Number(record.getValue(props.laneColumn)) === lane.Value)
-            return <section key={lane.Value} className={styles.lane} aria-label={lane.Label} data-lane={lane.Value}>
-                <div className={styles.header}><Field.OptionSet label={`${lane.Label} (${records.length})`} color={lane.Color} /></div>
-                <div className={styles.cards}>
+            return <Flex.Column key={lane.Value} fill minWidth={240} minHeight='max-content' gap={12} padding='12px 8px 8px' className={styles.lane} role='region' aria-label={lane.Label} data-lane={lane.Value}>
+                <Flex.Row padding='0 4px'><Field.OptionSet label={`${lane.Label} (${records.length})`} color={lane.Color} /></Flex.Row>
+                <Flex.Column gap={8}>
                     {records.map(record => <TicketCard
                         key={record.getRecordId()}
                         ticket={record}
                         lanes={lanes.filter(other => other !== lane)}
                         onOpen={() => open(record)}
                         onMove={value => { move(record, value) }} />)}
-                </div>
-            </section>
+                </Flex.Column>
+            </Flex.Column>
         })}
-    </div>
+    </Flex.Row>
 }

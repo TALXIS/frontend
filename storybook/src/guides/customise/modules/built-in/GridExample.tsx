@@ -1,6 +1,6 @@
 import React from 'react'
-import { createAggregationModule, createEditingModule, createFilteringModule, createGroupingModule, createRowSelectionModule, createSortingModule, DatasetControl, Grid, IGridModule } from '@talxis/frontend'
-import { DefaultButton, Stack } from '@fluentui/react'
+import { createAggregationModule, createEditingModule, createFilteringModule, createGroupingModule, createRowSelectionModule, createSortingModule, DatasetControl, Flex, Grid, IGridModule } from '@talxis/frontend'
+import { DefaultButton } from '@fluentui/react'
 import { loadOrders } from './orders'
 
 const FEATURES: { key: string; text: string; iconName: string; createModule: () => IGridModule }[] = [
@@ -20,16 +20,16 @@ const GridExample = () => {
     const toggle = (key: string) => setEnabled(enabled.includes(key) ? enabled.filter(candidate => candidate !== key) : [...enabled, key])
     const onLoad = () => loadOrders({ isGrouped: enabled.includes('grouping'), isTotalled: enabled.includes('totals') })
 
-    return <Stack tokens={{ childrenGap: 12 }}>
-        <Stack horizontal wrap tokens={{ childrenGap: 8 }}>
+    return <Flex.Column gap={12}>
+        <Flex.Row wrap gap={8}>
             {FEATURES.map(({ key, text, iconName }) => <DefaultButton key={key} text={text} iconProps={{ iconName }} toggle checked={enabled.includes(key)} onClick={() => toggle(key)} />)}
             <DefaultButton text='All off' onClick={() => setEnabled([])} disabled={enabled.length === 0} />
-        </Stack>
+        </Flex.Row>
         {/* modules are read at mount */}
         <DatasetControl.Root key={enabled.join()} onLoad={onLoad} height={enabled.includes('grouping') ? '560px' : '430px'}>
             <DatasetControl.Body>
                 <Grid.ClientSide enableOptionSetColors modules={modules} />
             </DatasetControl.Body>
         </DatasetControl.Root>
-    </Stack>
+    </Flex.Column>
 }

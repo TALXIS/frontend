@@ -1,7 +1,6 @@
 import React from 'react'
-import { createRowSelectionModule, DatasetControl, Grid, Map, useTheme } from '@talxis/frontend'
+import { createRowSelectionModule, DatasetControl, Flex, Grid, Map, useTheme } from '@talxis/frontend'
 import type { IGrid, ILeaflet, ILeafletComponents } from '@talxis/frontend'
-import { Stack } from '@fluentui/react'
 import { VisitCard } from './VisitCard'
 import { VISIT_PIN } from './VisitPin'
 import { VisitsRibbon } from './VisitsRibbon'
@@ -17,10 +16,6 @@ const DARK_TILES = {
 }
 
 const gridModules = [createRowSelectionModule({ mode: 'multiple' })]
-
-//beside each other, or one under the other on a phone
-const LIST_STYLES = { root: { flex: '2 1 340px' } }
-const MAP_STYLES = { root: { flex: '3 1 340px' } }
 
 export const GridExample = () => {
     const isDark = useTheme().isInverted
@@ -49,14 +44,14 @@ export const GridExample = () => {
         </DatasetControl.Header>
         <DatasetControl.Body>
             {/* both draw the same records, and share the search and the selection */}
-            <Stack horizontal wrap tokens={{ childrenGap: 12 }}>
-                <Stack.Item styles={LIST_STYLES}>
+            <Flex.Row wrap gap={12}>
+                <Flex.Fill grow={2} minWidth={340}>
                     <Grid.ClientSide enableOptionSetColors modules={gridModules} onSetup={onGridSetup} />
-                </Stack.Item>
-                <Stack.Item styles={MAP_STYLES}>
+                </Flex.Fill>
+                <Flex.Fill grow={3} minWidth={340}>
                     <Map.Leaflet.Root onLoad={loadPins} height='580px' components={MAP_COMPONENTS} {...(isDark ? DARK_TILES : {})} />
-                </Stack.Item>
-            </Stack>
+                </Flex.Fill>
+            </Flex.Row>
         </DatasetControl.Body>
     </DatasetControl.Root>
 }

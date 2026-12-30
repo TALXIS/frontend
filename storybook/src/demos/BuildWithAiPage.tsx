@@ -1,9 +1,12 @@
 import React from 'react'
 import Editor from '@monaco-editor/react'
-import { Dropdown, Icon, IconButton, ITheme, mergeStyleSets, PrimaryButton, Text, useTheme } from '@fluentui/react'
+import { Dropdown, Icon, IconButton, ITheme, mergeStyleSets, PrimaryButton, Text } from '@fluentui/react'
+import { Card, Flex, useTheme } from '@talxis/frontend'
 import { baseEditorOptions, useMonacoTheme } from '../form/shared/monacoEditor'
 import { storyHref, toStoryId } from './demo'
+import { Page } from '../guides/page'
 import { PageHeader } from '../guides/page-header'
+import { PageSection } from '../guides/page-section'
 import { ChatApps } from './chat-apps'
 
 const SKILL = import.meta.glob('../../../agent/SKILL.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
@@ -15,73 +18,13 @@ const KNOWLEDGE: { name: string, text: string }[] = [
 ]
 
 const getStyles = (theme: ITheme) => mergeStyleSets({
-    root: {
-        maxWidth: 1200,
-        margin: '0 auto',
-        padding: '40px 24px 80px',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 40,
-        color: theme.semanticColors.bodyText,
-        '@media (max-width: 640px)': {
-            padding: '16px 12px 48px',
-            gap: 40,
-        },
-    },
-    section: {
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'flex-start',
-        gap: 16,
-    },
-    sectionHead: {
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 4,
-    },
-    sectionTitle: {
-        margin: 0,
-        ...theme.fonts.large,
-        lineHeight: '1.3',
-        fontWeight: 600,
-    },
-    sectionLead: {
-        ...theme.fonts.medium,
-        color: theme.semanticColors.bodyText,
-    },
-    tile: {
-        alignSelf: 'stretch',
-        borderRadius: 12,
-        border: `1px solid ${theme.semanticColors.bodyDivider}`,
-        background: theme.semanticColors.bodyBackground,
-        boxShadow: theme.effects.elevation4,
-        overflow: 'hidden',
-    },
-    list: {
-        margin: 0,
-        padding: 0,
-        listStyle: 'none',
-    },
     step: {
-        display: 'grid',
-        gridTemplateColumns: '32px 220px minmax(0, 1fr)',
-        alignItems: 'center',
-        columnGap: 16,
-        rowGap: 8,
-        padding: '16px 20px',
-        selectors: {
-            ':not(:first-child)': { borderTop: `1px solid ${theme.semanticColors.bodyDivider}` },
-        },
-        '@media (max-width: 760px)': {
-            gridTemplateColumns: '32px minmax(0, 1fr)',
-        },
+        ':not(:first-child)': { borderTop: `1px solid ${theme.semanticColors.bodyDivider}` },
     },
     stepNumber: {
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
         width: 28,
         height: 28,
+        flexShrink: 0,
         borderRadius: '50%',
         fontWeight: 600,
         color: theme.palette.white,
@@ -92,69 +35,28 @@ const getStyles = (theme: ITheme) => mergeStyleSets({
         fontWeight: 600,
     },
     stepBody: {
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 6,
-        minWidth: 0,
-        '@media (max-width: 760px)': {
-            gridColumn: '2',
-        },
+        flexGrow: 4,
     },
     command: {
-        display: 'flex',
-        alignItems: 'center',
-        gap: 4,
         maxWidth: 560,
-        padding: '0 0 0 12px',
         borderRadius: theme.effects.roundedCorner4,
         border: `1px solid ${theme.semanticColors.bodyDivider}`,
         background: theme.palette.neutralLighterAlt,
     },
     commandText: {
-        flex: 1,
-        overflowX: 'auto',
         whiteSpace: 'pre',
         fontFamily: 'Consolas, Menlo, monospace',
         fontSize: 13,
     },
+    //the last row keeps the width of the others
     prompts: {
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))',
         gap: '8px 24px',
-        margin: 0,
-        padding: 0,
-        listStyle: 'none',
-    },
-    prompt: {
-        display: 'flex',
-        alignItems: 'flex-start',
-        gap: 8,
     },
     promptIcon: {
         marginTop: 3,
         color: theme.palette.themePrimary,
-    },
-    strip: {
-        display: 'flex',
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        gap: 16,
-        padding: '16px 20px',
-    },
-    stripText: {
-        flex: 1,
-        minWidth: 240,
-    },
-    fileBar: {
-        display: 'flex',
-        alignItems: 'center',
-        gap: 12,
-        padding: '8px 12px',
-        borderBottom: `1px solid ${theme.semanticColors.bodyDivider}`,
-        background: theme.palette.neutralLighterAlt,
-    },
-    picker: {
-        minWidth: 260,
     },
 })
 
@@ -169,10 +71,10 @@ const Command = (props: { text: string }) => {
         setIsCopied(true)
         window.setTimeout(() => setIsCopied(false), 1500)
     }
-    return <div className={styles.command}>
-        <code className={styles.commandText}>{props.text}</code>
+    return <Flex.Row align='center' gap={4} padding='0 0 0 12px' className={styles.command}>
+        <Flex.Fill overflow='auto'><code className={styles.commandText}>{props.text}</code></Flex.Fill>
         <IconButton iconProps={{ iconName: isCopied ? 'CheckMark' : 'Copy' }} title='Copy' ariaLabel={`Copy ${props.text}`} onClick={copy} />
-    </div>
+    </Flex.Row>
 }
 
 const EXAMPLE_PROMPTS = [
@@ -191,65 +93,58 @@ export const BuildWithAiPage = () => {
     const [fileName, setFileName] = React.useState<string | undefined>(KNOWLEDGE[0]?.name)
     const file = KNOWLEDGE.find(candidate => candidate.name === fileName)
 
-    return <div className={styles.root}>
+    const renderStep = (number: number, title: string, children: React.ReactNode) => <Flex.Row wrap align='center' gap='8px 16px' padding='16px 20px' className={styles.step} role='listitem'>
+        <Flex.Row align='center' justify='center' className={styles.stepNumber}>{number}</Flex.Row>
+        <Flex.Fill minWidth={200}><Text className={styles.stepTitle}>{title}</Text></Flex.Fill>
+        <Flex.Column fill gap={6} minWidth={260} className={styles.stepBody}>{children}</Flex.Column>
+    </Flex.Row>
+
+    return <Page width='narrow'>
         <PageHeader title='Build with AI' lead='The package ships its own manual for AI, so your agent builds with the library, not around it.' />
 
-        <section className={styles.section} aria-label='One request, one app'>
-            <div className={styles.sectionHead}>
-                <h2 className={styles.sectionTitle}>One request, one app</h2>
-                <Text className={styles.sectionLead}>A chat wrote each of these from one sentence and this manual. Nobody touched the code.</Text>
-            </div>
+        <PageSection title='One request, one app' lead='A chat wrote each of these from one sentence and this manual. Nobody touched the code.'>
             <ChatApps />
-            <div className={`${styles.tile} ${styles.strip}`}>
-                <Text className={styles.stripText}>Say what you want, copy the prompt into any AI chat, paste its reply back. No key needed.</Text>
-                <PrimaryButton iconProps={{ iconName: 'TestBeaker' }} text='Try your own in the playground' onClick={() => window.open(storyHref(toStoryId('Playground', 'Playground')), '_top')} />
-            </div>
-        </section>
+            <Card.Root>
+                <Card.Body>
+                    <Flex.Row wrap align='center' gap={16}>
+                        <Flex.Fill minWidth={240}><Text>Say what you want, copy the prompt into any AI chat, paste its reply back. No key needed.</Text></Flex.Fill>
+                        <PrimaryButton iconProps={{ iconName: 'TestBeaker' }} text='Try your own in the playground' onClick={() => window.open(storyHref(toStoryId('Playground', 'Playground')), '_top')} />
+                    </Flex.Row>
+                </Card.Body>
+            </Card.Root>
+        </PageSection>
 
-        <section className={styles.section} aria-label='In your project'>
-            <h2 className={styles.sectionTitle}>In your project</h2>
-            <ol className={`${styles.tile} ${styles.list}`}>
-                <li className={styles.step}>
-                    <span className={styles.stepNumber}>1</span>
-                    <Text className={styles.stepTitle}>Install</Text>
-                    <div className={styles.stepBody}><Command text={INSTALL} /></div>
-                </li>
-                <li className={styles.step}>
-                    <span className={styles.stepNumber}>2</span>
-                    <Text className={styles.stepTitle}>Give your agent the manual</Text>
-                    <div className={styles.stepBody}>
-                        <Command text='npx talxis-frontend-agent' />
-                        <Text>Works with Claude Code, Copilot, Cursor and Codex.</Text>
-                    </div>
-                </li>
-                <li className={styles.step}>
-                    <span className={styles.stepNumber}>3</span>
-                    <Text className={styles.stepTitle}>Ask for what you need</Text>
-                    <ul className={`${styles.stepBody} ${styles.prompts}`}>
-                        {EXAMPLE_PROMPTS.map(prompt => <li key={prompt} className={styles.prompt}>
-                            <Icon iconName='Lightbulb' className={styles.promptIcon} />
-                            <Text>{prompt}</Text>
-                        </li>)}
-                    </ul>
-                </li>
-            </ol>
-        </section>
+        <PageSection title='In your project'>
+            <Card.Root components={{ onRender: listProps => <div {...listProps} role='list' /> }}>
+                {renderStep(1, 'Install', <Command text={INSTALL} />)}
+                {renderStep(2, 'Give your agent the manual', <>
+                    <Command text='npx talxis-frontend-agent' />
+                    <Text>Works with Claude Code, Copilot, Cursor and Codex.</Text>
+                </>)}
+                {renderStep(3, 'Ask for what you need', <div role='list' className={styles.prompts}>
+                    {EXAMPLE_PROMPTS.map(prompt => <Flex.Row key={prompt} align='start' gap={8} role='listitem'>
+                        <Icon iconName='Lightbulb' className={styles.promptIcon} />
+                        <Text>{prompt}</Text>
+                    </Flex.Row>)}
+                </div>)}
+            </Card.Root>
+        </PageSection>
 
-
-        <section className={styles.section} aria-label='The knowledge base'>
-            <h2 className={styles.sectionTitle}>The knowledge base</h2>
-            <div className={styles.tile}>
-                <div className={styles.fileBar}>
-                    <Icon iconName='TextDocument' />
-                    <Dropdown
-                        className={styles.picker}
-                        ariaLabel='File'
-                        selectedKey={fileName}
-                        options={KNOWLEDGE.map(candidate => ({ key: candidate.name, text: candidate.name }))}
-                        onChange={(_event, option) => setFileName(option && String(option.key))} />
-                </div>
+        <PageSection title='The knowledge base'>
+            <Card.Root>
+                <Card.Header>
+                    <Card.Header.Start>
+                        <Icon iconName='TextDocument' />
+                        <Dropdown
+                            styles={{ root: { width: 280 } }}
+                            ariaLabel='File'
+                            selectedKey={fileName}
+                            options={KNOWLEDGE.map(candidate => ({ key: candidate.name, text: candidate.name }))}
+                            onChange={(_event, option) => setFileName(option && String(option.key))} />
+                    </Card.Header.Start>
+                </Card.Header>
                 <Editor height='560px' language='markdown' value={file?.text ?? ''} theme={monacoTheme} options={{ ...baseEditorOptions, readOnly: true, domReadOnly: true, lineNumbers: 'off', padding: { top: 12, bottom: 12 } }} />
-            </div>
-        </section>
-    </div>
+            </Card.Root>
+        </PageSection>
+    </Page>
 }

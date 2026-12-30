@@ -1,6 +1,6 @@
 import React from 'react'
-import { App, useThemeBuilder } from '@talxis/frontend'
-import { Label, mergeStyles, mergeStyleSets, Stack, SwatchColorPicker } from '@fluentui/react'
+import { App, Flex, useThemeBuilder } from '@talxis/frontend'
+import { Label, mergeStyles, mergeStyleSets, SwatchColorPicker } from '@fluentui/react'
 import { Controls } from './Controls'
 import { Palette } from './Palette'
 
@@ -33,26 +33,26 @@ const GridExample = () => {
     const theme = useThemeBuilder({ colors })
 
     return <>
-        <Stack horizontal wrap tokens={{ childrenGap: 32 }}>
-            <Stack>
+        <Flex.Row wrap gap={32}>
+            <Flex.Column>
                 <Label>Accent</Label>
                 <SwatchColorPicker columnCount={5} cellShape='circle' cellHeight={32} cellWidth={32} colorCells={ACCENTS} selectedId={accent.id}
                     onChange={(_, id) => setAccent(ACCENTS.find(cell => cell.id === id) ?? accent)} />
-            </Stack>
-            <Stack>
+            </Flex.Column>
+            <Flex.Column>
                 <Label>Background and text</Label>
                 <SwatchColorPicker columnCount={5} cellShape='square' cellHeight={32} cellWidth={32} colorCells={PAPERS} selectedId={paper.id}
                     onChange={(_, id) => setPaper(PAPERS.find(cell => cell.id === id) ?? paper)} />
-            </Stack>
-        </Stack>
+            </Flex.Column>
+        </Flex.Row>
         <App height='auto' appTheme={theme} className={APP_CLASS}>
-            <Stack tokens={{ childrenGap: 20 }}>
+            <Flex.Column gap={20}>
                 <div className={styles.code} style={{ background: theme.palette.neutralLighter }}>
                     {`createThemeBuilder({ colors: { primary: '${colors.primary}', background: '${colors.background}', text: '${colors.text}' } })`}
                 </div>
                 <Palette />
                 <Controls />
-            </Stack>
+            </Flex.Column>
         </App>
     </>
 }

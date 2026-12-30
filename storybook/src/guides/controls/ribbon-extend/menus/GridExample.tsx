@@ -1,7 +1,7 @@
 import React from 'react'
 import dayjs from 'dayjs'
-import { Calendar, Icon, Stack, SwatchColorPicker, Text } from '@fluentui/react'
-import { Card, IRibbonCommand, IRibbonComponents, IUiCommand, Ribbon, usePcfContext } from '@talxis/frontend'
+import { Calendar, Icon, SwatchColorPicker, Text } from '@fluentui/react'
+import { Card, Flex, IRibbonCommand, IRibbonComponents, IUiCommand, Ribbon, usePcfContext } from '@talxis/frontend'
 
 const COLOURS = [
     { id: 'red', label: 'Red', color: '#d13438' },
@@ -61,10 +61,10 @@ const GridExample = () => {
         </Card.Header>
         <Ribbon.Root onLoad={() => COMMANDS} components={components} />
         <Card.Body>
-            <Stack horizontal verticalAlign='center' tokens={{ childrenGap: 12 }}>
+            <Flex.Row gap={12} align='center'>
                 <Icon iconName='TagSolid' title={colour.label} styles={{ root: { color: colour.color, fontSize: 24 } }} />
                 <Text>Due {formatting.formatDateLong(due)}</Text>
-            </Stack>
+            </Flex.Row>
         </Card.Body>
     </Card.Root>
 }

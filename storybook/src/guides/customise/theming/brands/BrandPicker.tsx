@@ -1,6 +1,6 @@
 import React from 'react'
-import { DefaultButton, Stack, Toggle } from '@fluentui/react'
-import { useTheme } from '@talxis/frontend'
+import { DefaultButton, Toggle } from '@fluentui/react'
+import { Flex, useTheme } from '@talxis/frontend'
 import { BRANDS, IBrand } from './brands'
 
 interface IBrandPickerProps {
@@ -13,7 +13,7 @@ interface IBrandPickerProps {
 export const BrandPicker = (props: IBrandPickerProps) => {
     //the picker stands outside the brand, on the page's own background
     const { isInverted } = useTheme()
-    return <Stack horizontal wrap verticalAlign='center' tokens={{ childrenGap: 8 }}>
+    return <Flex.Row wrap gap={8} align='center'>
         {BRANDS.map(brand => <DefaultButton
             key={brand.name}
             toggle
@@ -22,5 +22,5 @@ export const BrandPicker = (props: IBrandPickerProps) => {
             iconProps={{ iconName: brand.iconName, style: { color: isInverted ? brand.dark.primary : brand.light.primary } }}
             onClick={() => props.onBrandChange(brand)} />)}
         <Toggle label='Dark mode' inlineLabel checked={props.isDark} onChange={(_, checked) => props.onDarkChange(!!checked)} styles={{ root: { margin: '0 0 0 8px' } }} />
-    </Stack>
+    </Flex.Row>
 }

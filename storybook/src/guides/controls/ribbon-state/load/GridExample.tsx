@@ -1,6 +1,6 @@
 import React from 'react'
-import { Stack, Toggle } from '@fluentui/react'
-import { Card, IRibbonCommand, Ribbon } from '@talxis/frontend'
+import { Toggle } from '@fluentui/react'
+import { Card, Flex, IRibbonCommand, Ribbon } from '@talxis/frontend'
 
 const GridExample = () => {
     const [isServerUp, setIsServerUp] = React.useState(false)
@@ -14,7 +14,7 @@ const GridExample = () => {
         return [{ id: 'new', label: 'New invoice', icon: { name: 'Add' }, onExecute: () => setInvoices(count => count + 1) }]
     }
 
-    return <Stack tokens={{ childrenGap: 12 }}>
+    return <Flex.Column gap={12}>
         <Toggle label='The server answers' inlineLabel checked={isServerUp} onChange={(_, checked) => setIsServerUp(!!checked)} />
         <Card.Root>
             <Card.Header>
@@ -25,5 +25,5 @@ const GridExample = () => {
             <Ribbon.Root onLoad={loadCommands} />
             <Card.Body>{invoices} invoices today</Card.Body>
         </Card.Root>
-    </Stack>
+    </Flex.Column>
 }

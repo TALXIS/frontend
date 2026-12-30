@@ -1,5 +1,6 @@
 import React from 'react'
-import { Text, useTheme } from '@fluentui/react'
+import { Text } from '@fluentui/react'
+import { Flex, useTheme } from '@talxis/frontend'
 import { getPageHeaderStyles } from './styles'
 
 export interface IPageHeaderProps {
@@ -13,9 +14,9 @@ export interface IPageHeaderProps {
 export const PageHeader = (props: IPageHeaderProps) => {
     const theme = useTheme()
     const styles = React.useMemo(() => getPageHeaderStyles(theme), [theme])
-    return <header className={styles.root}>
+    return <Flex.Column gap={16} align='start' className={styles.root} components={{ onRender: boxProps => <header {...boxProps} /> }}>
         <h1 className={styles.title}>{props.title}</h1>
         <Text className={styles.lead}>{props.lead}</Text>
-        {props.children && <div className={styles.extra}>{props.children}</div>}
-    </header>
+        {props.children && <Flex.Row wrap align='end' gap={12} className={styles.extra}>{props.children}</Flex.Row>}
+    </Flex.Column>
 }

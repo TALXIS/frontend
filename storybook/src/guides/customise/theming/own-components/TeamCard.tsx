@@ -1,5 +1,5 @@
 import React from 'react'
-import { Card, Field, getTintColors, ITheme, mixColors, useTheme } from '@talxis/frontend'
+import { Card, Field, Flex, getTintColors, ITheme, mixColors, useTheme } from '@talxis/frontend'
 import { Icon, mergeStyleSets } from '@fluentui/react'
 
 const TEAM = [
@@ -13,8 +13,8 @@ const getStyles = (theme: ITheme) => {
     const accent = getTintColors(theme.palette.themePrimary, theme, 'strong')
     return mergeStyleSets({
         icon: { color: theme.palette.themePrimary, fontSize: 18 },
-        person: { display: 'grid', gridTemplateColumns: '40px minmax(0, 1fr) auto', alignItems: 'center', gap: 12, padding: '10px 0', borderTop: `1px solid ${bodyDivider}` },
-        initials: { display: 'flex', alignItems: 'center', justifyContent: 'center', height: 40, borderRadius: '50%', fontWeight: 600, background: accent.background, color: accent.text },
+        person: { borderTop: `1px solid ${bodyDivider}` },
+        initials: { width: 40, height: 40, flexShrink: 0, borderRadius: '50%', fontWeight: 600, background: accent.background, color: accent.text },
         role: { fontSize: 12, color: mixColors(bodyText, bodyBackground, 0.7) },
     })
 }
@@ -32,15 +32,15 @@ export const TeamCard = () => {
             </Card.Header.Start>
         </Card.Header>
         <Card.Body>
-            {TEAM.map(person => <div key={person.name} className={styles.person}>
-                <div className={styles.initials}>{person.initials}</div>
-                <div>
+            {TEAM.map(person => <Flex.Row key={person.name} align='center' gap={12} padding='10px 0' className={styles.person}>
+                <Flex.Row align='center' justify='center' className={styles.initials}>{person.initials}</Flex.Row>
+                <Flex.Fill>
                     <div>{person.name}</div>
                     <div className={styles.role}>{person.role}</div>
                     <Field.Progress percent={person.hours / 40 * 100} text={`${person.hours} h`} />
-                </div>
+                </Flex.Fill>
                 <Field.OptionSet label={person.status} color={person.color} />
-            </div>)}
+            </Flex.Row>)}
         </Card.Body>
     </Card.Root>
 }

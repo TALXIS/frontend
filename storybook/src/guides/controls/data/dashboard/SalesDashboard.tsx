@@ -1,6 +1,6 @@
 import React from 'react'
-import { ChoiceGroup, css, ITheme, mergeStyleSets, Stack, Text } from '@fluentui/react'
-import { useDataProviderEvents, useTheme } from '@talxis/frontend'
+import { ChoiceGroup, css, ITheme, mergeStyleSets, Text } from '@fluentui/react'
+import { Flex, getFlexStyles, useDataProviderEvents, useTheme } from '@talxis/frontend'
 import { IRecord } from '@talxis/frontend/data'
 import { getColumns, GROUPINGS } from './deals'
 
@@ -60,23 +60,23 @@ export const SalesDashboard = () => {
         setOpened({ name: getName(group), deals })
     }
 
-    return <Stack tokens={{ childrenGap: 16 }}>
-        <ChoiceGroup label='Sales by' selectedKey={groupBy} options={GROUPINGS} onChange={(_, option) => option && regroup(option.key)} styles={{ flexContainer: { display: 'flex', flexWrap: 'wrap', gap: 16 } }} />
-        <Stack horizontal wrap tokens={{ childrenGap: 32 }}>
-            <Stack.Item grow={3} styles={{ root: { flexBasis: 320, minWidth: 0 } }}>
+    return <Flex.Column gap={16}>
+        <ChoiceGroup label='Sales by' selectedKey={groupBy} options={GROUPINGS} onChange={(_, option) => option && regroup(option.key)} styles={{ flexContainer: getFlexStyles({ direction: 'row', wrap: true, gap: 16 }) }} />
+        <Flex.Row wrap gap={32}>
+            <Flex.Fill grow={3} minWidth={320}>
                 {groups.map(group => <button key={group.getRecordId()} type='button' className={styles.bar} onClick={() => open(group)}>
                     <Text>{getName(group)}</Text>
                     <div className={css(styles.fill, getName(group) === opened?.name && styles.opened)} style={{ width: `${100 * getSum(group) / getSum(groups[0])}%` }} />
                     <Text className={styles.value}>{group.getFormattedValue('value_sum')}</Text>
                 </button>)}
-            </Stack.Item>
-            <Stack.Item grow={2} styles={{ root: { flexBasis: 260, minWidth: 0 } }}>
+            </Flex.Fill>
+            <Flex.Fill grow={2} minWidth={260}>
                 <Text block variant='mediumPlus' styles={{ root: { padding: '8px 0' } }}>{opened ? `${opened.name}: the 5 biggest of ${opened.deals.length} deals` : 'Pick a bar to see its biggest deals'}</Text>
-                {opened?.deals.slice(0, 5).map(deal => <Stack key={deal.getRecordId()} horizontal horizontalAlign='space-between' styles={{ root: { padding: '4px 0' } }}>
+                {opened?.deals.slice(0, 5).map(deal => <Flex.Row key={deal.getRecordId()} padding='4px 0' justify='space-between'>
                     <Text>{deal.getFormattedValue('customer')}</Text>
                     <Text>{deal.getFormattedValue('value')}</Text>
-                </Stack>)}
-            </Stack.Item>
-        </Stack>
-    </Stack>
+                </Flex.Row>)}
+            </Flex.Fill>
+        </Flex.Row>
+    </Flex.Column>
 }

@@ -1,10 +1,10 @@
 import React from 'react'
-import { useTheme } from '@talxis/frontend'
+import { Flex, useTheme } from '@talxis/frontend'
 import { mergeStyleSets } from '@fluentui/react'
 
 const styles = mergeStyleSets({
-    row: { display: 'flex', borderRadius: 4, overflow: 'hidden' },
-    shade: { flex: 1, height: 28 },
+    row: { borderRadius: 4, overflow: 'hidden' },
+    shade: { height: 28 },
 })
 
 /** The shades the theme worked out from the three colours. */
@@ -15,8 +15,8 @@ export const Palette = () => {
         [palette.neutralLighterAlt, palette.neutralLighter, palette.neutralLight, palette.neutralQuaternary, palette.neutralTertiary, palette.neutralSecondary, palette.neutralPrimary, palette.neutralDark],
     ]
     return <div>
-        {rows.map(row => <div key={row[0]} className={styles.row}>
-            {row.map((shade, index) => <div key={index} className={styles.shade} style={{ background: shade }} />)}
-        </div>)}
+        {rows.map(row => <Flex.Row key={row[0]} className={styles.row}>
+            {row.map((shade, index) => <Flex.Fill key={index} className={styles.shade} style={{ background: shade }} />)}
+        </Flex.Row>)}
     </div>
 }

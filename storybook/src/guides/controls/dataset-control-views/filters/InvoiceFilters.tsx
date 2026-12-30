@@ -1,6 +1,6 @@
 import React from 'react'
-import { Slider, Stack, Text, Toggle } from '@fluentui/react'
-import { useDataProviderEvents } from '@talxis/frontend'
+import { Slider, Text, Toggle } from '@fluentui/react'
+import { Flex, useDataProviderEvents } from '@talxis/frontend'
 import { Operators, Type } from '@talxis/frontend/data'
 import { daysFromNow } from './invoices'
 
@@ -21,11 +21,11 @@ export const InvoiceFilters = () => {
         provider.refresh()
     }
 
-    return <Stack horizontal wrap tokens={{ childrenGap: 32 }} styles={{ root: { paddingBottom: 12 } }}>
+    return <Flex.Row wrap gap={32} padding='0 0 12px'>
         <Toggle label='Overdue only' onText='On' offText='Off' checked={isLateOnly} onChange={(_, checked) => filter(!!checked, atLeast)} />
         <Slider label='At least' max={10000} step={500} value={atLeast} valueFormat={amount => `$${amount.toLocaleString('en-US')}`} onChange={amount => filter(isLateOnly, amount)} styles={{ root: { width: 260 } }} />
-        <Stack.Item align='center'>
+        <Flex.Row align='center'>
             <Text variant='large'>{provider.getFormatting().formatCurrency(total)} to collect</Text>
-        </Stack.Item>
-    </Stack>
+        </Flex.Row>
+    </Flex.Row>
 }

@@ -1,43 +1,23 @@
 import React from 'react'
-import { Icon, ITheme, Link, mergeStyleSets, Stack, Text, useTheme } from '@fluentui/react'
+import { ITheme, Link, mergeStyleSets, Text } from '@fluentui/react'
+import { Flex, useTheme } from '@talxis/frontend'
 import { GridExampleRunner } from '../grid/GridExampleRunner'
 import { IDemo, storyHref } from './demo'
 import { createProjectFiles } from './project'
+import { Page } from '../guides/page'
 import { PageHeader } from '../guides/page-header'
+import { PageSection } from '../guides/page-section'
 import { LicenceNote } from '../guides/licence-note'
 import { ProjectFiles } from './ProjectFiles'
 
 const NO_EXTRAS = () => ({})
 
-
 const getStyles = (theme: ITheme) => mergeStyleSets({
-    root: {
-        maxWidth: 1600,
-        margin: '0 auto',
-        padding: '24px 24px 48px',
-        color: theme.semanticColors.bodyText,
-        '@media (max-width: 640px)': {
-            padding: '16px 12px 32px',
-        },
-    },
-    subtext: {
-        color: theme.semanticColors.bodyText,
-    },
     runner: {
         minHeight: 600,
     },
-    sectionTitle: {
-        ...theme.fonts.large,
-        margin: 0,
-        fontWeight: 600,
-    },
-    code: {
-        fontFamily: 'Consolas, Menlo, monospace',
-        fontSize: 12,
-    },
     nav: {
         borderTop: `1px solid ${theme.semanticColors.bodyDivider}`,
-        paddingTop: 16,
     },
 })
 
@@ -57,9 +37,9 @@ export const DemoPage = (props: IDemoPageProps) => {
     const extras = (demo.useRunnerExtras ?? NO_EXTRAS)()
     const projectFiles = React.useMemo(() => createProjectFiles({ name: toPackageName(demo.title), files: demo.files, appProps: demo.appProps }), [demo])
 
-    return <Stack className={styles.root} tokens={{ childrenGap: 24 }}>
+    return <Page gap={24}>
         <PageHeader title={demo.title} lead={demo.pitch}>
-            <Text className={styles.subtext}>{demo.features.join(' · ')}</Text>
+            <Text>{demo.features.join(' · ')}</Text>
         </PageHeader>
         <LicenceNote files={demo.files} />
         <section className={styles.runner} aria-label={demo.title}>
@@ -71,17 +51,12 @@ export const DemoPage = (props: IDemoPageProps) => {
                 demo={demo.demo}
                 assistant={{ suggestions: demo.suggestions, knowledge: demo.knowledge }} />
         </section>
-        <Stack as='section' aria-label='Your app' tokens={{ childrenGap: 8 }}>
-            <Stack horizontal wrap verticalAlign='baseline' horizontalAlign='space-between' tokens={{ childrenGap: 8 }}>
-                <h2 className={styles.sectionTitle}>Your app</h2>
-                <Text className={`${styles.code} ${styles.subtext}`}>npm install &amp;&amp; npm run dev</Text>
-            </Stack>
-            <Text className={styles.subtext}>Built with <span className={styles.code}>{demo.builtWith.join(', ')}</span></Text>
+        <PageSection title='Your app' lead={<>Built with <code>{demo.builtWith.join(', ')}</code>. Run it with <code>npm install &amp;&amp; npm run dev</code>.</>}>
             <ProjectFiles files={projectFiles} />
-        </Stack>
-        <Stack horizontal horizontalAlign='space-between' className={styles.nav}>
+        </PageSection>
+        <Flex.Row justify='space-between' gap={12} padding='16px 0 0' className={styles.nav}>
             {props.previous ? <Link href={storyHref(props.previous.id)} target='_top'>← {props.previous.title}</Link> : <span />}
             {props.next ? <Link href={storyHref(props.next.id)} target='_top'>{props.next.title} →</Link> : <span />}
-        </Stack>
-    </Stack>
+        </Flex.Row>
+    </Page>
 }

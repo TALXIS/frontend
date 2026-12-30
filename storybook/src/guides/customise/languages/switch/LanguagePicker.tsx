@@ -1,9 +1,10 @@
 import React from 'react'
-import { DefaultButton, Stack } from '@fluentui/react'
+import { Flex } from '@talxis/frontend'
+import { DefaultButton } from '@fluentui/react'
 import { Flag } from './Flag'
 import { ILanguage, LANGUAGES } from './languages'
 
-export const LanguagePicker = (props: { language: ILanguage; onChange: (language: ILanguage) => void }) => <Stack horizontal wrap tokens={{ childrenGap: 8 }}>
+export const LanguagePicker = (props: { language: ILanguage; onChange: (language: ILanguage) => void }) => <Flex.Row wrap gap={8}>
     {LANGUAGES.map(language => <DefaultButton
         key={language.key}
         toggle
@@ -11,4 +12,4 @@ export const LanguagePicker = (props: { language: ILanguage; onChange: (language
         text={language.name}
         onRenderIcon={() => <Flag language={language.key} />}
         onClick={() => props.onChange(language)} />)}
-</Stack>
+</Flex.Row>
