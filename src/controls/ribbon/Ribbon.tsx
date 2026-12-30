@@ -1,14 +1,12 @@
-import { useMemo } from "react";
-import { getClassNames, useEventEmitter, useLatest, useRerender } from "@core";
+import { useEventEmitter, useLatest, useRerender } from "@core";
 import { ErrorMessageBar } from "@ui/error-message-bar";
-import { useOptionalFitRow, useOptionalRegion } from "@ui/layout";
+import { useOptionalRegion } from "@ui/layout";
 import { IUiCommand } from "@ui/slots";
 import { ILoadingBoundaryComponents } from "@ui/loading-boundary";
 import { IRuntimeHostComponents, IRuntimeMountErrorComponents, RuntimeHost, useRuntime } from "@controls/runtime-host";
 import { IRibbonCommand } from "./interfaces";
 import { IRibbon, IRibbonEvents, RibbonRuntime } from "./runtime/RibbonRuntime";
 import { RibbonUi } from "./ui";
-import { getRibbonStyles } from "./styles";
 import type { ICommandBarComponents } from "./ui/command-bar";
 import type { IShimmerComponents } from "./ui/shimmer";
 
@@ -40,10 +38,8 @@ export interface IRibbonProps {
 /** A command bar of the commands `onLoad` returns: actions run when clicked, menus open. */
 export const RibbonRoot = (props: IRibbonProps) => {
     const propsRef = useLatest(props);
-    const isInFitRow = !!useOptionalFitRow();
     const region = useOptionalRegion();
     const align = props.align ?? region;
-    const styles = useMemo(() => getRibbonStyles(), []);
     const createRuntime = () => new RibbonRuntime({ onLoad: propsRef.current.onLoad && (ribbon => propsRef.current.onLoad!(ribbon)) });
 
     const { shimmer, container, loadingOverlay, executeError } = props.components ?? {};
@@ -55,7 +51,7 @@ export const RibbonRoot = (props: IRibbonProps) => {
         ...props.components?.mountError,
     };
 
-    return <RuntimeHost.Root<RibbonRuntime> createRuntime={createRuntime} onSetup={ribbon => propsRef.current.onSetup?.(ribbon)} onReady={ribbon => propsRef.current.onReady?.(ribbon)} className={getClassNames([isInFitRow ? styles.fitRowRibbon : undefined, props.className])} components={{ container, mountError, placeholder, loadingOverlay, executeError }}>
+    return <RuntimeHost.Root<RibbonRuntime> createRuntime={createRuntime} onSetup={ribbon => propsRef.current.onSetup?.(ribbon)} onReady={ribbon => propsRef.current.onReady?.(ribbon)} className={props.className} components={{ container, mountError, placeholder, loadingOverlay, executeError }}>
         <RibbonMount {...props} align={align} />
     </RuntimeHost.Root>;
 };

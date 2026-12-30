@@ -29,11 +29,9 @@ const Search = () => {
     </div>
 }
 
-const TITLE: React.CSSProperties = { flex: '1 1 0', minWidth: 80, maxWidth: 'max-content', fontWeight: 600 }
-
 const GridExample = () => <FitRow.Root>
     <FitRow.Group region='start'>
-        <FitRow.Item><Text nowrap style={TITLE}>Purchase orders waiting for approval</Text></FitRow.Item>
+        <FitRow.Item minWidth={80}><Text nowrap style={{ fontWeight: 600 }}>Purchase orders waiting for approval</Text></FitRow.Item>
     </FitRow.Group>
     <FitRow.Group region='end'>
         <FitRow.Item><Command icon='Add' text='New' /></FitRow.Item>

@@ -7,7 +7,7 @@ export type IGuideGroup = typeof GUIDE_GROUPS[number]
 export const GUIDE_ORDER: Record<IGuideGroup, string[]> = {
     Fields: ['All fields', 'Text', 'Number and currency', 'Date and time', 'Duration', 'Lookup', 'Option set', 'Multi-select option set', 'Two options'],
     Controls: ['Data', 'Dataset control', 'Grid', 'Task grid and Gantt', 'Checklist', 'Form', 'Map', 'Ribbon', 'Runtime', 'Isolated frame'],
-    Customise: ['Theming', 'Languages', 'Slots', 'Hooks', 'Modules', 'A control of your own'],
+    Customise: ['Theming', 'Languages', 'Layout', 'Slots', 'Hooks', 'Modules', 'A control of your own'],
 }
 
 /** The subpages of a guide, by the parent's title, in their order after its Overview. */

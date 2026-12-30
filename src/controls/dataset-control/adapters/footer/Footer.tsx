@@ -1,5 +1,5 @@
-import { IFitRowComponents } from "@ui";
 import { DatasetControlUi } from "../../ui";
+import type { IFooterBoxComponents } from "../../ui/footer-box";
 import { FooterStart } from "./start";
 import { FooterEnd } from "./end";
 
@@ -10,7 +10,7 @@ export interface IFooterProps {
     /** Added to the footer's box. */
     className?: string;
     /** Replacements for the footer's slots. */
-    components?: Partial<IFitRowComponents>;
+    components?: Partial<IFooterBoxComponents>;
 }
 
 const FooterRoot = (props: IFooterProps) => <DatasetControlUi.Footer {...props} />;

@@ -1,7 +1,9 @@
 export { DatasetControlRoot as Root } from './DatasetControl';
 export { Header } from './adapters/header';
+export { HeaderBox } from './adapters/header-box';
 export { Body } from './adapters/body';
 export { Footer } from './adapters/footer';
+export { FooterBox } from './adapters/footer-box';
 export { ViewSwitcherAdapter as ViewSwitcher } from './adapters/view-switcher/ViewSwitcherAdapter';
 export { Ribbon } from './adapters/ribbon/Ribbon';
 export { QuickFindAdapter as QuickFind } from './adapters/quick-find/QuickFindAdapter';

@@ -154,7 +154,7 @@ const preview: Preview = {
             'Isolated frame',
           ],
           'Customise',
-          ['Theming', 'Languages', 'Slots', 'Hooks', 'Modules', 'A control of your own'],
+          ['Theming', 'Languages', 'Layout', 'Slots', 'Hooks', 'Modules', 'A control of your own'],
           'Example apps',
           ['Customer orders', 'Store openings', 'Sales pipeline', 'Office move plan', 'Service visits', 'Support desk', 'New starters'],
           'Playground',

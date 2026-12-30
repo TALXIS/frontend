@@ -7,7 +7,8 @@ import { createRowSelectionModule } from "@controls/grid/modules/row-selection/c
 import { createSortingModule } from "@controls/grid/modules/sorting/createSortingModule";
 import type { IGridComponents } from "@controls/grid/components";
 import type { IRibbonComponents } from "@controls/ribbon";
-import type { IFitRowComponents } from "@ui";
+import type { IFooterBoxComponents } from "../../../../ui/footer-box";
+import type { IHeaderBoxComponents } from "../../../../ui/header-box";
 import type { IBodyComponents } from "../../../../ui/body";
 import type { IPaginationComponents } from "../../../../ui/pagination";
 import type { IQuickFindComponents } from "../../../../ui/quick-find";
@@ -28,9 +29,9 @@ import { getManageViewsStyles } from "./styles";
 export interface IManageViewsComponents {
     /** The control the views are listed in, and its parts by name. */
     datasetControl?: IDatasetControlComponents & {
-        header?: Partial<IFitRowComponents>;
+        header?: Partial<IHeaderBoxComponents>;
         body?: Partial<IBodyComponents>;
-        footer?: Partial<IFitRowComponents>;
+        footer?: Partial<IFooterBoxComponents>;
         ribbon?: IRibbonComponents;
         quickFind?: Partial<IQuickFindComponents>;
         pagination?: Partial<IPaginationComponents>;

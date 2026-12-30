@@ -1,8 +1,10 @@
 export { Container } from './container';
 export { Skeleton } from './skeleton';
 export { Header } from './header';
+export { HeaderBox } from './header-box';
 export { Body } from './body';
 export { Footer } from './footer';
+export { FooterBox } from './footer-box';
 export { ViewSwitcher } from './view-switcher';
 export { QuickFind } from './quick-find';
 export { Pagination } from './pagination';

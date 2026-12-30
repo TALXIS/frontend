@@ -6,8 +6,8 @@ export const getFitRowGroupStyles = (region: IRegion) => mergeStyleSets({
     fitRowGroup: {
         display: 'contents',
         ...(region === 'end' ? {
-            //the first item that draws anything pushes the group against the right
-            '& > :not(:empty):not(:not(:empty) ~ *) > *': {
+            //the first item that draws anything pushes the group right, by its own box or by its part's
+            '& > :not(:empty):not(:not(:empty) ~ *), & > :not(:empty):not(:not(:empty) ~ *) > *': {
                 marginLeft: 'auto',
             },
         } : {}),

@@ -1,24 +1,17 @@
-import { useMemo } from "react";
-import { getClassNames } from "@core";
-import { FitRow, IFitRowProps } from "@ui";
-import { RegionEnd, RegionItems, RegionStart, toRegionItems } from "../region";
+import { FitRow } from "@ui";
+import { HeaderBox, IHeaderBoxProps } from "../header-box";
+import { RegionEnd, RegionItems, RegionRow, RegionStart } from "../region";
 import { HeaderButton } from "./button";
-import { getHeaderStyles } from "./styles";
 
 /** Props for the header, as plain UI. */
-export interface IHeaderProps extends IFitRowProps {
+export interface IHeaderProps extends IHeaderBoxProps {
     /** A `Header.Start` and a `Header.End`. */
     children?: React.ReactNode;
-    /** Insets the row from the edges, for a control that fills its parent. */
-    isPadded?: boolean;
 }
 
-const HeaderRoot = (props: IHeaderProps) => {
-    const { isPadded, className, children, ...rowProps } = props;
-    const styles = useMemo(() => getHeaderStyles(!!isPadded), [isPadded]);
-
-    return <FitRow.Root {...rowProps} className={getClassNames([styles.datasetControlHeader, className])}>{toRegionItems(children)}</FitRow.Root>;
-};
+const HeaderRoot = (props: IHeaderProps) => <HeaderBox {...props}>
+    <RegionRow>{props.children}</RegionRow>
+</HeaderBox>;
 
 /** The row above the records, holding the view switcher, ribbon, quick find and other commands. */
 export const Header = Object.assign(HeaderRoot, {

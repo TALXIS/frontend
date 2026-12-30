@@ -3,24 +3,17 @@ import { SELECTED_COMMAND_CLASS } from "@ui";
 import { HEADER_PART_HEIGHT } from "../layout";
 import { getTintColors, ITheme } from "@theme";
 
-const MIN_LABEL_WIDTH = 80;
 const GROUP_MAX_HEIGHT = 216;
 
 export const getViewSwitcherStyles = (theme: ITheme) => {
     const tag = getTintColors(theme.palette.neutralSecondary, theme);
     return mergeStyleSets({
-        //shares the free space with a ribbon, up to its name and down to the label's minimum
         viewSwitcher: {
             height: HEADER_PART_HEIGHT,
-            flex: '1 1 0',
-            //Fluent's own minimum would let it shrink past the label's
-            minWidth: 'auto',
-            maxWidth: 'max-content',
             selectors: {
-                //the fixed minimum is what the view switcher gives way down to, before the header wraps
                 '.ms-Button-textContainer': {
                     display: 'grid',
-                    gridTemplateColumns: `minmax(${MIN_LABEL_WIDTH}px, max-content)`,
+                    gridTemplateColumns: 'minmax(0, max-content)',
                 },
                 '.ms-Button-label': {
                     fontWeight: 600,

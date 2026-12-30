@@ -1,12 +1,16 @@
 import { ReactNode } from "react";
 import { useLatest, useProvideService, useRerender } from "@core";
 import { useLabels } from "@labels";
+import { FitRow } from "@ui/layout";
 import { IUiCommandGroup } from "@ui/slots";
 import { IDatasetControlView, IDatasetControlViewGroup } from "../../runtime";
 import { useDatasetControl, useDataProviderEvents } from "../root";
 import { VIEW_SWITCHER_LABELS } from "./labels";
 import { IViewSwitcherComponents } from "./components";
 import { DatasetControlUi } from "../../ui";
+
+//leaves about 80 pixels for the name beside the button's chevron and padding
+const MIN_WIDTH = 120;
 
 /** Props for `DatasetControl.ViewSwitcher`. */
 export interface IViewSwitcherAdapterProps {
@@ -52,14 +56,16 @@ export const ViewSwitcherAdapter = (props: IViewSwitcherAdapterProps) => {
         : []);
 
     return <>
-        <DatasetControlUi.ViewSwitcher
-            text={currentView?.name ?? ''}
-            groups={[...viewGroups, { key: 'commands', commands }]}
-            selectedKey={currentView?.id}
-            //the commands are read as the menu opens, so what children added is in it
-            onMenuOpen={rerender}
-            disabled={provider.isLoading()}
-            components={props.components} />
+        <FitRow.Item minWidth={MIN_WIDTH}>
+            <DatasetControlUi.ViewSwitcher
+                text={currentView?.name ?? ''}
+                groups={[...viewGroups, { key: 'commands', commands }]}
+                selectedKey={currentView?.id}
+                //the commands are read as the menu opens, so what children added is in it
+                onMenuOpen={rerender}
+                disabled={provider.isLoading()}
+                components={props.components} />
+        </FitRow.Item>
         {props.children}
     </>;
 };
