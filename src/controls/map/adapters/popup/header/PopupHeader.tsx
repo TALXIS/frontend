@@ -1,4 +1,5 @@
-import { Card, ICardHeaderPartsComponents, IFieldOptionSetComponents, Field } from "@ui";
+import { Card, ICardHeaderPartsComponents } from "@controls/card";
+import { IFieldOptionSetComponents, Field } from "@ui";
 import { useMap, useMapRecord } from "../../root/context";
 
 /** The replaceable pieces of the popup's header, by the part they belong to. */

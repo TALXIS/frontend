@@ -1,4 +1,5 @@
-import type { ICardBodyComponents, IFieldListComponents, IFieldValueComponents } from "@ui";
+import type { ICardBodyComponents } from "@controls/card";
+import type { IFieldListComponents, IFieldValueComponents } from "@ui";
 import type { IPopupContentComponents } from "../../ui/popup/content";
 import type { IPopupHeaderComponents } from "./header";
 

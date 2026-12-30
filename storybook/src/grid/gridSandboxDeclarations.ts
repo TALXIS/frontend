@@ -9073,31 +9073,9 @@ interface ICardFooterProps {
     components?: Partial<ICardFooterComponents>;
 }
 
-/** The replaceable pieces of the footer's start. */
-interface ITaskGanttTaskTooltipUiFooterStartComponents {
-    /** The footer's start. */
-    onRender: (props: React.HTMLAttributes<HTMLDivElement>) => JSX.Element | null;
-}
+interface ITaskGanttTaskTooltipUiFooterStartProps extends Omit<IFitRowGroupProps, 'region'> {}
 
-interface ITaskGanttTaskTooltipUiFooterStartProps {
-    children?: React.ReactNode;
-    className?: string;
-    /** Replacements for its slots. */
-    components?: Partial<ITaskGanttTaskTooltipUiFooterStartComponents>;
-}
-
-/** The replaceable pieces of the footer's end. */
-interface ITaskGanttTaskTooltipUiFooterEndComponents {
-    /** The footer's end. */
-    onRender: (props: React.HTMLAttributes<HTMLDivElement>) => JSX.Element | null;
-}
-
-interface ITaskGanttTaskTooltipUiFooterEndProps {
-    children?: React.ReactNode;
-    className?: string;
-    /** Replacements for its slots. */
-    components?: Partial<ITaskGanttTaskTooltipUiFooterEndComponents>;
-}
+interface ITaskGanttTaskTooltipUiFooterEndProps extends Omit<IFitRowGroupProps, 'region'> {}
 
 /** The replaceable pieces of the default dependency tooltip, by the part they belong to. */
 interface ITaskGanttLinksRendererComponents {
@@ -10394,31 +10372,9 @@ interface ICardProps {
     components?: Partial<ICardComponents>;
 }
 
-/** The replaceable pieces of the header's start. */
-interface ICardHeaderStartComponents {
-    /** The header's start. */
-    onRender: (props: React.HTMLAttributes<HTMLDivElement>) => JSX.Element | null;
-}
+interface ICardHeaderStartProps extends Omit<IFitRowGroupProps, 'region'> {}
 
-interface ICardHeaderStartProps {
-    children?: React.ReactNode;
-    className?: string;
-    /** Replacements for its slots. */
-    components?: Partial<ICardHeaderStartComponents>;
-}
-
-/** The replaceable pieces of the header's end. */
-interface ICardHeaderEndComponents {
-    /** The header's end. */
-    onRender: (props: React.HTMLAttributes<HTMLDivElement>) => JSX.Element | null;
-}
-
-interface ICardHeaderEndProps {
-    children?: React.ReactNode;
-    className?: string;
-    /** Replacements for its slots. */
-    components?: Partial<ICardHeaderEndComponents>;
-}
+interface ICardHeaderEndProps extends Omit<IFitRowGroupProps, 'region'> {}
 
 interface IErrorMessageBarProps {
     /** The error, cut to one line on the bar and shown whole in a tooltip. */
@@ -12222,6 +12178,20 @@ interface ICardFooterParts {
     End: (props: ITaskGanttTaskTooltipUiFooterEndProps) => JSX.Element | null;
 }
 
+/** The card's parts as plain UI, with no layout in its header and footer. */
+interface ICardUi {
+    /** The card's box. */
+    Container: (props: ICardProps) => JSX.Element | null;
+    /** The space at the top of the card, with no layout of its own. */
+    Header: (props: ICardHeaderProps) => JSX.Element | null;
+    /** The card's title. */
+    Title: (props: ICardTitleProps) => JSX.Element | null;
+    /** The card's content. */
+    Body: (props: ICardBodyProps) => JSX.Element | null;
+    /** The space at the bottom of the card, below a divider, with no layout of its own. */
+    Footer: (props: ICardFooterProps) => JSX.Element | null;
+}
+
 /** A box with the look of a form section, composed of \`Card.Header\`, \`Card.Body\` and \`Card.Footer\`. */
 interface ICardParts {
     /** The row at the top; \`Header.Start\` and \`Header.End\` are its two sides. */
@@ -12232,6 +12202,8 @@ interface ICardParts {
     Body: (props: ICardBodyProps) => JSX.Element | null;
     /** The row at the bottom; \`Footer.Start\` and \`Footer.End\` are its two sides. */
     Footer: ((props: ICardFooterProps) => JSX.Element | null) & ICardFooterParts;
+    /** The card's parts as plain UI, with no layout in its header and footer. */
+    Ui: ICardUi;
 }
 
 /** An error on one line with optional details and retry commands. */

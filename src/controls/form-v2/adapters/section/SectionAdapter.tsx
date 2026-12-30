@@ -1,5 +1,5 @@
 import { useEventEmitter, useRerender } from "@core";
-import type { ICardComponents } from "@ui";
+import type { ICardComponents } from "@controls/card";
 import { Section, ISectionEvents } from "./Section";
 import { FormV2Ui } from "../../ui";
 import { useFormV2, useProvideFormSection } from "../root";

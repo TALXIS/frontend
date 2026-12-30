@@ -23,15 +23,16 @@ const config = {
     //the PCF context sits above every app, so any layer may read it
     readableByAll: ['pcf/context/', 'pcf/interfaces/'],
     widgets: {
+        'card': [],
         'runtime-host': [],
         'ribbon': ['runtime-host'],
         'dataset-control': ['ribbon', 'runtime-host'],
         'grid': ['dataset-control', 'ribbon', 'runtime-host'],
         'checklist': ['grid', 'dataset-control', 'ribbon', 'runtime-host'],
-        'task-grid': ['grid', 'dataset-control', 'ribbon', 'runtime-host'],
+        'task-grid': ['card', 'grid', 'dataset-control', 'ribbon', 'runtime-host'],
         'form': ['ribbon', 'runtime-host'],
-        'form-v2': ['runtime-host'],
-        'map': ['dataset-control', 'ribbon', 'runtime-host'],
+        'form-v2': ['card', 'runtime-host'],
+        'map': ['card', 'dataset-control', 'ribbon', 'runtime-host'],
         'isolated-frame': [],
     },
 };

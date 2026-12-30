@@ -1,4 +1,4 @@
-import { Card, ICardHeaderProps } from "@ui";
+import { Card, ICardHeaderProps } from "@controls/card";
 import { useFormSection } from "../context";
 import { HeaderStart } from "./start";
 import { HeaderEnd } from "./end";

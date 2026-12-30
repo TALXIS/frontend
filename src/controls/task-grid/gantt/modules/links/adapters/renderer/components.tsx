@@ -1,5 +1,6 @@
 import type { ITooltipCalloutComponents } from "../../../../ui/tooltip/callout";
-import type { ICardBodyComponents, ICardFooterComponents, IFieldDateRangeComponents, IFieldValueComponents, IFieldListComponents, ICardHeaderPartsComponents } from "@ui";
+import type { ICardBodyComponents, ICardFooterComponents, ICardHeaderPartsComponents } from "@controls/card";
+import type { IFieldDateRangeComponents, IFieldValueComponents, IFieldListComponents } from "@ui";
 
 /** The replaceable pieces of the default dependency tooltip, by the part they belong to. */
 export interface IRendererComponents {

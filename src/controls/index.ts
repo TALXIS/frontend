@@ -1,3 +1,4 @@
+export * from '@controls/card';
 export * from '@controls/checklist';
 export * from '@controls/dataset-control';
 export * from '@controls/ribbon';

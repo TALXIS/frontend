@@ -1,7 +1,7 @@
 import React from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { FormV2Playground } from '../../../form/form-v2/FormV2Playground'
-import { CardExamples } from '../../../ui/dev/CardExamples'
+import { CardExamples } from '../../../card/dev/CardExamples'
 
 const meta = {
     title: 'Dev/FormV2',

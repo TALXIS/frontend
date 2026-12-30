@@ -120,7 +120,7 @@ If not, delete it.
 | `ui` | UI that takes only props, shared by more than one widget |
 | `fields` | Field controls and the nested control renderer |
 | `data` | Data provider context |
-| `controls` | Widgets: `runtime-host` → `ribbon` → `dataset-control` → `grid` → `checklist`/`task-grid`; `form`, `form-v2`, `map`, `isolated-frame` |
+| `controls` | Widgets: `runtime-host` → `ribbon` → `dataset-control` → `grid` → `checklist`/`task-grid`; `card` → `form-v2`/`map`/`task-grid`; `form`, `isolated-frame` |
 | `pcf/entries` | PCF entry points that render the controls from a PCF's `init`/`updateView` |
 | `labels/sets` | Every part's label sets gathered (`BASE_CONTROLS_LABEL_SETS`, `CZECH_LABELS`); the top layer |
 

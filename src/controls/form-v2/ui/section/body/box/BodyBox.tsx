@@ -1,4 +1,4 @@
-import { Card } from "@ui";
+import { Card } from "@controls/card";
 import type { ISectionBodyRenderProps } from "../components";
 
 /** A card body measured and laid out as the grid of cells. */

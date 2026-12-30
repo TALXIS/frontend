@@ -1,6 +1,6 @@
 import { useLabels } from "@labels";
 import { LINKS_LABELS } from "../../labels";
-import { Card, ICardHeaderPartsComponents } from "@ui";
+import { Card, ICardHeaderPartsComponents } from "@controls/card";
 import { useLinkTooltip } from "../surface/context";
 
 export interface IHeaderProps {

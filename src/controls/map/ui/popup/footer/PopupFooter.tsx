@@ -1,4 +1,4 @@
-import { Card, ICardFooterProps } from "@ui";
+import { Card, ICardFooterProps } from "@controls/card";
 
 const PopupFooterRoot = (props: ICardFooterProps) => <Card.Footer {...props} />;
 

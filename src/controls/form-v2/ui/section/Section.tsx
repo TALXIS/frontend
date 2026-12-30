@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Card, ICardComponents } from "@ui";
+import { Card, ICardComponents } from "@controls/card";
 import { getSectionStyles } from "./styles";
 import { SectionBody } from "./body";
 

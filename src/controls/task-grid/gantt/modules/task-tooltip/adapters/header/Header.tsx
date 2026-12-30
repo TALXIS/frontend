@@ -1,5 +1,6 @@
 import { useGanttModule } from "../../../../context";
-import { Card, ICardHeaderPartsComponents, IFieldOptionSetComponents, Field } from "@ui";
+import { Card, ICardHeaderPartsComponents } from "@controls/card";
+import { IFieldOptionSetComponents, Field } from "@ui";
 import { useTaskTooltip } from "../surface/context";
 
 /** The replaceable pieces of the task tooltip's header, by the part they belong to. */

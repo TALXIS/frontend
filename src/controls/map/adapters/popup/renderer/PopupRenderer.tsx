@@ -1,4 +1,4 @@
-import { Card } from "@ui";
+import { Card } from "@controls/card";
 import { useMap, useMapRecord } from "../../root/context";
 import { IPopupRendererComponents } from "../components";
 import { PopupHeader } from "../header";

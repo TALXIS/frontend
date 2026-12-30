@@ -1,4 +1,4 @@
-import { Card } from "@ui";
+import { Card } from "@controls/card";
 import { useTaskTooltip } from "../surface/context";
 import { Callout } from "../callout";
 import { Header } from "../header";
