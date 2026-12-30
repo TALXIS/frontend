@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { css } from "@fluentui/react";
 import { IColumn } from "@talxis/client-libraries";
-import { useCompact, useOptionalFitRow } from "@ui";
+import { useLatest } from "@core";
+import { useCompact } from "@ui";
 import { IQuickFindComponents, IQuickFindLabels, QuickFindComponents } from "./components";
 import { FindCallout } from "./callout";
 import { CompactButton } from "./compact-button";
@@ -29,6 +30,8 @@ export interface IQuickFindProps {
     onSearch: () => void;
     /** Called by the clear button. */
     onClear: () => void;
+    /** Called when the field opens from its compact button, and again when it closes. */
+    onExpandedChange?: (isExpanded: boolean) => void;
     /** Replacements for its slots. */
     components?: Partial<IQuickFindComponents>;
 }
@@ -39,7 +42,7 @@ const QuickFindRoot = (props: IQuickFindProps) => {
     const [isCalloutVisible, setIsCalloutVisible] = useState(false);
     const isCompact = useCompact();
     const [isExpanded, setIsExpanded] = useState(false);
-    const header = useOptionalFitRow();
+    const propsRef = useLatest(props);
     const isTakingOver = isCompact && isExpanded;
     const styles = useMemo(() => getQuickFindStyles(isTakingOver), [isTakingOver]);
 
@@ -50,12 +53,12 @@ const QuickFindRoot = (props: IQuickFindProps) => {
     }, [isCompact]);
 
     useLayoutEffect(() => {
-        if (!isTakingOver || !header) {
+        if (!isTakingOver) {
             return;
         }
-        header.showOnly();
-        return () => header.showAll();
-    }, [isTakingOver, header]);
+        propsRef.current.onExpandedChange?.(true);
+        return () => propsRef.current.onExpandedChange?.(false);
+    }, [isTakingOver]);
 
     const search = () => {
         setIsCalloutVisible(false);

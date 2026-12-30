@@ -1,20 +1,25 @@
-import { FooterBox, IFooterBoxProps } from "../footer-box";
-import { RegionEnd, RegionRow, RegionStart } from "../region";
+import { useMemo } from "react";
+import { getClassNames } from "@core";
+import { useTheme } from "@theme";
+import { FooterComponents, IFooterComponents } from "./components";
+import { getFooterStyles } from "./styles";
 
 /** Props for the footer, as plain UI. */
-export interface IFooterProps extends IFooterBoxProps {
-    /** A `Footer.Start` and a `Footer.End`. */
+export interface IFooterProps {
+    /** What the footer holds, laid out by itself. */
     children?: React.ReactNode;
+    /** Added to the footer's box. */
+    className?: string;
+    /** Replacements for the footer's slots. */
+    components?: Partial<IFooterComponents>;
 }
 
-const FooterRoot = (props: IFooterProps) => <FooterBox {...props}>
-    <RegionRow>{props.children}</RegionRow>
-</FooterBox>;
+/** The space below the records, with no layout of its own. */
+export const Footer = (props: IFooterProps) => {
+    const { className, children } = props;
+    const components = { ...FooterComponents, ...props.components };
+    const theme = useTheme();
+    const styles = useMemo(() => getFooterStyles(theme), [theme]);
 
-/** The row below the records, holding the paging and the record count. */
-export const Footer = Object.assign(FooterRoot, {
-    /** The footer's left region. */
-    Start: RegionStart,
-    /** The footer's right region. */
-    End: RegionEnd,
-});
+    return components.onRender({ className: getClassNames([styles.datasetControlFooter, className]), children });
+};

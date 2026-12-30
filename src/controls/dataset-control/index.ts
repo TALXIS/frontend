@@ -15,7 +15,8 @@ export type {
     IDatasetControlView, IDatasetControlViewDefinition, IDatasetControlViewControl, IDatasetControlViewParameters, IDatasetControlResolvedView, IDatasetControlViewGroup, IDatasetControlProviderState, IDatasetControlModule, IDatasetControlModuleMap, IDatasetControlModuleLocator,
 } from './runtime';
 export { useDatasetControl, useDatasetControlModule, useDataProvider, useDataProviderEvents } from './adapters/root';
-export { useDatasetControlHeader } from './ui/header';
+export type { IDatasetControlHeader } from './adapters/header';
+export { useDatasetControlHeader } from './adapters/header';
 export { DATASET_CONTROL_LABELS, DATASET_CONTROL_LABELS_CS } from './adapters/root';
 export { VIEW_SWITCHER_LABELS, VIEW_SWITCHER_LABELS_CS } from './adapters/view-switcher';
 export { QUICK_FIND_LABELS, QUICK_FIND_LABELS_CS } from './adapters/quick-find';
@@ -34,5 +35,5 @@ export type { IPagination, IPaginationEvents } from './adapters/pagination';
 export type { IPageSizeSwitcher, IPageSizeSwitcherEvents, IDatasetControlRecordRange, IPageSizeSwitcherAdapterParameters, IPageSizeSwitcherServiceMap } from './adapters/page-size-switcher';
 export type { IEditColumns, IEditColumnsEvents, EditColumnsCommandsHook, EditColumnsColumnCommandsHook, EditColumnsSession } from './adapters/edit-columns';
 export type {
-    IDatasetControlUi, IDatasetControlHeader, IEditColumnsListColumn,
+    IDatasetControlUi, IEditColumnsListColumn,
 } from './ui';

@@ -4034,7 +4034,7 @@ interface IFitRow {
 /** The fit row the component is inside of, or \`undefined\` outside one. */
 declare const useOptionalFitRow: () => IFitRow | undefined;
 interface IFitRowProps {
-    /** Only \`FitRow.Item\`s and \`FitRow.Group\`s; anything else throws. */
+    /** Only \`FitRow.Item\`, \`FitRow.Group\`, \`FitRow.Start\` and \`FitRow.End\`; anything else throws. */
     children?: React.ReactNode;
     /** Added to the row's box. */
     className?: string;
@@ -4079,6 +4079,10 @@ declare const FitRow: {
     Item: (props: IFitRowItemProps) => JSX.Element;
     /** The items on one side of a \`FitRow\`; it draws no box of its own. */
     Group: (props: IFitRowGroupProps) => JSX.Element;
+    /** The parts on the left of a \`FitRow\`, a \`FitRow.Group\` that takes anything. */
+    Start: (props: Omit<IFitRowGroupProps, 'region'>) => JSX.Element;
+    /** The parts on the right of a \`FitRow\`, a \`FitRow.Group\` that takes anything. */
+    End: (props: Omit<IFitRowGroupProps, 'region'>) => JSX.Element;
 };
 /** A box that draws everything inside it compact while it is at most maxCompactWidth pixels wide (479 by default). */
 declare const BreakpointCompactProvider: (props: React.HTMLAttributes<HTMLDivElement> & { maxCompactWidth?: number }) => JSX.Element;
@@ -6824,16 +6828,6 @@ interface IDatasetControlHeaderStartComponents {
     onRender: (props: React.HTMLAttributes<HTMLDivElement>) => JSX.Element | null;
 }
 
-/** Props for \`DatasetControl.HeaderBox\`. */
-interface IDatasetControlHeaderBoxProps {
-    /** What the header holds, laid out by itself, such as in a \`FitRow\`. */
-    children?: React.ReactNode;
-    /** Added to the header's box. */
-    className?: string;
-    /** Replacements for the header's slots. */
-    components?: Partial<IDatasetControlHeaderComponents>;
-}
-
 /** Props for \`DatasetControl.Header.Start\`. */
 interface IDatasetControlHeaderStartProps {
     /** The parts drawn against the left. */
@@ -6896,16 +6890,6 @@ interface IDatasetControlFooterProps {
 interface IDatasetControlFooterStartComponents {
     /** The box of the footer's start region. */
     onRender: (props: React.HTMLAttributes<HTMLDivElement>) => JSX.Element | null;
-}
-
-/** Props for \`DatasetControl.FooterBox\`. */
-interface IDatasetControlFooterBoxProps {
-    /** What the footer holds, laid out by itself, such as in a \`FitRow\`. */
-    children?: React.ReactNode;
-    /** Added to the footer's box. */
-    className?: string;
-    /** Replacements for the footer's slots. */
-    components?: Partial<IDatasetControlFooterComponents>;
 }
 
 /** Props for \`DatasetControl.Footer.Start\`. */
@@ -7519,34 +7503,14 @@ interface IDatasetControlUiSkeletonProps extends IDatasetControlUserQueriesSkele
 
 /** Props for the header, as plain UI. */
 interface IDatasetControlUiHeaderProps {
-    /** The start and end regions. */
+    /** What the header holds, laid out by itself. */
     children?: React.ReactNode;
-    /** Insets the row from the edges, for a control that fills its parent. */
+    /** Insets the content from the edges, for a control that fills its parent. */
     isPadded?: boolean;
     /** Added to its box. */
     className?: string;
     /** Replacements for its slots. */
     components?: Partial<IDatasetControlHeaderComponents>;
-}
-
-/** Props for the header's start region, as plain UI. */
-interface IDatasetControlUiHeaderStartProps {
-    /** The parts drawn against the left. */
-    children?: React.ReactNode;
-    /** Added to its box. */
-    className?: string;
-    /** Replacements for its slots. */
-    components?: Partial<IDatasetControlHeaderStartComponents>;
-}
-
-/** Props for the header's end region, as plain UI. */
-interface IDatasetControlUiHeaderEndProps {
-    /** The parts drawn against the right. */
-    children?: React.ReactNode;
-    /** Added to its box. */
-    className?: string;
-    /** Replacements for its slots. */
-    components?: Partial<IDatasetControlHeaderEndComponents>;
 }
 
 /** Props for a button in the header. */
@@ -7573,32 +7537,12 @@ interface IDatasetControlUiBodyProps {
 
 /** Props for the footer, as plain UI. */
 interface IDatasetControlUiFooterProps {
-    /** The start and end regions. */
+    /** What the footer holds, laid out by itself. */
     children?: React.ReactNode;
     /** Added to its box. */
     className?: string;
     /** Replacements for its slots. */
     components?: Partial<IDatasetControlFooterComponents>;
-}
-
-/** Props for the footer's start region, as plain UI. */
-interface IDatasetControlUiFooterStartProps {
-    /** The parts drawn against the left. */
-    children?: React.ReactNode;
-    /** Added to its box. */
-    className?: string;
-    /** Replacements for its slots. */
-    components?: Partial<IDatasetControlFooterStartComponents>;
-}
-
-/** Props for the footer's end region, as plain UI. */
-interface IDatasetControlUiFooterEndProps {
-    /** The parts drawn against the right. */
-    children?: React.ReactNode;
-    /** Added to its box. */
-    className?: string;
-    /** Replacements for its slots. */
-    components?: Partial<IDatasetControlFooterEndComponents>;
 }
 
 /** Props for the view switcher, as plain UI. */
@@ -7648,6 +7592,8 @@ interface IDatasetControlUiQuickFindProps {
     onSearch: () => void;
     /** Called by the clear button. */
     onClear: () => void;
+    /** Called when the field opens from its compact button, and again when it closes. */
+    onExpandedChange?: (isExpanded: boolean) => void;
     /** Replacements for its slots. */
     components?: Partial<IDatasetControlQuickFindComponents>;
 }
@@ -11112,28 +11058,8 @@ interface IDatasetControlUiHeaderButtonParts {
 
 /** The row above the records, with its regions, its \`Button\` and its \`Item\` boxes. */
 interface IDatasetControlUiHeaderParts {
-    /** The header's left region. */
-    Start: (props: IDatasetControlUiHeaderStartProps) => JSX.Element | null;
-    /** The header's right region. */
-    End: (props: IDatasetControlUiHeaderEndProps) => JSX.Element | null;
     /** A button in the header, with the \`CommandButton\` its slot draws. */
     Button: ((props: IDatasetControlUiHeaderButtonProps) => JSX.Element | null) & IDatasetControlUiHeaderButtonParts;
-    /** The box around one child of a region, hidden while another part has the header. */
-    Item: (props: {
-        children?: React.ReactNode;
-    }) => JSX.Element;
-    /** Wraps each child in an \`Item\`. */
-    Items: (props: {
-        children?: React.ReactNode;
-    }) => JSX.Element;
-}
-
-/** The row below the records, with its regions. */
-interface IDatasetControlUiFooterParts {
-    /** The footer's left region. */
-    Start: (props: IDatasetControlUiFooterStartProps) => JSX.Element | null;
-    /** The footer's right region. */
-    End: (props: IDatasetControlUiFooterEndProps) => JSX.Element | null;
 }
 
 /** The sentence and the columns a search matches on. */
@@ -11264,16 +11190,12 @@ interface IDatasetControlUi {
     Container: (props: IDatasetControlUiContainerProps) => JSX.Element | null;
     /** The placeholder shown while the control loads, with the \`Shimmer\` its slot draws. */
     Skeleton: ((props: IDatasetControlUiSkeletonProps) => JSX.Element | null) & IDatasetControlUiSkeletonParts;
-    /** The row above the records, with its regions, its \`Button\` and its \`Item\` boxes. */
+    /** The space above the records with no layout of its own, and its \`Button\`. */
     Header: ((props: IDatasetControlUiHeaderProps) => JSX.Element) & IDatasetControlUiHeaderParts;
-    /** The space above the records, with no layout of its own. */
-    HeaderBox: (props: IDatasetControlHeaderBoxProps & { isPadded?: boolean }) => JSX.Element | null;
     /** What fills the height the header and footer leave. */
     Body: (props: IDatasetControlUiBodyProps) => JSX.Element | null;
-    /** The row below the records, with its regions. */
-    Footer: ((props: IDatasetControlUiFooterProps) => JSX.Element | null) & IDatasetControlUiFooterParts;
     /** The space below the records, with no layout of its own. */
-    FooterBox: (props: IDatasetControlFooterBoxProps) => JSX.Element | null;
+    Footer: (props: IDatasetControlUiFooterProps) => JSX.Element | null;
     /** The button that lists the views. */
     ViewSwitcher: (props: IDatasetControlUiViewSwitcherProps) => JSX.Element | null;
     /** The search field, with the pieces its slots draw. */
@@ -11295,14 +11217,10 @@ interface IDatasetControlUi {
 interface IDatasetControlParts {
     /** The row above the records; \`Header.Start\` and \`Header.End\` are its left and right regions. */
     Header: ((props: IDatasetControlHeaderProps) => JSX.Element) & IDatasetControlHeaderParts;
-    /** The space above the records with no layout of its own, for a header other than \`Header\`. */
-    HeaderBox: (props: IDatasetControlHeaderBoxProps) => JSX.Element;
     /** What fills the height the header and footer leave, holding what shows the records. */
     Body: (props: IDatasetControlBodyProps) => JSX.Element;
     /** The row below the records; \`Footer.Start\` and \`Footer.End\` are its left and right regions. */
     Footer: ((props: IDatasetControlFooterProps) => JSX.Element) & IDatasetControlFooterParts;
-    /** The space below the records with no layout of its own, for a footer other than \`Footer\`. */
-    FooterBox: (props: IDatasetControlFooterBoxProps) => JSX.Element;
     /** Switches between the views its \`onLoad\` returns. */
     ViewSwitcher: (props: IDatasetControlViewSwitcherAdapterProps) => JSX.Element;
     /** The shared \`Ribbon\`, loaded again whenever the selected records change. */

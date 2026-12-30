@@ -19,6 +19,6 @@ export const assertChildren = (parent: string, children: React.ReactNode, allowe
     const types = Object.values(allowed);
     const other = Children.toArray(children).find(child => !isValidElement(child) || !types.includes(child.type as React.ElementType));
     if (other !== undefined) {
-        throw new Error(`${parent} takes only ${Object.keys(allowed).join(' and ')} as its children, but got ${getChildName(other)}. Wrap it in a FitRow.Item.`);
+        throw new Error(`${parent} takes only ${Object.keys(allowed).join(', ')} as its children, but got ${getChildName(other)}. Wrap it in a FitRow.Item.`);
     }
 };

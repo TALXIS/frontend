@@ -1,5 +1,6 @@
 import { useEventEmitter, useRerender } from "@core";
 import { useLabels } from "@labels";
+import { useOptionalFitRow } from "@ui";
 import { IQuickFindComponents } from "../../ui/quick-find";
 import { useDataProviderEvents, useDatasetControl } from "../root";
 import { QUICK_FIND_LABELS } from "./labels";
@@ -18,6 +19,7 @@ export const QuickFindAdapter = (props: IQuickFindAdapterProps) => {
     const { quickFind } = useDatasetControl();
     const labels = useLabels(QUICK_FIND_LABELS);
     const { rerender } = useRerender();
+    const row = useOptionalFitRow();
 
     useEventEmitter<IQuickFindEvents>(quickFind.events, 'onQueryChanged', rerender);
 
@@ -36,5 +38,6 @@ export const QuickFindAdapter = (props: IQuickFindAdapterProps) => {
         onChange={value => quickFind.setQuery(value)}
         onSearch={() => quickFind.search()}
         onClear={() => quickFind.clear()}
+        onExpandedChange={isExpanded => isExpanded ? row?.showOnly() : row?.showAll()}
         components={props.components} />;
 };

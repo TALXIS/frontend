@@ -1,7 +1,7 @@
+import { FitRow } from "@ui";
+import { toFitRowItems } from "@ui/layout/fit-row/toFitRowItems";
 import { DatasetControlUi } from "../../ui";
-import type { IFooterBoxComponents } from "../../ui/footer-box";
-import { FooterStart } from "./start";
-import { FooterEnd } from "./end";
+import type { IFooterComponents } from "../../ui/footer";
 
 /** Props for `DatasetControl.Footer`. */
 export interface IFooterProps {
@@ -10,15 +10,17 @@ export interface IFooterProps {
     /** Added to the footer's box. */
     className?: string;
     /** Replacements for the footer's slots. */
-    components?: Partial<IFooterBoxComponents>;
+    components?: Partial<IFooterComponents>;
 }
 
-const FooterRoot = (props: IFooterProps) => <DatasetControlUi.Footer {...props} />;
+const FooterRoot = (props: IFooterProps) => <DatasetControlUi.Footer {...props}>
+    <FitRow.Root>{toFitRowItems(props.children)}</FitRow.Root>
+</DatasetControlUi.Footer>;
 
 /** The row below the records, with `Start` and `End` regions for its parts. */
 export const Footer = Object.assign(FooterRoot, {
     /** The footer's left region, such as for the record count. */
-    Start: FooterStart,
+    Start: FitRow.Start,
     /** The footer's right region, such as for the paging. */
-    End: FooterEnd,
+    End: FitRow.End,
 });

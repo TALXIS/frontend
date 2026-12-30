@@ -1,8 +1,8 @@
+import { FitRow } from "@ui";
+import { toFitRowItems } from "@ui/layout/fit-row/toFitRowItems";
 import { useDatasetControl } from "../root/context";
 import { DatasetControlUi } from "../../ui";
-import type { IHeaderBoxComponents } from "../../ui/header-box";
-import { HeaderStart } from "./start";
-import { HeaderEnd } from "./end";
+import type { IHeaderComponents } from "../../ui/header";
 
 /** Props for `DatasetControl.Header`. */
 export interface IHeaderProps {
@@ -11,18 +11,20 @@ export interface IHeaderProps {
     /** Added to the header's box. */
     className?: string;
     /** Replacements for the header's slots. */
-    components?: Partial<IHeaderBoxComponents>;
+    components?: Partial<IHeaderComponents>;
 }
 
 const HeaderRoot = (props: IHeaderProps) => {
     const runtime = useDatasetControl();
-    return <DatasetControlUi.Header isPadded={runtime.getHeight() === '100%'} {...props} />;
+    return <DatasetControlUi.Header isPadded={runtime.getHeight() === '100%'} {...props}>
+        <FitRow.Root>{toFitRowItems(props.children)}</FitRow.Root>
+    </DatasetControlUi.Header>;
 };
 
 /** The row above the records, with `Start` and `End` regions for its parts. */
 export const Header = Object.assign(HeaderRoot, {
     /** The header's left region, such as for the view switcher. */
-    Start: HeaderStart,
+    Start: FitRow.Start,
     /** The header's right region, such as for the ribbon, Edit columns and the quick find. */
-    End: HeaderEnd,
+    End: FitRow.End,
 });
