@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { css } from "@fluentui/react";
 import { IColumn } from "@talxis/client-libraries";
-import { useCompact, useOptionalResponsiveRow } from "@ui";
+import { useCompact, useOptionalFitRow } from "@ui";
 import { IQuickFindComponents, IQuickFindLabels, QuickFindComponents } from "./components";
 import { FindCallout } from "./callout";
 import { CompactButton } from "./compact-button";
@@ -39,7 +39,7 @@ const QuickFindRoot = (props: IQuickFindProps) => {
     const [isCalloutVisible, setIsCalloutVisible] = useState(false);
     const isCompact = useCompact();
     const [isExpanded, setIsExpanded] = useState(false);
-    const header = useOptionalResponsiveRow();
+    const header = useOptionalFitRow();
     const isTakingOver = isCompact && isExpanded;
     const styles = useMemo(() => getQuickFindStyles(isTakingOver), [isTakingOver]);
 

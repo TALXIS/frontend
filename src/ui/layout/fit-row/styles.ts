@@ -6,8 +6,8 @@ export const FOLDING_BAR_STYLE = {
     minWidth: 44,
 };
 
-export const getResponsiveRowStyles = () => mergeStyleSets({
-    responsiveRow: {
+export const getFitRowStyles = () => mergeStyleSets({
+    fitRow: {
         display: 'flex',
         flexWrap: 'wrap',
         alignItems: 'center',

@@ -2,7 +2,7 @@ import { ITheme, mergeStyleSets } from "@fluentui/react";
 
 const MIN_TITLE_WIDTH = 80;
 
-export const getCardTitleStyles = (theme: ITheme, nowrap: boolean, isInResponsiveRow: boolean) => mergeStyleSets({
+export const getCardTitleStyles = (theme: ITheme, nowrap: boolean, isInFitRow: boolean) => mergeStyleSets({
     cardTitle: {
         fontSize: theme.fonts.medium.fontSize,
         fontFamily: theme.fonts.medium.fontFamily,
@@ -13,6 +13,6 @@ export const getCardTitleStyles = (theme: ITheme, nowrap: boolean, isInResponsiv
         overflowWrap: 'anywhere',
         ...(nowrap ? { whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } : {}),
         //shares the free space with a ribbon, up to its text and down to the minimum
-        ...(isInResponsiveRow ? { flex: '1 1 0', minWidth: MIN_TITLE_WIDTH, maxWidth: 'max-content' } : {}),
+        ...(isInFitRow ? { flex: '1 1 0', minWidth: MIN_TITLE_WIDTH, maxWidth: 'max-content' } : {}),
     },
 });

@@ -1,4 +1,4 @@
-import { IResponsiveRowStartComponents } from "@ui";
+import { IFitRowStartComponents } from "@ui";
 import { DatasetControlUi } from "../../../ui";
 
 /** Props for `DatasetControl.Footer.Start`. */
@@ -8,7 +8,7 @@ export interface IFooterStartProps {
     /** Added to the region's box. */
     className?: string;
     /** Replacements for the region's slots. */
-    components?: Partial<IResponsiveRowStartComponents>;
+    components?: Partial<IFitRowStartComponents>;
 }
 
 /** The footer's left region, such as for the record count. */

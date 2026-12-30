@@ -1,4 +1,4 @@
-import { IResponsiveRowComponents } from "@ui";
+import { IFitRowComponents } from "@ui";
 import { useDatasetControl } from "../root/context";
 import { DatasetControlUi } from "../../ui";
 import { HeaderStart } from "./start";
@@ -11,7 +11,7 @@ export interface IHeaderProps {
     /** Added to the header's box. */
     className?: string;
     /** Replacements for the header's slots. */
-    components?: Partial<IResponsiveRowComponents>;
+    components?: Partial<IFitRowComponents>;
 }
 
 const HeaderRoot = (props: IHeaderProps) => {

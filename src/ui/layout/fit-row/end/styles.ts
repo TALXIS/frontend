@@ -1,8 +1,8 @@
 import { mergeStyleSets } from "@fluentui/react";
 
-export const getResponsiveRowEndStyles = () => mergeStyleSets({
+export const getFitRowEndStyles = () => mergeStyleSets({
     //its parts share the row's lines, so they fold and wrap one by one beside the other region's
-    responsiveRowEnd: {
+    fitRowEnd: {
         display: 'contents',
         //the first part that draws anything pushes the region against the right
         '& > :not(:empty):not(:not(:empty) ~ *) > *': {

@@ -1,25 +1,25 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import { getClassNames } from "@core";
 import { WrapCompactContext } from "../WrapCompactContext";
-import { ResponsiveRowComponents, IResponsiveRowComponents } from "./components";
+import { FitRowComponents, IFitRowComponents } from "./components";
 import { IsolatedItemContext, SetIsolatedItemContext } from "./context";
-import { ResponsiveRowItems } from "./item";
-import { getResponsiveRowStyles } from "./styles";
+import { FitRowItems } from "./item";
+import { getFitRowStyles } from "./styles";
 
-/** Props for `ResponsiveRow.Root`. */
-export interface IResponsiveRowProps {
-    /** A `ResponsiveRow.Start` and a `ResponsiveRow.End`. */
+/** Props for `FitRow.Root`. */
+export interface IFitRowProps {
+    /** A `FitRow.Start` and a `FitRow.End`. */
     children?: React.ReactNode;
     /** Added to the row's box. */
     className?: string;
     /** Replacements for the row's slots. */
-    components?: Partial<IResponsiveRowComponents>;
+    components?: Partial<IFitRowComponents>;
 }
 
-/** A row fitted to its width: its parts shrink, then turn compact, then wrap. */
-export const ResponsiveRowRoot = (props: IResponsiveRowProps) => {
-    const components = { ...ResponsiveRowComponents, ...props.components };
-    const styles = useMemo(() => getResponsiveRowStyles(), []);
+/** Keeps its parts on one line as long as it can: they shrink, then turn compact, then wrap. */
+export const FitRowRoot = (props: IFitRowProps) => {
+    const components = { ...FitRowComponents, ...props.components };
+    const styles = useMemo(() => getFitRowStyles(), []);
     const [isolated, setIsolated] = useState<Element>();
     const boxRef = useRef<HTMLElement | null>(null);
     const contentRef = useCallback((content: HTMLDivElement | null) => { boxRef.current = content?.parentElement ?? null; }, []);
@@ -28,8 +28,8 @@ export const ResponsiveRowRoot = (props: IResponsiveRowProps) => {
         <IsolatedItemContext.Provider value={isolated}>
             <WrapCompactContext boxRef={boxRef}>
                 {components.onRender({
-                    className: getClassNames([styles.responsiveRow, props.className]),
-                    children: <div ref={contentRef} className={styles.content}><ResponsiveRowItems>{props.children}</ResponsiveRowItems></div>,
+                    className: getClassNames([styles.fitRow, props.className]),
+                    children: <div ref={contentRef} className={styles.content}><FitRowItems>{props.children}</FitRowItems></div>,
                 })}
             </WrapCompactContext>
         </IsolatedItemContext.Provider>
